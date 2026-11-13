@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "brand": "Bản Sương Mộc",
+    "tagline": "Coffee & cloud-touching highlands",
+    "weather": "Ta Xua • 14°C Drifting sea of clouds",
+    "linkHome": "Home",
+    "linkGallery": "The views",
+    "linkMenu": "Highland menu",
+    "linkReviews": "Moments & reviews",
+    "linkContact": "Route & contact",
+    "cta": "Reserve"
+  },
+  "hero": {
+    "eyebrow": "Ta Xua summit slope • Bac Yen",
+    "title": "Touch the clouds in the Northwest wilderness",
+    "subtitle": "Where clouds slip between your fingers and the scent of rustic coffee wakes the village.",
+    "btnPrimary": "Reserve a cloud seat",
+    "btnSecondary": "See the 4 cloud corners"
+  },
+  "gallery": {
+    "title": "Scenery & 4 cloud-touching corners",
+    "subtitle": "Every moment of the day is a one-of-a-kind ink painting between the Northwest sky and earth.",
+    "cornerLabel": "Corner",
+    "items": [
+      {
+        "time": "05:45 AM",
+        "title": "Misty dawn cloud porch",
+        "text": "A sea of clouds rolls over your shoes in pristine stillness."
+      },
+      {
+        "time": "17:30 PM",
+        "title": "Glowing charcoal hearth",
+        "text": "The scent of old pine and oak and a warmth that soothes the fading day."
+      },
+      {
+        "time": "09:30 AM",
+        "title": "Tea table by golden terraces",
+        "text": "Watch golden terraces heavy with grain glow in the sun."
+      },
+      {
+        "time": "18:00 PM",
+        "title": "Valley sunset",
+        "text": "Deep red light dyes the pass before night falls."
+      }
+    ]
+  },
+  "menu": {
+    "label": "Hand-crafted",
+    "title": "Flavours of the highlands",
+    "subtitle": "Hand-crafted from Northwest produce and herbs",
+    "items": [
+      {
+        "tag": "Highland Arabica",
+        "name": "Mac khen wild-salt coffee",
+        "desc": "Rustic bitterness meets the warm spice of old-forest mac khen.",
+        "price": "45.000đ"
+      },
+      {
+        "tag": "Locally picked",
+        "name": "Ta Xua ancient Shan Tuyet tea",
+        "desc": "Snow-white tea buds from 300-year-old trees.",
+        "price": "55.000đ"
+      },
+      {
+        "tag": "Wild forest honey",
+        "name": "Hot cacao with wild honey & cinnamon",
+        "desc": "Pure wild forest honey with warm wood-roasted cinnamon.",
+        "price": "50.000đ"
+      },
+      {
+        "tag": "Village-hen eggs",
+        "name": "Egg coffee by the charcoal hearth",
+        "desc": "Whipped egg cream that warms the heart on a cold misty morning.",
+        "price": "55.000đ"
+      },
+      {
+        "tag": "Ta Xua wild plum",
+        "name": "Ash-roasted corn cake with plum syrup",
+        "desc": "Crisp highland corn dipped in ripe plum syrup.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Natural herbs",
+        "name": "Hawthorn & ginger herbal tea",
+        "desc": "Cooling yet warming for the throat in the mountain chill.",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Moments & trust",
+    "rating": "4.96",
+    "ratingNote": "out of 5 stars",
+    "items": [
+      {
+        "quote": "Standing on the Ban Suong Moc porch at 6 a.m., the clouds rose to my knees. A warm mac khen coffee chased away Ta Xua's 12-degree chill."
+      },
+      {
+        "quote": "The café is built of fragrant po-mu wood. Sitting by the fire with roasted corn cake and ancient Shan Tuyet tea, I never wanted to go back to the city."
+      },
+      {
+        "quote": "The road up winds a little, but it is concrete all the way and a 7-seater reaches the yard. A 360° view embraces the whole valley with no blind spot!"
+      }
+    ]
+  },
+  "route": {
+    "title": "The road up to the village",
+    "subtitle": "A solid concrete road winds along old-pine slopes drenched in morning cloud.",
+    "items": [
+      {
+        "title": "Motorbike touring",
+        "text": "Manual and clutch bikes ride easily. Clean concrete road and safe parking right at the wooden gate."
+      },
+      {
+        "title": "Cars 4–7–16 seats",
+        "text": "High-clearance cars recommended. A spacious car park with staff to guide U-turns."
+      }
+    ],
+    "mapUrl": "",
+    "mapAlt": "Route map to Ban Suong Moc, Ta Xua",
+    "btnMaps": "Open map"
+  },
+  "booking": {
+    "title": "Reserve your cloud seat",
+    "subtitle": "Cloud-porch seats are limited at the golden dawn and sunset hours.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Jane Smith",
+    "phoneLabel": "Phone / Zalo",
+    "phonePlaceholder": "0988 xxx xxx",
+    "dateLabel": "Visit date",
+    "timeLabel": "Cloud-hunting time",
+    "slots": [
+      "Sunrise: 05:30 - 08:30",
+      "Sunset: 16:30 - 18:30",
+      "Daytime: 09:00 - 16:00"
+    ],
+    "seatLabel": "Preferred seat",
+    "seats": [
+      "Misty cloud porch (upper level)",
+      "Charcoal hearth (cosy indoors)",
+      "Terrace tea table (open corner)"
+    ],
+    "submit": "Reserve now",
+    "successTitle": "We got your details!",
+    "successText": "The Ban Suong Moc host will send a Zalo message with the cloud forecast and your reserved table within 15 minutes.",
+    "again": "Reserve another seat"
+  },
+  "footer": {
+    "about": "A peaceful stop on the hilltop overlooking the whole Ta Xua cloud valley. Enjoy Northwest coffee roasted naturally beside a fire warm with old pine and oak.",
+    "place": "Ta Xua windy peak • Bac Yen • Son La",
+    "villageTitle": "Village & location",
+    "address": "Dinh Gio Village, Ta Xua Commune, Bac Yen District, Son La Province",
+    "distance": "3.5 km from the Dinosaur Spine cloud sea",
+    "hours": "Open: 05:30 - 22:30 (sunrise & cloud-sea viewing)",
+    "contactTitle": "Contact & cloud-hunting support",
+    "hotline": "Hotline / Zalo: 0988 567 890",
+    "phone": "0988 567 890",
+    "bookingLine": "Cloud-viewing reservations: 0912 345 678",
+    "email": "bansuongmoc.taxua@gmail.com",
+    "forecastTitle": "Forecast & cloud-hunting guide",
+    "forecastLabel": "Cloud sea today",
+    "forecastValue": "95% chance",
+    "forecastText": "Morning mist from 05:45 to 09:30. Please bring a warm jacket and keep the village peaceful.",
+    "copy": "© 2026 Ban Suong Moc - Coffee & cloud-touching Northwest highlands. Proud of Vietnamese coffee.",
+    "slogan": "Preserving the purity of the great mountain forests"
+  }
+}

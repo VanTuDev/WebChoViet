@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "brand": "Hiên Hoàng Hôn",
+    "place": "Da Lat",
+    "linkSpace": "Spaces",
+    "linkMenu": "Menu",
+    "linkMusic": "Acoustic",
+    "linkReviews": "Reviews",
+    "linkContact": "Directions",
+    "cta": "Book"
+  },
+  "hero": {
+    "eyebrow": "1,500 m • Da Chien pine forest",
+    "titleLine1": "Hiên Hoàng Hôn",
+    "titleLine2": "& Acoustic",
+    "subtitle": "Valley sunsets, glowing charcoal and the soft sound of an acoustic guitar.",
+    "btnPrimary": "Reserve a view seat",
+    "scrollLabel": "Scroll down"
+  },
+  "spaces": {
+    "label": "Four places to linger",
+    "title": "Spaces & moments",
+    "subtitle": "Stillness among misty pine hills and the fading evening light.",
+    "items": [
+      {
+        "tag": "180° valley view",
+        "title": "Sunset wooden deck",
+        "time": "16:30 – 18:00"
+      },
+      {
+        "tag": "Acoustic nights",
+        "title": "Acoustic window nook",
+        "time": "19:30"
+      },
+      {
+        "tag": "Warm at 15°C",
+        "title": "Charcoal stove & roasted sweet potato",
+        "time": "From 16:00"
+      },
+      {
+        "tag": "Nostalgia",
+        "title": "Old books & vinyl corner",
+        "time": "Trinh songs"
+      }
+    ]
+  },
+  "menu": {
+    "label": "Warm & cosy",
+    "title": "The cold-evening menu",
+    "note": "Cau Dat coffee & wood-fired specialties",
+    "items": [
+      {
+        "name": "Egg coffee",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Wild cinnamon cacao",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Artichoke ginger tea",
+        "price": "45.000đ"
+      },
+      {
+        "name": "Cold-brew moka",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Charcoal honey sweet potato",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Cinnamon baked apple pie",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "music": {
+    "label": "19:30 every night",
+    "title": "Weekly acoustic schedule",
+    "lineup": "Guitar • Violin • Cajon • Vocal",
+    "items": [
+      {
+        "day": "Wed & Fri",
+        "title": "Trinh love-song night",
+        "time": "19:30"
+      },
+      {
+        "day": "Saturday",
+        "title": "Acoustic indie night",
+        "time": "19:30"
+      },
+      {
+        "day": "Sunday",
+        "title": "Storytelling & rainy-afternoon acoustic",
+        "time": "19:30"
+      }
+    ],
+    "note": "* Music surcharge 30,000đ (includes a hot ginger tea & a candle)"
+  },
+  "reviews": {
+    "label": "From our guests",
+    "title": "Moments & reviews",
+    "rating": "4.95/5",
+    "ratingNote": "From 1,200+ visits",
+    "items": [
+      {
+        "quote": "The sunset over the valley looks like a painting, and the gentle guitar melts every worry away.",
+        "name": "Hoàng Thảo",
+        "place": "Hanoi"
+      },
+      {
+        "quote": "The charcoal egg coffee is warm and creamy. The balcony seat catches the pine breeze perfectly.",
+        "name": "Minh Quan & Lan",
+        "place": "Ho Chi Minh City"
+      },
+      {
+        "quote": "The most peaceful spot I have visited in Da Lat. An unforgettable afternoon of clouds and sunset.",
+        "name": "An Nhiên",
+        "place": "Da Nang"
+      }
+    ]
+  },
+  "booking": {
+    "label": "Reserve online",
+    "title": "Book your sunset seat",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "0984 xxx xxx",
+    "dateLabel": "Visit date",
+    "timeLabel": "Time slot",
+    "slots": [
+      "16:00 - Sunset",
+      "19:00 - Acoustic",
+      "Both time slots"
+    ],
+    "submit": "Reserve",
+    "success": "Thank you! Hien Hoang Hon will confirm your table via Zalo within 15 minutes."
+  },
+  "contact": {
+    "label": "The road to the hillside",
+    "title": "Directions & location",
+    "address": "Da Chien Slope, Ward 11, Da Lat City",
+    "distance": "About 6 km from the centre",
+    "coords": "11°56'24.8\"N 108°28'49.2\"E",
+    "altitude": "Altitude 1,500 m",
+    "mapUrl": "",
+    "mapAlt": "Directions map to Hien Hoang Hon Acoustic Da Lat",
+    "btnDirections": "Get directions",
+    "items": [
+      {
+        "title": "Coordinates & location",
+        "text": "Da Chien Slope alley, Ward 11, Da Lat (an open 180° valley view with nothing in the way)."
+      },
+      {
+        "title": "Getting up the hill",
+        "text": "A smooth concrete road lets motorbikes ride right up to the yard. A spacious car park fits 4–16 seaters, with staff to guide you."
+      },
+      {
+        "title": "Best sunset hours",
+        "text": "16:30 – 18:00 daily. Arrive before 16:15 to pick your favourite table on the wooden deck."
+      }
+    ]
+  },
+  "footer": {
+    "brand": "Hiên Hoàng Hôn",
+    "address": "Da Chien Slope, Ward 11, Da Lat",
+    "hours": "06:30 – 22:30",
+    "phone": "0984 898 321",
+    "hotlineLabel": "Hotline",
+    "copy": "© 2026 Hiên Hoàng Hôn & Acoustic"
+  }
+}

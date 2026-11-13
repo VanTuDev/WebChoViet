@@ -24,6 +24,10 @@ Từ quán nhỏ vỉa hè đến chuỗi coffee shop sang trọng.
 | `coffe-6` | Oasis Symphony | 349,000đ | Menu đầy đủ 4 nhóm × 4 món, gallery bento, 4 ngôn ngữ Việt/Anh/Trung/Hàn |
 | `coffe-7` | Garden Sanctuary | Miễn phí | Sân vườn Earthy Wood, bento menu nổi bật, gallery 4 ảnh, testimonials |
 | `coffe-8` | Sage Sanctuary | 299,000đ | Tông xanh sage, menu 4 món, gallery 4 ảnh, testimonials |
+| `coffe-10` | Sunset Acoustic | 299,000đ | Đồi thông Đà Lạt, hero full-bleed, lịch acoustic tuần, form giữ bàn |
+| `coffe-11` | Tây Nguyên Culture | 399,000đ | Menu 8 món có tìm kiếm + lọc + giỏ hàng, câu chuyện nguồn gốc, đánh giá khách gửi được |
+| `coffe-12` | Vườn Lá Botanical | 349,000đ | Nhà kính kiểng lá Aroid, workshop terrarium, form đăng ký giữ chỗ |
+| `coffe-13` | Bản Sương Mộc | Miễn phí | Săn mây vùng cao Tây Bắc, hiệu ứng mây trôi, 4 góc phong cảnh theo giờ, giữ chỗ đón mây |
 
 ---
 

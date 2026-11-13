@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "brand": "Hiên Hoàng Hôn",
+    "place": "달랏",
+    "linkSpace": "공간",
+    "linkMenu": "메뉴",
+    "linkMusic": "Acoustic",
+    "linkReviews": "후기",
+    "linkContact": "오시는 길",
+    "cta": "예약"
+  },
+  "hero": {
+    "eyebrow": "해발 1,500m • 다치엔 소나무 숲",
+    "titleLine1": "Hiên Hoàng Hôn",
+    "titleLine2": "& Acoustic",
+    "subtitle": "계곡의 노을, 붉은 숯불, 그리고 어쿠스틱 기타 선율.",
+    "btnPrimary": "뷰 좋은 자리 예약",
+    "scrollLabel": "아래로 스크롤"
+  },
+  "spaces": {
+    "label": "네 곳의 전망 포인트",
+    "title": "공간과 순간",
+    "subtitle": "안개 낀 소나무 언덕과 저녁빛 속의 고요함.",
+    "items": [
+      {
+        "tag": "180° 계곡 전망",
+        "title": "노을 나무 데크",
+        "time": "16:30 – 18:00"
+      },
+      {
+        "tag": "밤의 어쿠스틱",
+        "title": "어쿠스틱 창가",
+        "time": "19:30"
+      },
+      {
+        "tag": "15°C의 온기",
+        "title": "숯불 화로와 군고구마",
+        "time": "16:00부터"
+      },
+      {
+        "tag": "향수",
+        "title": "오래된 책과 LP 코너",
+        "time": "찐 꽁 선 음악"
+      }
+    ]
+  },
+  "menu": {
+    "label": "따뜻하게",
+    "title": "쌀쌀한 저녁 메뉴",
+    "note": "까우덧 커피와 장작구이 특선",
+    "items": [
+      {
+        "name": "에그 커피",
+        "price": "55.000đ"
+      },
+      {
+        "name": "야생 계피 코코아",
+        "price": "50.000đ"
+      },
+      {
+        "name": "아티초크 생강차",
+        "price": "45.000đ"
+      },
+      {
+        "name": "콜드브루 모카",
+        "price": "50.000đ"
+      },
+      {
+        "name": "숯불 꿀고구마",
+        "price": "35.000đ"
+      },
+      {
+        "name": "계피 구운 사과 파이",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "music": {
+    "label": "매일 밤 19:30",
+    "title": "주간 어쿠스틱 일정",
+    "lineup": "Guitar • Violin • Cajon • Vocal",
+    "items": [
+      {
+        "day": "수·금",
+        "title": "찐 꽁 선 연가의 밤",
+        "time": "19:30"
+      },
+      {
+        "day": "토요일",
+        "title": "어쿠스틱 인디의 밤",
+        "time": "19:30"
+      },
+      {
+        "day": "일요일",
+        "title": "이야기 어쿠스틱과 비 오는 오후",
+        "time": "19:30"
+      }
+    ],
+    "note": "* 음악 추가 요금 30,000đ (따뜻한 생강차와 양초 포함)"
+  },
+  "reviews": {
+    "label": "방문객의 이야기",
+    "title": "순간과 후기",
+    "rating": "4.95/5",
+    "ratingNote": "방문 1,200회 이상",
+    "items": [
+      {
+        "quote": "계곡에 내려앉는 노을이 그림 같고, 소박한 기타 소리가 모든 근심을 녹여 줘요.",
+        "name": "Hoàng Thảo",
+        "place": "하노이"
+      },
+      {
+        "quote": "숯불 에그 커피가 따뜻하고 고소해요. 발코니 자리는 솔바람이 최고예요.",
+        "name": "민 꾸언 & 란",
+        "place": "호찌민시"
+      },
+      {
+        "quote": "달랏에서 가 본 가장 평화로운 곳. 구름과 노을을 보던 잊지 못할 오후였어요.",
+        "name": "An Nhiên",
+        "place": "다낭"
+      }
+    ]
+  },
+  "booking": {
+    "label": "온라인 예약",
+    "title": "노을 자리 예약",
+    "phoneLabel": "전화번호",
+    "phonePlaceholder": "0984 xxx xxx",
+    "dateLabel": "방문 날짜",
+    "timeLabel": "시간대",
+    "slots": [
+      "16:00 - 노을",
+      "19:00 - 어쿠스틱",
+      "두 시간대 모두"
+    ],
+    "submit": "예약하기",
+    "success": "감사합니다! 히엔 호앙 혼이 15분 안에 Zalo로 예약을 확인해 드립니다."
+  },
+  "contact": {
+    "label": "언덕 중턱으로 가는 길",
+    "title": "오시는 길",
+    "address": "달랏시 11군 다치엔 고개",
+    "distance": "시내에서 약 6km",
+    "coords": "11°56'24.8\"N 108°28'49.2\"E",
+    "altitude": "해발 1,500m",
+    "mapUrl": "",
+    "mapAlt": "히엔 호앙 혼 달랏 오시는 길 지도",
+    "btnDirections": "길 찾기",
+    "items": [
+      {
+        "title": "좌표와 위치",
+        "text": "달랏시 11군 다치엔 고개 골목 (가림 없이 탁 트인 180° 계곡 전망)."
+      },
+      {
+        "title": "언덕 오르는 방법",
+        "text": "평평한 콘크리트 도로로 오토바이도 마당까지 올라옵니다. 4~16인승 차량 주차장이 넓고 직원이 안내합니다."
+      },
+      {
+        "title": "노을이 가장 아름다운 시간",
+        "text": "매일 16:30 – 18:00. 16:15 전에 도착하면 나무 데크 옆 마음에 드는 자리를 고를 수 있어요."
+      }
+    ]
+  },
+  "footer": {
+    "brand": "Hiên Hoàng Hôn",
+    "address": "달랏 11군 다치엔 고개",
+    "hours": "06:30 – 22:30",
+    "phone": "0984 898 321",
+    "hotlineLabel": "Hotline",
+    "copy": "© 2026 Hiên Hoàng Hôn & Acoustic"
+  }
+}

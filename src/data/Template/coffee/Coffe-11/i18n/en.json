@@ -1,0 +1,225 @@
+{
+  "nav": {
+    "brand": "TÂY NGUYÊN",
+    "tagline": "Coffee & Culture",
+    "linkHome": "Home",
+    "linkStory": "Our story",
+    "linkMenu": "Menu",
+    "linkSpace": "Space",
+    "linkReviews": "Reviews",
+    "linkContact": "Contact",
+    "cta": "Book a table"
+  },
+  "hero": {
+    "coords": "12°40'N 108°03'E • Coffee capital Buon Ma Thuot",
+    "eyebrow": "Born from the red basalt heritage",
+    "titleLine1": "One cup of coffee.",
+    "titleLine2": "A thousand stories.",
+    "subtitle": "Awaken every sense with Fine Robusta beans selected at 800 m. Where the breath of the highlands meets contemporary hand-crafted brewing.",
+    "btnPrimary": "Explore the menu",
+    "btnSecondary": "Visit us",
+    "badges": [
+      {
+        "title": "100% premium Robusta",
+        "text": "Hand-picked ripe cherries to SCA standard"
+      },
+      {
+        "title": "Ancient red basalt soil",
+        "text": "Mineral-rich from volcanic bedrock"
+      },
+      {
+        "title": "Hand-roasted",
+        "text": "Small-batch roasting keeps the full bean oils"
+      }
+    ]
+  },
+  "story": {
+    "label": "Roots of heritage",
+    "title": "When the mother land speaks through every drop of coffee",
+    "p1": "In the red earth of Cu M'gar, where fertile basalt was forged over millions of years of volcanic activity, Central Highlands Robusta carries a depth of flavour found nowhere else.",
+    "p2": "Every ripe cherry is hand-selected, slowly fermented in the shade and dried on raised wooden beds. The gongs echoing around the longhouse fire seem to seep into each roast.",
+    "altitudeValue": "850M",
+    "altitudeLabel": "Mountain altitude",
+    "captionTitle": "Partner farm • Cu M'gar",
+    "captionText": "100% hand-picked at peak ripeness",
+    "quote": "Great coffee does not begin in a polished cup, but in the calloused hands of the village mothers cradling each red cluster on the branch.",
+    "author": "Y'Ngô Niê Kdăm",
+    "authorRole": "Artisan roaster • 32 years",
+    "facts": [
+      "Dak Lak • Gia Lai • Lam Dong",
+      "100% natural roast",
+      "Fair Trade Direct"
+    ]
+  },
+  "menu": {
+    "label": "Signature drinks collection",
+    "title": "Native & contemporary flavours",
+    "subtitle": "Brewed straight from single-season Fine Robusta and fresh organic herbs every day.",
+    "searchPlaceholder": "Search drinks...",
+    "tabAll": "All",
+    "tabs": [
+      "Traditional coffee",
+      "Modern coffee",
+      "Highland signatures",
+      "Tea & more"
+    ],
+    "addToCart": "Add to cart",
+    "added": "Added to your bag!",
+    "empty": "No matching drinks found.",
+    "cartTitle": "Your tasting bag",
+    "subtotal": "Subtotal:",
+    "cartNote": "Free delivery in Buon Ma Thuot city from 150,000đ",
+    "checkout": "Send my order",
+    "orderSent": "Thank you! We will contact you to confirm your order shortly.",
+    "items": [
+      {
+        "cat": 1,
+        "badge": "Fine Robusta",
+        "name": "Iced black coffee",
+        "price": "35.000đ",
+        "desc": "Bold Dak Lak Robusta brewed through a copper phin, with a deep sweet finish and clean cocoa bitterness."
+      },
+      {
+        "cat": 1,
+        "badge": "Best Seller",
+        "name": "Iced milk coffee",
+        "price": "39.000đ",
+        "desc": "Slow-dripped the traditional way with rich condensed milk, true to Saigon and Highlands taste."
+      },
+      {
+        "cat": 2,
+        "badge": "3 layers",
+        "name": "Three-layer bac xiu",
+        "price": "42.000đ",
+        "desc": "Three delicate layers: warm milk below, gentle coffee, and milk foam smooth as cloud."
+      },
+      {
+        "cat": 2,
+        "badge": "9 Bar Crema",
+        "name": "Espresso Fine Robusta",
+        "price": "38.000đ",
+        "desc": "High-pressure extraction of 100% selected Fine Robusta with a thick golden crema."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Highland salted coffee",
+        "price": "49.000đ",
+        "desc": "A silky, gently salty cream blends with warm coffee for an unforgettable layer of flavour."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Dak Lak cream coffee",
+        "price": "55.000đ",
+        "desc": "Fluffy prairie cream whipped light, blended with concentrated cold-brew Robusta."
+      },
+      {
+        "cat": 4,
+        "badge": "Refreshing",
+        "name": "Peach orange lemongrass tea",
+        "price": "45.000đ",
+        "desc": "Cold-brewed black tea steeped with garden lemongrass, juicy orange and crisp sweet peach."
+      },
+      {
+        "cat": 4,
+        "badge": "Young leaves",
+        "name": "Premium matcha latte",
+        "price": "52.000đ",
+        "desc": "Stone-ground matcha with pasteurised Da Lat milk, gentle and naturally rich in antioxidants."
+      }
+    ]
+  },
+  "space": {
+    "label": "Architectural space",
+    "title": "A pause amid the green wilderness",
+    "subtitle": "A blend of authentic Ede longhouse architecture and Japanese minimalism — a contemplative stop for the soul.",
+    "items": [
+      {
+        "tag": "Interior architecture",
+        "title": "Warm natural-wood interior"
+      },
+      {
+        "tag": "Open-air balcony",
+        "title": "Pine hills in morning sun"
+      },
+      {
+        "tag": "Culture corner",
+        "title": "Native brocade patterns"
+      },
+      {
+        "tag": "Slow bar demonstrations",
+        "title": "Pour-over & cold-drip bar"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Kind words",
+    "title": "What our guests say",
+    "subtitle": "Every tasting inspires us to cherish this gem of the highlands each day.",
+    "rating": "4.9 / 5.0",
+    "ratingNote": "(1,240+ reviews)",
+    "items": [
+      {
+        "quote": "My first time tasting a clean, unflavoured Robusta with such rich notes of cocoa butter and dried ripe fruit. And the space is wonderfully peaceful!",
+        "name": "Lê Thúy Hằng",
+        "meta": "Hanoi • March 2026"
+      },
+      {
+        "quote": "The salted coffee here is true taste-balancing art. The light salty cream brightens the bold coffee, and the staff really know the land and its culture.",
+        "name": "Minh Đức Q.",
+        "meta": "Ho Chi Minh City • Feb 2026"
+      },
+      {
+        "quote": "An authentic native-culture space in the heart of Buon Ma Thuot. Wooden architecture, soothing gong music, and watching rain through timber windows — truly healing.",
+        "name": "Hoàng Nhật Nam",
+        "meta": "Da Nang • Jan 2026"
+      }
+    ],
+    "formTitle": "Share your experience",
+    "formText": "Your feedback helps us keep refining the cultural experience and the quality of every batch.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Jane...",
+    "ratingLabel": "Satisfaction",
+    "messageLabel": "Your review",
+    "messagePlaceholder": "Share your thoughts on the drinks, the service or the space...",
+    "submit": "Submit review",
+    "thanks": "Thank you for sharing!"
+  },
+  "contact": {
+    "label": "Our home of native culture",
+    "title": "Meet us in the coffee capital",
+    "subtitle": "Set on a street shaded by ancient trees in the heart of Buon Ma Thuot — the perfect place for an early coffee and the peaceful sounds of the highlands.",
+    "addressLabel": "Address",
+    "address": "128 Phan Chu Trinh, Thang Loi Ward, Buon Ma Thuot City, Dak Lak",
+    "hoursLabel": "Opening hours",
+    "hours": "06:30 – 22:30 daily (open on holidays)",
+    "phoneLabel": "Hotline & reservations",
+    "phone": "+84 262 388 9999",
+    "btnDirections": "Directions (Google Maps)",
+    "btnCall": "Call hotline",
+    "mapUrl": "",
+    "mapAlt": "Map of the Buon Ma Thuot area",
+    "mapCardTitle": "Experience space",
+    "mapCardText": "Spacious car park, air-conditioned rooms and a breezy hillside garden."
+  },
+  "footer": {
+    "about": "Preserving and honouring specialty Robusta and highland Arabica from the great basalt lands — a space linking native architecture with contemporary tasting.",
+    "coords": "12°40'N 108°03'E – Cu M'gar, Dak Lak",
+    "exploreTitle": "Explore",
+    "contactTitle": "Contact & address",
+    "address": "48 Nguyen Du, Thang Loi Ward, Buon Ma Thuot City, Dak Lak",
+    "phone": "+84 262 388 9999",
+    "email": "chamsoc@taynguyencoffee.vn",
+    "hours": "06:30 - 22:30 daily",
+    "newsTitle": "Heritage newsletter",
+    "newsText": "Subscribe for seasonal collections, brewing craft and Central Highlands cultural events.",
+    "newsPlaceholder": "Your email address",
+    "newsSubmit": "SEND",
+    "newsThanks": "Subscribed successfully!",
+    "copy": "© 2026 TÂY NGUYÊN COFFEE & CULTURE",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "trace": "Bean traceability"
+  }
+}

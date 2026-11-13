@@ -1,0 +1,225 @@
+{
+  "nav": {
+    "brand": "TÂY NGUYÊN",
+    "tagline": "Coffee & Culture",
+    "linkHome": "Trang chủ",
+    "linkStory": "Câu chuyện",
+    "linkMenu": "Menu",
+    "linkSpace": "Không gian",
+    "linkReviews": "Đánh giá",
+    "linkContact": "Liên hệ",
+    "cta": "Đặt bàn"
+  },
+  "hero": {
+    "coords": "12°40'N 108°03'E • Thủ phủ cà phê Buôn Ma Thuột",
+    "eyebrow": "Di sản đất đỏ bazan khởi nguồn",
+    "titleLine1": "Một tách cà phê.",
+    "titleLine2": "Ngàn câu chuyện.",
+    "subtitle": "Đánh thức mọi giác quan cùng những hạt Fine Robusta tuyển chọn từ độ cao 800m. Nơi hơi thở đại ngàn giao thoa cùng nghệ thuật pha chế thủ công đương đại.",
+    "btnPrimary": "Khám phá thực đơn",
+    "btnSecondary": "Ghé thăm chúng tôi",
+    "badges": [
+      {
+        "title": "100% Robusta hảo hạng",
+        "text": "Hạt chín cây hái tay chuẩn SCA"
+      },
+      {
+        "title": "Đất đỏ bazan cổ đại",
+        "text": "Giàu khoáng chất từ tầng nham thạch"
+      },
+      {
+        "title": "Rang xay thủ công",
+        "text": "Mẻ nhỏ (small-batch) giữ trọn vị dầu hạt"
+      }
+    ]
+  },
+  "story": {
+    "label": "Cội nguồn di sản",
+    "title": "Khi đất mẹ đại ngàn cất lời qua từng giọt cà phê",
+    "p1": "Tại vùng đất đỏ Cư M'gar, nơi tầng đất bazan màu mỡ được tôi luyện qua hàng triệu năm kiến tạo núi lửa, hạt Robusta Tây Nguyên sở hữu nội lực hương vị đậm đà không nơi nào sánh kịp.",
+    "p2": "Mỗi quả cà phê chín mọng được tuyển chọn thủ công, lên men tự nhiên chậm rãi dưới bóng râm và phơi trên giàn gỗ cao ráo. Từng thanh âm cồng chiêng ngân vang bên bếp lửa nhà dài như thấm đượm vào từng mẻ rang.",
+    "altitudeValue": "850M",
+    "altitudeLabel": "Độ cao núi",
+    "captionTitle": "Nông hộ liên kết • Cư M'gar",
+    "captionText": "100% thu hái chín mọng bằng tay",
+    "quote": "Cà phê ngon không bắt đầu từ tách pha chế bóng bẩy, mà bắt đầu từ đôi bàn tay chai sạn của mẹ già buôn làng khi nâng niu từng chùm quả chín đỏ trên cành.",
+    "author": "Y'Ngô Niê Kdăm",
+    "authorRole": "Nghệ nhân rang mộc • 32 năm nghề",
+    "facts": [
+      "Đắk Lắk • Gia Lai • Lâm Đồng",
+      "Rang mộc 100%",
+      "Fair Trade Direct"
+    ]
+  },
+  "menu": {
+    "label": "Tuyển tập thức uống đặc sản",
+    "title": "Hương vị bản địa & đương đại",
+    "subtitle": "Pha chế trực tiếp từ dòng hạt Fine Robusta đơn mùa và thảo mộc organic tươi mới mỗi ngày.",
+    "searchPlaceholder": "Tìm tên đồ uống...",
+    "tabAll": "Tất cả",
+    "tabs": [
+      "Cà phê truyền thống",
+      "Cà phê hiện đại",
+      "Signature cao nguyên",
+      "Trà & khác"
+    ],
+    "addToCart": "Thêm vào giỏ",
+    "added": "Đã thêm vào giỏ hàng!",
+    "empty": "Không tìm thấy đồ uống phù hợp.",
+    "cartTitle": "Túi thưởng thức của bạn",
+    "subtotal": "Tạm tính:",
+    "cartNote": "Miễn phí giao hàng nội ô Buôn Ma Thuột từ 150.000đ",
+    "checkout": "Tiến hành gửi đơn thưởng thức",
+    "orderSent": "Cảm ơn quý khách! Chúng tôi sẽ liên hệ xác nhận đơn trong ít phút.",
+    "items": [
+      {
+        "cat": 1,
+        "badge": "Fine Robusta",
+        "name": "Cà phê đen đá",
+        "price": "35.000đ",
+        "desc": "Robusta Đắk Lắk đậm đà, ủ phin đồng mộc mạc, hậu vị ngọt sâu và đắng thanh sô-cô-la nguyên bản."
+      },
+      {
+        "cat": 1,
+        "badge": "Best Seller",
+        "name": "Cà phê sữa đá",
+        "price": "39.000đ",
+        "desc": "Pha phin chậm truyền thống hòa quyện cùng sữa đặc hảo hạng béo ngậy chuẩn gu Sài Gòn & Cao Nguyên."
+      },
+      {
+        "cat": 2,
+        "badge": "3 tầng vị",
+        "name": "Bạc xỉu 3 tầng",
+        "price": "42.000đ",
+        "desc": "Ba tầng chuyển hương vị tinh tế: sữa thơm ấm đáy ly, cà phê dịu dàng và bọt sữa mượt như mây trời."
+      },
+      {
+        "cat": 2,
+        "badge": "9 Bar Crema",
+        "name": "Espresso Fine Robusta",
+        "price": "38.000đ",
+        "desc": "Chiết xuất áp suất cao từ 100% hạt Fine Robusta tuyển chọn, lớp crema vàng óng sánh đặc."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Cà phê muối Tây Nguyên",
+        "price": "49.000đ",
+        "desc": "Lớp kem muối béo mặn thanh tao hòa cùng vị cà phê đầm ấm, khơi mở tầng hương vị khó quên."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Cà phê kem Đắk Lắk",
+        "price": "55.000đ",
+        "desc": "Kem tươi thảo nguyên béo ngậy được đánh bông xốp, hòa quyện với cốt Robusta đậm đặc ủ lạnh."
+      },
+      {
+        "cat": 4,
+        "badge": "Thanh nhiệt",
+        "name": "Trà đào cam sả",
+        "price": "45.000đ",
+        "desc": "Trà đen ủ lạnh ngâm sả tươi vườn nhà, cam vàng mọng nước và từng lát đào giòn ngọt thơm lừng."
+      },
+      {
+        "cat": 4,
+        "badge": "Búp non",
+        "name": "Matcha latte thượng hạng",
+        "price": "52.000đ",
+        "desc": "Matcha nghiền cối đá kết hợp sữa tươi thanh trùng Đà Lạt, thanh dịu chống oxy hóa tự nhiên."
+      }
+    ]
+  },
+  "space": {
+    "label": "Không gian kiến trúc",
+    "title": "Khoảng lặng giữa đại ngàn xanh",
+    "subtitle": "Giao thoa giữa kiến trúc nhà sàn dài Ê Đê nguyên bản và phong cách tối giản Nhật Bản, mang đến chốn dừng chân contemplative cho tâm hồn.",
+    "items": [
+      {
+        "tag": "Kiến trúc trong nhà",
+        "title": "Không gian gỗ mộc ấm cúng"
+      },
+      {
+        "tag": "Ban công ngoài trời",
+        "title": "Ngắm đồi thông nắng sớm"
+      },
+      {
+        "tag": "Góc văn hóa",
+        "title": "Họa tiết thổ cẩm bản địa"
+      },
+      {
+        "tag": "Slow bar thao diễn",
+        "title": "Quầy bar pour-over & cold drip"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Lời tri âm",
+    "title": "Cảm nhận khách quý",
+    "subtitle": "Từng trải nghiệm thưởng thức là nguồn cảm hứng để chúng tôi nâng niu hạt ngọc đại ngàn mỗi ngày.",
+    "rating": "4.9 / 5.0",
+    "ratingNote": "(1.240+ lượt đánh giá)",
+    "items": [
+      {
+        "quote": "Lần đầu tiên mình được uống một tách Robusta sạch không tẩm ướp mà lại thơm nồng nàn mùi bơ cacao và quả chín sấy khô đến thế. Không gian yên bình đến lạ lùng!",
+        "name": "Lê Thúy Hằng",
+        "meta": "Hà Nội • Tháng 03/2026"
+      },
+      {
+        "quote": "Món cà phê muối ở đây đích thực là nghệ thuật cân bằng vị giác. Bọt kem muối béo nhẹ lướt qua làm bừng sáng vị cà phê đậm nồng. Nhân viên am hiểu văn hóa thổ nhưỡng.",
+        "name": "Minh Đức Q.",
+        "meta": "TP. Hồ Chí Minh • Tháng 02/2026"
+      },
+      {
+        "quote": "Một không gian văn hóa bản địa đích thực ngay trung tâm Buôn Ma Thuột. Kiến trúc mộc, âm nhạc cồng chiêng thư thái, ngắm mưa qua khung cửa gỗ là trải nghiệm chữa lành tuyệt đối.",
+        "name": "Hoàng Nhật Nam",
+        "meta": "Đà Nẵng • Tháng 01/2026"
+      }
+    ],
+    "formTitle": "Chia sẻ cảm nhận của quý khách",
+    "formText": "Ý kiến đóng góp giúp chúng tôi không ngừng hoàn thiện trải nghiệm văn hóa và chất lượng từng mẻ cà phê phục vụ quý vị.",
+    "nameLabel": "Họ và tên quý khách",
+    "namePlaceholder": "Ví dụ: Hoàng Anh...",
+    "ratingLabel": "Mức độ hài lòng",
+    "messageLabel": "Nội dung cảm nhận",
+    "messagePlaceholder": "Cảm nghĩ của quý khách về hương vị đồ uống, thái độ phục vụ hay không gian quán...",
+    "submit": "Gửi đánh giá",
+    "thanks": "Cảm ơn quý khách đã chia sẻ!"
+  },
+  "contact": {
+    "label": "Trụ sở không gian bản địa",
+    "title": "Điểm hẹn tại thủ phủ cà phê",
+    "subtitle": "Tọa lạc ngay cung đường rợp bóng cây cổ thụ giữa trung tâm Buôn Ma Thuột. Chốn dừng chân hoàn hảo để thưởng thức cà phê sớm và lắng nghe thanh âm bình yên đại ngàn.",
+    "addressLabel": "Địa chỉ thưởng thức",
+    "address": "128 Phan Chu Trinh, P. Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk",
+    "hoursLabel": "Khung giờ mở cửa",
+    "hours": "06:30 – 22:30 mỗi ngày (phục vụ cả lễ Tết)",
+    "phoneLabel": "Hotline tư vấn & đặt bàn",
+    "phone": "+84 262 388 9999",
+    "btnDirections": "Chỉ đường (Google Maps)",
+    "btnCall": "Gọi hotline",
+    "mapUrl": "",
+    "mapAlt": "Bản đồ khu vực Buôn Ma Thuột",
+    "mapCardTitle": "Không gian trải nghiệm",
+    "mapCardText": "Bãi đỗ ô tô rộng rãi, không gian máy lạnh và sân vườn đồi gió."
+  },
+  "footer": {
+    "about": "Lưu giữ và tôn vinh tinh hoa cà phê Robusta đặc sản và Arabica núi cao từ thổ nhưỡng bazan đại ngàn. Không gian kết nối kiến trúc bản địa và trải nghiệm thưởng thức đương đại.",
+    "coords": "12°40'N 108°03'E – Cư M'gar, Đắk Lắk",
+    "exploreTitle": "Khám phá",
+    "contactTitle": "Liên hệ & địa chỉ",
+    "address": "48 Nguyễn Du, P. Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk",
+    "phone": "+84 262 388 9999",
+    "email": "chamsoc@taynguyencoffee.vn",
+    "hours": "06:30 - 22:30 hằng ngày",
+    "newsTitle": "Bản tin di sản",
+    "newsText": "Đăng ký nhận tuyển tập mùa vụ, nghệ thuật pha chế và sự kiện văn hóa Tây Nguyên.",
+    "newsPlaceholder": "Địa chỉ email của quý khách",
+    "newsSubmit": "GỬI",
+    "newsThanks": "Đã đăng ký thành công!",
+    "copy": "© 2026 TÂY NGUYÊN COFFEE & CULTURE",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản phục vụ",
+    "trace": "Truy xuất nguồn gốc hạt"
+  }
+}

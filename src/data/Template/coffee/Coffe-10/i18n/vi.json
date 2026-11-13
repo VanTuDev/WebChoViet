@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "brand": "Hiên Hoàng Hôn",
+    "place": "Đà Lạt",
+    "linkSpace": "Không gian",
+    "linkMenu": "Thực đơn",
+    "linkMusic": "Acoustic",
+    "linkReviews": "Đánh giá",
+    "linkContact": "Chỉ đường",
+    "cta": "Đặt bàn"
+  },
+  "hero": {
+    "eyebrow": "1.500m • Rừng thông Dã Chiến",
+    "titleLine1": "Hiên Hoàng Hôn",
+    "titleLine2": "& Acoustic",
+    "subtitle": "Hoàng hôn thung lũng, bếp than hồng và tiếng guitar mộc.",
+    "btnPrimary": "Đặt chỗ view đẹp",
+    "scrollLabel": "Cuộn xuống"
+  },
+  "spaces": {
+    "label": "Bốn góc ngắm cảnh",
+    "title": "Không gian & khoảnh khắc",
+    "subtitle": "Tĩnh lặng giữa đồi thông mờ sương và ánh chiều buông.",
+    "items": [
+      {
+        "tag": "View thung lũng 180°",
+        "title": "Hiên gỗ hoàng hôn",
+        "time": "16:30 – 18:00"
+      },
+      {
+        "tag": "Nhạc mộc đêm",
+        "title": "Khung cửa sổ acoustic",
+        "time": "19:30"
+      },
+      {
+        "tag": "Hơi ấm 15°C",
+        "title": "Bếp than & khoai nướng",
+        "time": "Từ 16:00"
+      },
+      {
+        "tag": "Hoài niệm",
+        "title": "Kệ sách cũ & đĩa than",
+        "time": "Nhạc Trịnh"
+      }
+    ]
+  },
+  "menu": {
+    "label": "Ấm nóng",
+    "title": "Thực đơn chiều lạnh",
+    "note": "Cà phê Cầu Đất & đặc sản nướng củi",
+    "items": [
+      {
+        "name": "Cà phê trứng",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Cacao quế rừng",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Trà atiso gừng",
+        "price": "45.000đ"
+      },
+      {
+        "name": "Moka ủ lạnh",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Khoai mật bếp than",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Bánh táo nướng quế",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "music": {
+    "label": "19:30 hàng đêm",
+    "title": "Lịch acoustic trong tuần",
+    "lineup": "Guitar • Violin • Cajon • Vocal",
+    "items": [
+      {
+        "day": "Thứ Tư & Thứ Sáu",
+        "title": "Đêm tình ca nhạc Trịnh",
+        "time": "19:30"
+      },
+      {
+        "day": "Thứ Bảy",
+        "title": "Đêm indie mộc",
+        "time": "19:30"
+      },
+      {
+        "day": "Chủ Nhật",
+        "title": "Acoustic tự sự & chiều mưa",
+        "time": "19:30"
+      }
+    ],
+    "note": "* Phụ thu nhạc 30.000đ (kèm ly trà gừng nóng & nến sáp)"
+  },
+  "reviews": {
+    "label": "Chia sẻ từ bạn",
+    "title": "Khoảnh khắc & đánh giá",
+    "rating": "4.95/5",
+    "ratingNote": "Từ hơn 1.200 lượt ghé",
+    "items": [
+      {
+        "quote": "Hoàng hôn buông xuống thung lũng đẹp như tranh, tiếng guitar mộc mạc làm tan biến mọi muộn phiền.",
+        "name": "Hoàng Thảo",
+        "place": "Hà Nội"
+      },
+      {
+        "quote": "Cà phê trứng bếp than rất ấm và béo thơm. Góc ngồi ban công đón gió thông tuyệt đỉnh.",
+        "name": "Minh Quân & Lan",
+        "place": "TP. Hồ Chí Minh"
+      },
+      {
+        "quote": "Không gian bình yên nhất Đà Lạt từng ghé. Một buổi chiều ngắm mây và hoàng hôn khó quên.",
+        "name": "An Nhiên",
+        "place": "Đà Nẵng"
+      }
+    ]
+  },
+  "booking": {
+    "label": "Giữ bàn trực tuyến",
+    "title": "Đặt chỗ đón hoàng hôn",
+    "phoneLabel": "Số điện thoại",
+    "phonePlaceholder": "0984 xxx xxx",
+    "dateLabel": "Ngày ghé",
+    "timeLabel": "Khung giờ",
+    "slots": [
+      "16:00 - Hoàng hôn",
+      "19:00 - Acoustic",
+      "Cả hai khung giờ"
+    ],
+    "submit": "Giữ chỗ",
+    "success": "Cảm ơn bạn! Hiên Hoàng Hôn sẽ nhắn Zalo xác nhận bàn trong 15 phút."
+  },
+  "contact": {
+    "label": "Đường đến lưng chừng đồi",
+    "title": "Chỉ dẫn & vị trí",
+    "address": "Dốc Dã Chiến, Phường 11, TP. Đà Lạt",
+    "distance": "Cách trung tâm ~6km",
+    "coords": "11°56'24.8\"N 108°28'49.2\"E",
+    "altitude": "Độ cao 1.500m",
+    "mapUrl": "",
+    "mapAlt": "Bản đồ chỉ dẫn Hiên Hoàng Hôn Acoustic Đà Lạt",
+    "btnDirections": "Chỉ đường",
+    "items": [
+      {
+        "title": "Tọa độ & vị trí",
+        "text": "Hẻm Dốc Dã Chiến, Phường 11, TP. Đà Lạt (view thung lũng thoáng đạt 180° không bị chắn tầm nhìn)."
+      },
+      {
+        "title": "Hướng dẫn lên dốc",
+        "text": "Đường bê tông bằng phẳng, xe số và tay ga lên tận sân quán. Bãi đỗ ô tô 4–16 chỗ rộng rãi, có nhân viên hướng dẫn."
+      },
+      {
+        "title": "Khung giờ hoàng hôn đẹp nhất",
+        "text": "16:30 – 18:00 hàng ngày. Nên đến trước 16:15 để chọn được góc bàn ưng ý bên hiên gỗ."
+      }
+    ]
+  },
+  "footer": {
+    "brand": "Hiên Hoàng Hôn",
+    "address": "Dốc Dã Chiến, Phường 11, Đà Lạt",
+    "hours": "06:30 – 22:30",
+    "phone": "0984 898 321",
+    "hotlineLabel": "Hotline",
+    "copy": "© 2026 Hiên Hoàng Hôn & Acoustic"
+  }
+}

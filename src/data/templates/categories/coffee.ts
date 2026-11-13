@@ -69,6 +69,63 @@ import img_Coffe8_gallery1 from '../../Template/coffee/Coffe-8/images/gallery1.j
 import img_Coffe8_gallery2 from '../../Template/coffee/Coffe-8/images/gallery2.jpg';
 import img_Coffe8_gallery3 from '../../Template/coffee/Coffe-8/images/gallery3.jpg';
 import img_Coffe8_gallery4 from '../../Template/coffee/Coffe-8/images/gallery4.jpg';
+import img_Coffe10_card from '../../Template/coffee/Coffe-10/images/card.jpg';
+import img_Coffe10_heroBg from '../../Template/coffee/Coffe-10/images/heroBg.jpg';
+import img_Coffe10_deck from '../../Template/coffee/Coffe-10/images/deck.jpg';
+import img_Coffe10_acoustic from '../../Template/coffee/Coffe-10/images/acoustic.jpg';
+import img_Coffe10_stove from '../../Template/coffee/Coffe-10/images/stove.jpg';
+import img_Coffe10_vinyl from '../../Template/coffee/Coffe-10/images/vinyl.jpg';
+import img_Coffe10_menu0 from '../../Template/coffee/Coffe-10/images/menu0.jpg';
+import img_Coffe10_menu1 from '../../Template/coffee/Coffe-10/images/menu1.jpg';
+import img_Coffe10_menu2 from '../../Template/coffee/Coffe-10/images/menu2.jpg';
+import img_Coffe10_menu3 from '../../Template/coffee/Coffe-10/images/menu3.jpg';
+import img_Coffe10_menu4 from '../../Template/coffee/Coffe-10/images/menu4.jpg';
+import img_Coffe10_menu5 from '../../Template/coffee/Coffe-10/images/menu5.jpg';
+import img_Coffe10_map from '../../Template/coffee/Coffe-10/images/map.jpg';
+import img_Coffe11_card from '../../Template/coffee/Coffe-11/images/card.jpg';
+import img_Coffe11_heroBg from '../../Template/coffee/Coffe-11/images/heroBg.jpg';
+import img_Coffe11_story from '../../Template/coffee/Coffe-11/images/story.jpg';
+import img_Coffe11_drink0 from '../../Template/coffee/Coffe-11/images/drink0.jpg';
+import img_Coffe11_drink1 from '../../Template/coffee/Coffe-11/images/drink1.jpg';
+import img_Coffe11_drink2 from '../../Template/coffee/Coffe-11/images/drink2.jpg';
+import img_Coffe11_drink3 from '../../Template/coffee/Coffe-11/images/drink3.jpg';
+import img_Coffe11_drink4 from '../../Template/coffee/Coffe-11/images/drink4.jpg';
+import img_Coffe11_drink5 from '../../Template/coffee/Coffe-11/images/drink5.jpg';
+import img_Coffe11_drink6 from '../../Template/coffee/Coffe-11/images/drink6.jpg';
+import img_Coffe11_drink7 from '../../Template/coffee/Coffe-11/images/drink7.jpg';
+import img_Coffe11_space0 from '../../Template/coffee/Coffe-11/images/space0.jpg';
+import img_Coffe11_space1 from '../../Template/coffee/Coffe-11/images/space1.jpg';
+import img_Coffe11_space2 from '../../Template/coffee/Coffe-11/images/space2.jpg';
+import img_Coffe11_space3 from '../../Template/coffee/Coffe-11/images/space3.jpg';
+import img_Coffe11_map from '../../Template/coffee/Coffe-11/images/map.jpg';
+import img_Coffe12_card from '../../Template/coffee/Coffe-12/images/card.jpg';
+import img_Coffe12_heroBg from '../../Template/coffee/Coffe-12/images/heroBg.jpg';
+import img_Coffe12_space0 from '../../Template/coffee/Coffe-12/images/space0.jpg';
+import img_Coffe12_space1 from '../../Template/coffee/Coffe-12/images/space1.jpg';
+import img_Coffe12_space2 from '../../Template/coffee/Coffe-12/images/space2.jpg';
+import img_Coffe12_space3 from '../../Template/coffee/Coffe-12/images/space3.jpg';
+import img_Coffe12_plant0 from '../../Template/coffee/Coffe-12/images/plant0.jpg';
+import img_Coffe12_plant1 from '../../Template/coffee/Coffe-12/images/plant1.jpg';
+import img_Coffe12_plant2 from '../../Template/coffee/Coffe-12/images/plant2.jpg';
+import img_Coffe12_plant3 from '../../Template/coffee/Coffe-12/images/plant3.jpg';
+import img_Coffe12_menuFeatured from '../../Template/coffee/Coffe-12/images/menuFeatured.jpg';
+import img_Coffe12_map from '../../Template/coffee/Coffe-12/images/map.jpg';
+import img_Coffe13_card from '../../Template/coffee/Coffe-13/images/card.jpg';
+import img_Coffe13_heroBg from '../../Template/coffee/Coffe-13/images/heroBg.jpg';
+import img_Coffe13_gallery0 from '../../Template/coffee/Coffe-13/images/gallery0.jpg';
+import img_Coffe13_gallery1 from '../../Template/coffee/Coffe-13/images/gallery1.jpg';
+import img_Coffe13_gallery2 from '../../Template/coffee/Coffe-13/images/gallery2.jpg';
+import img_Coffe13_gallery3 from '../../Template/coffee/Coffe-13/images/gallery3.jpg';
+import img_Coffe13_menu0 from '../../Template/coffee/Coffe-13/images/menu0.jpg';
+import img_Coffe13_menu1 from '../../Template/coffee/Coffe-13/images/menu1.jpg';
+import img_Coffe13_menu2 from '../../Template/coffee/Coffe-13/images/menu2.jpg';
+import img_Coffe13_menu3 from '../../Template/coffee/Coffe-13/images/menu3.jpg';
+import img_Coffe13_menu4 from '../../Template/coffee/Coffe-13/images/menu4.jpg';
+import img_Coffe13_menu5 from '../../Template/coffee/Coffe-13/images/menu5.jpg';
+import img_Coffe13_moment0 from '../../Template/coffee/Coffe-13/images/moment0.jpg';
+import img_Coffe13_moment1 from '../../Template/coffee/Coffe-13/images/moment1.jpg';
+import img_Coffe13_moment2 from '../../Template/coffee/Coffe-13/images/moment2.jpg';
+import img_Coffe13_map from '../../Template/coffee/Coffe-13/images/map.jpg';
 
 export const COFFEE_TEMPLATES: TemplateDefinition[] = [
   {
@@ -323,5 +380,113 @@ export const COFFEE_TEMPLATES: TemplateDefinition[] = [
               "defaultUrl": "https://lh3.googleusercontent.com/aida/AP1WRLtnqGi6iEPr_VHu33rdGQXmBeI4Yi4ZgH2doQnqMCYmqdbl5ZQjJouy9NbZz82ORWPUaxjvouZulgWuNuVMUYJWm0KBTksB_FkVNX0ffvN0YhyyCNQL4f_QvdcJ9qE4-HonbuOLxFxv527sjFdzk3Xo77NeaLMNWUzS6qTS9XdgTHKmzf70jsk0T8mV2wOCYtq37L9USQZt30aAYDGoGUMUzjXcfyXwa06vp0ztejAZ0CMECNKbRQqQzs8"
         }
   ],
+  },
+  {
+    id: 'coffe-10',
+    name: 'Sunset Acoustic',
+    description: 'Quán cà phê đồi thông Đà Lạt: hero toàn màn hình, 4 góc ngắm hoàng hôn, thực đơn ảnh 6 món, lịch acoustic hàng tuần và form giữ bàn trực tuyến.',
+    category: 'coffee',
+    price: 299000,
+    priceText: '299,000đ',
+    badge: 'MỚI',
+    tags: ["Acoustic", "Đặt Bàn", "Bản Đồ", "Đà Lạt"],
+    imageUrl: img_Coffe10_card,
+    component: lazy(() => import('../../Template/coffee/Coffe-10/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Coffe10_heroBg },
+      { key: 'deck', label: 'Ảnh Hiên gỗ hoàng hôn', defaultUrl: img_Coffe10_deck },
+      { key: 'acoustic', label: 'Ảnh Góc acoustic', defaultUrl: img_Coffe10_acoustic },
+      { key: 'stove', label: 'Ảnh Bếp than', defaultUrl: img_Coffe10_stove },
+      { key: 'vinyl', label: 'Ảnh Kệ đĩa than', defaultUrl: img_Coffe10_vinyl },
+      { key: 'menu0', label: 'Ảnh Món 1', defaultUrl: img_Coffe10_menu0 },
+      { key: 'menu1', label: 'Ảnh Món 2', defaultUrl: img_Coffe10_menu1 },
+      { key: 'menu2', label: 'Ảnh Món 3', defaultUrl: img_Coffe10_menu2 },
+      { key: 'menu3', label: 'Ảnh Món 4', defaultUrl: img_Coffe10_menu3 },
+      { key: 'menu4', label: 'Ảnh Món 5', defaultUrl: img_Coffe10_menu4 },
+      { key: 'menu5', label: 'Ảnh Món 6', defaultUrl: img_Coffe10_menu5 },
+      { key: 'map', label: 'Bản đồ', defaultUrl: img_Coffe10_map },
+    ],
+  },
+  {
+    id: 'coffe-11',
+    name: 'Tây Nguyên Culture',
+    description: 'Cà phê Robusta đặc sản đậm chất Tây Nguyên: thực đơn 8 món có tìm kiếm + lọc + giỏ hàng, câu chuyện nguồn gốc, gallery kiến trúc, đánh giá khách gửi được.',
+    category: 'coffee',
+    price: 399000,
+    priceText: '399,000đ',
+    badge: 'MỚI',
+    tags: ["Menu Tương Tác", "Giỏ Hàng", "Đánh Giá", "Văn Hóa"],
+    imageUrl: img_Coffe11_card,
+    component: lazy(() => import('../../Template/coffee/Coffe-11/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Coffe11_heroBg },
+      { key: 'story', label: 'Ảnh Câu chuyện', defaultUrl: img_Coffe11_story },
+      { key: 'drink0', label: 'Ảnh Đồ uống 1', defaultUrl: img_Coffe11_drink0 },
+      { key: 'drink1', label: 'Ảnh Đồ uống 2', defaultUrl: img_Coffe11_drink1 },
+      { key: 'drink2', label: 'Ảnh Đồ uống 3', defaultUrl: img_Coffe11_drink2 },
+      { key: 'drink3', label: 'Ảnh Đồ uống 4', defaultUrl: img_Coffe11_drink3 },
+      { key: 'drink4', label: 'Ảnh Đồ uống 5', defaultUrl: img_Coffe11_drink4 },
+      { key: 'drink5', label: 'Ảnh Đồ uống 6', defaultUrl: img_Coffe11_drink5 },
+      { key: 'drink6', label: 'Ảnh Đồ uống 7', defaultUrl: img_Coffe11_drink6 },
+      { key: 'drink7', label: 'Ảnh Đồ uống 8', defaultUrl: img_Coffe11_drink7 },
+      { key: 'space0', label: 'Ảnh Không gian 1', defaultUrl: img_Coffe11_space0 },
+      { key: 'space1', label: 'Ảnh Không gian 2', defaultUrl: img_Coffe11_space1 },
+      { key: 'space2', label: 'Ảnh Không gian 3', defaultUrl: img_Coffe11_space2 },
+      { key: 'space3', label: 'Ảnh Không gian 4', defaultUrl: img_Coffe11_space3 },
+      { key: 'map', label: 'Bản đồ', defaultUrl: img_Coffe11_map },
+    ],
+  },
+  {
+    id: 'coffe-12',
+    name: 'Vườn Lá Botanical',
+    description: 'Cà phê nhà kính kiểng lá Aroid & Terrarium: 4 không gian xanh, bộ sưu tập cây hiếm, menu thảo mộc, lịch workshop cuối tuần và form đăng ký giữ chỗ.',
+    category: 'coffee',
+    price: 349000,
+    priceText: '349,000đ',
+    badge: 'MỚI',
+    tags: ["Nhà Kính", "Workshop", "Kiểng Lá", "Thảo Mộc"],
+    imageUrl: img_Coffe12_card,
+    component: lazy(() => import('../../Template/coffee/Coffe-12/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Coffe12_heroBg },
+      { key: 'space0', label: 'Ảnh Không gian 1', defaultUrl: img_Coffe12_space0 },
+      { key: 'space1', label: 'Ảnh Không gian 2', defaultUrl: img_Coffe12_space1 },
+      { key: 'space2', label: 'Ảnh Không gian 3', defaultUrl: img_Coffe12_space2 },
+      { key: 'space3', label: 'Ảnh Không gian 4', defaultUrl: img_Coffe12_space3 },
+      { key: 'plant0', label: 'Ảnh Cây 1', defaultUrl: img_Coffe12_plant0 },
+      { key: 'plant1', label: 'Ảnh Cây 2', defaultUrl: img_Coffe12_plant1 },
+      { key: 'plant2', label: 'Ảnh Cây 3', defaultUrl: img_Coffe12_plant2 },
+      { key: 'plant3', label: 'Ảnh Cây 4', defaultUrl: img_Coffe12_plant3 },
+      { key: 'menuFeatured', label: 'Ảnh Menu nổi bật', defaultUrl: img_Coffe12_menuFeatured },
+      { key: 'map', label: 'Bản đồ', defaultUrl: img_Coffe12_map },
+    ],
+  },
+  {
+    id: 'coffe-13',
+    name: 'Bản Sương Mộc',
+    description: 'Cà phê săn mây vùng cao Tây Bắc: hiệu ứng mây trôi, 4 góc phong cảnh theo giờ, menu đặc sản vùng cao, lộ trình lên bản và form giữ chỗ đón mây.',
+    category: 'coffee',
+    price: 0,
+    priceText: 'Miễn phí',
+    tags: ["Săn Mây", "Vùng Cao", "Đặt Chỗ", "Bản Đồ"],
+    imageUrl: img_Coffe13_card,
+    component: lazy(() => import('../../Template/coffee/Coffe-13/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Coffe13_heroBg },
+      { key: 'gallery0', label: 'Ảnh Phong cảnh 1', defaultUrl: img_Coffe13_gallery0 },
+      { key: 'gallery1', label: 'Ảnh Phong cảnh 2', defaultUrl: img_Coffe13_gallery1 },
+      { key: 'gallery2', label: 'Ảnh Phong cảnh 3', defaultUrl: img_Coffe13_gallery2 },
+      { key: 'gallery3', label: 'Ảnh Phong cảnh 4', defaultUrl: img_Coffe13_gallery3 },
+      { key: 'menu0', label: 'Ảnh Món 1', defaultUrl: img_Coffe13_menu0 },
+      { key: 'menu1', label: 'Ảnh Món 2', defaultUrl: img_Coffe13_menu1 },
+      { key: 'menu2', label: 'Ảnh Món 3', defaultUrl: img_Coffe13_menu2 },
+      { key: 'menu3', label: 'Ảnh Món 4', defaultUrl: img_Coffe13_menu3 },
+      { key: 'menu4', label: 'Ảnh Món 5', defaultUrl: img_Coffe13_menu4 },
+      { key: 'menu5', label: 'Ảnh Món 6', defaultUrl: img_Coffe13_menu5 },
+      { key: 'moment0', label: 'Ảnh Khoảnh khắc 1', defaultUrl: img_Coffe13_moment0 },
+      { key: 'moment1', label: 'Ảnh Khoảnh khắc 2', defaultUrl: img_Coffe13_moment1 },
+      { key: 'moment2', label: 'Ảnh Khoảnh khắc 3', defaultUrl: img_Coffe13_moment2 },
+      { key: 'map', label: 'Bản đồ', defaultUrl: img_Coffe13_map },
+    ],
   },
 ];

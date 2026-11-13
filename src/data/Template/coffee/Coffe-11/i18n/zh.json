@@ -1,0 +1,225 @@
+{
+  "nav": {
+    "brand": "TÂY NGUYÊN",
+    "tagline": "Coffee & Culture",
+    "linkHome": "首页",
+    "linkStory": "故事",
+    "linkMenu": "Menu",
+    "linkSpace": "空间",
+    "linkReviews": "评价",
+    "linkContact": "联系",
+    "cta": "订位"
+  },
+  "hero": {
+    "coords": "北纬12°40' 东经108°03' • 咖啡之都邦美蜀",
+    "eyebrow": "源自红玄武岩土地的遗产",
+    "titleLine1": "一杯咖啡。",
+    "titleLine2": "千个故事。",
+    "subtitle": "以海拔800米精选的优质罗布斯塔豆唤醒所有感官。在这里,大山的气息与当代手工冲泡艺术相遇。",
+    "btnPrimary": "探索菜单",
+    "btnSecondary": "欢迎光临",
+    "badges": [
+      {
+        "title": "100%优质罗布斯塔",
+        "text": "手工采摘熟果,符合SCA标准"
+      },
+      {
+        "title": "远古红玄武岩土壤",
+        "text": "火山岩层带来丰富矿物质"
+      },
+      {
+        "title": "手工烘焙",
+        "text": "小批量烘焙,保留完整豆油风味"
+      }
+    ]
+  },
+  "story": {
+    "label": "传承之源",
+    "title": "当大地母亲通过每一滴咖啡发声",
+    "p1": "在库姆加尔红土地上,肥沃的玄武岩经历数百万年火山运动淬炼,西原罗布斯塔拥有无可比拟的浓郁风味。",
+    "p2": "每颗成熟的咖啡果都经手工挑选,在阴凉处缓慢自然发酵,并在高架木床上晾晒。长屋炉火旁回荡的铜锣声仿佛渗入每一炉烘焙。",
+    "altitudeValue": "850M",
+    "altitudeLabel": "山地海拔",
+    "captionTitle": "合作农户 • 库姆加尔",
+    "captionText": "100%手工采摘成熟果",
+    "quote": "好咖啡不是从精致的杯子开始,而是从村寨老母亲那双布满老茧的手开始——她们轻托着枝头每一串红透的果实。",
+    "author": "Y'Ngô Niê Kdăm",
+    "authorRole": "手工烘焙匠人 • 32年经验",
+    "facts": [
+      "得乐省 • 嘉莱省 • 林同省",
+      "100%原味烘焙",
+      "Fair Trade Direct"
+    ]
+  },
+  "menu": {
+    "label": "特色饮品精选",
+    "title": "本地与当代风味",
+    "subtitle": "选用单季优质罗布斯塔与每日新鲜有机草本现场调制。",
+    "searchPlaceholder": "搜索饮品...",
+    "tabAll": "全部",
+    "tabs": [
+      "传统咖啡",
+      "现代咖啡",
+      "高原特调",
+      "茶与其他"
+    ],
+    "addToCart": "加入购物袋",
+    "added": "已加入购物袋!",
+    "empty": "未找到匹配的饮品。",
+    "cartTitle": "您的品鉴袋",
+    "subtotal": "小计:",
+    "cartNote": "邦美蜀市区满150,000đ免配送费",
+    "checkout": "提交订单",
+    "orderSent": "谢谢!我们将很快联系您确认订单。",
+    "items": [
+      {
+        "cat": 1,
+        "badge": "Fine Robusta",
+        "name": "冰黑咖啡",
+        "price": "35.000đ",
+        "desc": "浓郁的得乐罗布斯塔,以铜滴漏壶冲泡,余味甘醇,带清爽的可可苦香。"
+      },
+      {
+        "cat": 1,
+        "badge": "Best Seller",
+        "name": "冰牛奶咖啡",
+        "price": "39.000đ",
+        "desc": "传统慢滴,搭配优质炼乳,醇厚浓郁,正宗西贡与高原口味。"
+      },
+      {
+        "cat": 2,
+        "badge": "三层风味",
+        "name": "三层白咖啡",
+        "price": "42.000đ",
+        "desc": "三层细腻风味:杯底暖奶香、温柔咖啡与云朵般顺滑的奶泡。"
+      },
+      {
+        "cat": 2,
+        "badge": "9 Bar Crema",
+        "name": "Espresso Fine Robusta",
+        "price": "38.000đ",
+        "desc": "100%精选优质罗布斯塔高压萃取,金黄浓厚的克丽玛。"
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "西原海盐咖啡",
+        "price": "49.000đ",
+        "desc": "咸香顺滑的奶盖与温润咖啡交融,开启难忘的风味层次。"
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "得乐奶油咖啡",
+        "price": "55.000đ",
+        "desc": "松软绵密的草原鲜奶油,与浓缩冷萃罗布斯塔交融。"
+      },
+      {
+        "cat": 4,
+        "badge": "清热解暑",
+        "name": "香茅甜橙蜜桃茶",
+        "price": "45.000đ",
+        "desc": "冷泡红茶浸入自家园香茅,配多汁甜橙与脆甜蜜桃片。"
+      },
+      {
+        "cat": 4,
+        "badge": "嫩芽",
+        "name": "特级抹茶拿铁",
+        "price": "52.000đ",
+        "desc": "石磨抹茶搭配大叻鲜奶,清雅温和,富含天然抗氧化物。"
+      }
+    ]
+  },
+  "space": {
+    "label": "建筑空间",
+    "title": "苍翠山野间的静谧",
+    "subtitle": "原汁原味的埃德长屋建筑与日式极简风格交融,为心灵提供静思的驿站。",
+    "items": [
+      {
+        "tag": "室内建筑",
+        "title": "温馨的原木空间"
+      },
+      {
+        "tag": "户外阳台",
+        "title": "晨光中的松林山丘"
+      },
+      {
+        "tag": "文化角",
+        "title": "本地织锦图案"
+      },
+      {
+        "tag": "慢吧演示",
+        "title": "手冲与冷滴吧台"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "知音之语",
+    "title": "贵宾感言",
+    "subtitle": "每一次品鉴都激励我们每天珍视这颗大山之珠。",
+    "rating": "4.9 / 5.0",
+    "ratingNote": "(1,240+条评价)",
+    "items": [
+      {
+        "quote": "第一次喝到未经调味的纯净罗布斯塔,竟有如此浓郁的可可脂与熟果干香气。空间也宁静得出奇!",
+        "name": "Lê Thúy Hằng",
+        "meta": "河内 • 2026年3月"
+      },
+      {
+        "quote": "这里的海盐咖啡堪称味觉平衡的艺术。轻盈的咸奶盖点亮了浓烈的咖啡,店员也深谙风土文化。",
+        "name": "Minh Đức Q.",
+        "meta": "胡志明市 • 2026年2月"
+      },
+      {
+        "quote": "邦美蜀市中心一处地道的本土文化空间。原木建筑、舒缓的铜锣音乐,透过木窗看雨,是极致的治愈。",
+        "name": "Hoàng Nhật Nam",
+        "meta": "岘港 • 2026年1月"
+      }
+    ],
+    "formTitle": "分享您的感受",
+    "formText": "您的意见帮助我们不断完善文化体验和每一批咖啡的品质。",
+    "nameLabel": "您的姓名",
+    "namePlaceholder": "例如:小明...",
+    "ratingLabel": "满意度",
+    "messageLabel": "评价内容",
+    "messagePlaceholder": "请分享您对饮品、服务或空间的感受...",
+    "submit": "提交评价",
+    "thanks": "感谢您的分享!"
+  },
+  "contact": {
+    "label": "本土文化空间",
+    "title": "咖啡之都的相约",
+    "subtitle": "坐落于邦美蜀市中心古树成荫的街道,是品尝早咖啡、聆听大山宁静之声的完美驿站。",
+    "addressLabel": "地址",
+    "address": "得乐省邦美蜀市胜利坊潘周桢街128号",
+    "hoursLabel": "营业时间",
+    "hours": "每天06:30–22:30(节假日照常营业)",
+    "phoneLabel": "咨询与订位热线",
+    "phone": "+84 262 388 9999",
+    "btnDirections": "导航(谷歌地图)",
+    "btnCall": "拨打热线",
+    "mapUrl": "",
+    "mapAlt": "邦美蜀地区地图",
+    "mapCardTitle": "体验空间",
+    "mapCardText": "宽敞的停车场、空调室内空间和凉风习习的山坡花园。"
+  },
+  "footer": {
+    "about": "守护并礼赞源自大山玄武岩土壤的特色罗布斯塔与高山阿拉比卡。这里连接本土建筑与当代品鉴体验。",
+    "coords": "北纬12°40' 东经108°03' – 得乐省库姆加尔",
+    "exploreTitle": "探索",
+    "contactTitle": "联系与地址",
+    "address": "得乐省邦美蜀市胜利坊阮攸街48号",
+    "phone": "+84 262 388 9999",
+    "email": "chamsoc@taynguyencoffee.vn",
+    "hours": "每天06:30 - 22:30",
+    "newsTitle": "遗产通讯",
+    "newsText": "订阅时令精选、冲泡技艺和西原文化活动资讯。",
+    "newsPlaceholder": "您的电子邮箱",
+    "newsSubmit": "提交",
+    "newsThanks": "订阅成功!",
+    "copy": "© 2026 TÂY NGUYÊN COFFEE & CULTURE",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "trace": "咖啡豆溯源"
+  }
+}

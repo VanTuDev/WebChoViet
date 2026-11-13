@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "brand": "Hiên Hoàng Hôn",
+    "place": "大叻",
+    "linkSpace": "空间",
+    "linkMenu": "菜单",
+    "linkMusic": "Acoustic",
+    "linkReviews": "评价",
+    "linkContact": "路线",
+    "cta": "订位"
+  },
+  "hero": {
+    "eyebrow": "海拔1500米 • 野战松林",
+    "titleLine1": "Hiên Hoàng Hôn",
+    "titleLine2": "& Acoustic",
+    "subtitle": "山谷落日、炭火余温与木吉他的轻柔旋律。",
+    "btnPrimary": "预订景观座位",
+    "scrollLabel": "向下滚动"
+  },
+  "spaces": {
+    "label": "四个观景角落",
+    "title": "空间与时刻",
+    "subtitle": "静谧于薄雾松林与暮色之间。",
+    "items": [
+      {
+        "tag": "180°山谷景观",
+        "title": "落日木平台",
+        "time": "16:30 – 18:00"
+      },
+      {
+        "tag": "夜晚木吉他",
+        "title": "木吉他窗边",
+        "time": "19:30"
+      },
+      {
+        "tag": "15°C的温暖",
+        "title": "炭炉与烤红薯",
+        "time": "16:00起"
+      },
+      {
+        "tag": "怀旧",
+        "title": "旧书与黑胶角",
+        "time": "郑公山之歌"
+      }
+    ]
+  },
+  "menu": {
+    "label": "温暖",
+    "title": "寒夜菜单",
+    "note": "赛达咖啡与柴火烧烤特色",
+    "items": [
+      {
+        "name": "蛋咖啡",
+        "price": "55.000đ"
+      },
+      {
+        "name": "野桂可可",
+        "price": "50.000đ"
+      },
+      {
+        "name": "洋蓟姜茶",
+        "price": "45.000đ"
+      },
+      {
+        "name": "冷萃摩卡",
+        "price": "50.000đ"
+      },
+      {
+        "name": "炭烤蜜薯",
+        "price": "35.000đ"
+      },
+      {
+        "name": "肉桂烤苹果派",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "music": {
+    "label": "每晚19:30",
+    "title": "每周木吉他演出",
+    "lineup": "Guitar • Violin • Cajon • Vocal",
+    "items": [
+      {
+        "day": "周三和周五",
+        "title": "郑公山情歌之夜",
+        "time": "19:30"
+      },
+      {
+        "day": "周六",
+        "title": "独立木吉他之夜",
+        "time": "19:30"
+      },
+      {
+        "day": "周日",
+        "title": "心语木吉他与雨天午后",
+        "time": "19:30"
+      }
+    ],
+    "note": "* 音乐附加费30,000đ(含一杯热姜茶和蜡烛)"
+  },
+  "reviews": {
+    "label": "来自您的分享",
+    "title": "时刻与评价",
+    "rating": "4.95/5",
+    "ratingNote": "来自1,200多次到访",
+    "items": [
+      {
+        "quote": "山谷落日美如画,质朴的吉他声让所有烦恼烟消云散。",
+        "name": "Hoàng Thảo",
+        "place": "河内"
+      },
+      {
+        "quote": "炭火蛋咖啡温暖香浓,阳台座位迎着松风,绝佳。",
+        "name": "明君和兰",
+        "place": "胡志明市"
+      },
+      {
+        "quote": "我在大叻去过最宁静的地方,一个难忘的看云看落日的午后。",
+        "name": "An Nhiên",
+        "place": "岘港"
+      }
+    ]
+  },
+  "booking": {
+    "label": "在线订位",
+    "title": "预订观落日座位",
+    "phoneLabel": "电话号码",
+    "phonePlaceholder": "0984 xxx xxx",
+    "dateLabel": "到访日期",
+    "timeLabel": "时段",
+    "slots": [
+      "16:00 - 落日",
+      "19:00 - 木吉他",
+      "两个时段"
+    ],
+    "submit": "预订",
+    "success": "谢谢!Hiên Hoàng Hôn将在15分钟内通过Zalo确认您的座位。"
+  },
+  "contact": {
+    "label": "前往半山之路",
+    "title": "路线与位置",
+    "address": "大叻市第11坊野战坡",
+    "distance": "距市中心约6公里",
+    "coords": "11°56'24.8\"N 108°28'49.2\"E",
+    "altitude": "海拔1,500米",
+    "mapUrl": "",
+    "mapAlt": "前往大叻Hiên Hoàng Hôn的路线图",
+    "btnDirections": "导航",
+    "items": [
+      {
+        "title": "坐标与位置",
+        "text": "大叻市第11坊野战坡小巷(开阔的180°山谷景观,视野无遮挡)。"
+      },
+      {
+        "title": "上坡指南",
+        "text": "平整的水泥路,摩托车可直达门口。宽敞停车场可停4至16座车,有工作人员引导。"
+      },
+      {
+        "title": "最佳落日时段",
+        "text": "每天16:30–18:00。建议16:15前到达,挑选木平台边的心仪座位。"
+      }
+    ]
+  },
+  "footer": {
+    "brand": "Hiên Hoàng Hôn",
+    "address": "大叻第11坊野战坡",
+    "hours": "06:30 – 22:30",
+    "phone": "0984 898 321",
+    "hotlineLabel": "Hotline",
+    "copy": "© 2026 Hiên Hoàng Hôn & Acoustic"
+  }
+}

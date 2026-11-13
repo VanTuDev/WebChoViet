@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "brand": "Bản Sương Mộc",
+    "tagline": "Cà phê & chạm mây đại ngàn",
+    "weather": "Tà Xùa • 14°C Biển mây bồng bềnh",
+    "linkHome": "Trang chủ",
+    "linkGallery": "Phong cảnh quán",
+    "linkMenu": "Thực đơn vùng cao",
+    "linkReviews": "Khoảnh khắc & đánh giá",
+    "linkContact": "Chỉ đường & liên hệ",
+    "cta": "Giữ chỗ"
+  },
+  "hero": {
+    "eyebrow": "Đỉnh dốc Tà Xùa • Bắc Yên",
+    "title": "Chạm mây giữa đại ngàn Tây Bắc",
+    "subtitle": "Nơi mây luồn qua kẽ ngón tay và hương cà phê mộc đánh thức bản làng.",
+    "btnPrimary": "Giữ chỗ đón mây",
+    "btnSecondary": "Xem 4 góc chạm mây"
+  },
+  "gallery": {
+    "title": "Phong cảnh & 4 góc chạm mây",
+    "subtitle": "Mỗi khoảnh khắc trong ngày là một bức tranh thủy mặc độc bản giữa đất trời Tây Bắc.",
+    "cornerLabel": "Góc",
+    "items": [
+      {
+        "time": "05:45 AM",
+        "title": "Hiên mây sương sớm",
+        "text": "Biển mây tràn qua mũi giày, tĩnh lặng nguyên sơ."
+      },
+      {
+        "time": "17:30 PM",
+        "title": "Bếp củi than hồng",
+        "text": "Mùi gỗ thông sồi già và hơi ấm vỗ về ngày tàn."
+      },
+      {
+        "time": "09:30 AM",
+        "title": "Bàn trà ruộng vàng",
+        "text": "Ngắm từng nấc thang vàng óng trĩu hạt dưới nắng."
+      },
+      {
+        "time": "18:00 PM",
+        "title": "Hoàng hôn thung lũng",
+        "text": "Ánh đỏ thẫm nhuộm đỉnh đèo trước khi đêm về."
+      }
+    ]
+  },
+  "menu": {
+    "label": "Chế tác thủ công",
+    "title": "Hương vị đại ngàn",
+    "subtitle": "Chế tác thủ công từ nông sản và thảo dược Tây Bắc",
+    "items": [
+      {
+        "tag": "Arabica núi cao",
+        "name": "Cà phê mắc khén muối rừng",
+        "desc": "Vị đắng mộc quyện cay nồng ấm mắc khén rừng già.",
+        "price": "45.000đ"
+      },
+      {
+        "tag": "Thu hái bản địa",
+        "name": "Trà cổ thụ Shan Tuyết Tà Xùa",
+        "desc": "Búp trà trắng tuyết trên cây cổ thụ 300 năm.",
+        "price": "55.000đ"
+      },
+      {
+        "tag": "Mật khoái rừng",
+        "name": "Cacao nóng mật ong rừng & quế",
+        "desc": "Mật ong khoái rừng nguyên chất, thơm ấm quế nướng củi.",
+        "price": "50.000đ"
+      },
+      {
+        "tag": "Trứng gà bản",
+        "name": "Cà phê trứng bếp củi than hồng",
+        "desc": "Lớp kem trứng đánh bông ngậy ấm lòng sớm mai sương lạnh.",
+        "price": "55.000đ"
+      },
+      {
+        "tag": "Mận rừng Tà Xùa",
+        "name": "Bánh ngô nướng tro & mật mận",
+        "desc": "Giòn rụm hương bắp vùng cao chấm mật quả mận chín mọng.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Thảo dược tự nhiên",
+        "name": "Trà thảo mộc táo mèo ngâm gừng",
+        "desc": "Thanh nhiệt giữ ấm cổ họng giữa tiết trời non cao.",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Khoảnh khắc & lòng tin",
+    "rating": "4.96",
+    "ratingNote": "trên 5 sao",
+    "items": [
+      {
+        "quote": "Đứng ở hiên nhà Bản Sương Mộc lúc 6h sáng, cảm giác mây ngập tới tận đầu gối. Ly cà phê mắc khén ấm sực xua tan cái lạnh 12 độ của Tà Xùa."
+      },
+      {
+        "quote": "Quán làm bằng gỗ pơ-mu thơm nồng. Ngồi cạnh bếp lửa nướng bánh ngô uống Shan Tuyết cổ thụ, bình yên đến mức không muốn về phố nữa."
+      },
+      {
+        "quote": "Đường lên dốc có chút quanh co nhưng đường bê tông xe 7 chỗ vào tận sân. Tầm nhìn 360 độ ôm trọn thung lũng không góc chết!"
+      }
+    ]
+  },
+  "route": {
+    "title": "Lộ trình lên bản",
+    "subtitle": "Đường bê tông kiên cố, uốn lượn theo sườn thông già ngập tràn mây sớm.",
+    "items": [
+      {
+        "title": "Xe máy phượt",
+        "text": "Xe số, xe côn đi dễ dàng. Đường bê tông sạch, có bãi đậu an toàn ngay cổng gỗ."
+      },
+      {
+        "title": "Ô tô 4-7-16 chỗ",
+        "text": "Khuyến khích xe gầm cao. Bãi đỗ xe ô tô rộng rãi, có nhân viên hướng dẫn quay đầu."
+      }
+    ],
+    "mapUrl": "",
+    "mapAlt": "Bản đồ chỉ đường đến Bản Sương Mộc, Tà Xùa",
+    "btnMaps": "Mở bản đồ"
+  },
+  "booking": {
+    "title": "Giữ chỗ đón mây",
+    "subtitle": "Số lượng ghế hiên mây giới hạn vào khung giờ vàng bình minh và hoàng hôn.",
+    "nameLabel": "Họ và tên của bạn",
+    "namePlaceholder": "Ví dụ: Hoàng Tuấn Anh",
+    "phoneLabel": "Số điện thoại / Zalo",
+    "phonePlaceholder": "0988 xxx xxx",
+    "dateLabel": "Ngày ghé quán",
+    "timeLabel": "Khung giờ săn mây",
+    "slots": [
+      "Bình minh: 05:30 - 08:30",
+      "Hoàng hôn: 16:30 - 18:30",
+      "Ban ngày: 09:00 - 16:00"
+    ],
+    "seatLabel": "Vị trí ngồi ưu tiên",
+    "seats": [
+      "Hiên mây sương sớm (tầng cao)",
+      "Bếp củi than hồng (ấm cúng trong nhà)",
+      "Bàn trà ruộng bậc thang (góc thoáng)"
+    ],
+    "submit": "Đăng ký giữ chỗ",
+    "successTitle": "Đã tiếp nhận thông tin!",
+    "successText": "Quản gia Bản Sương Mộc sẽ gửi tin nhắn Zalo kèm dự báo mây và vị trí bàn dành riêng cho bạn trong 15 phút.",
+    "again": "Đăng ký thêm vị trí khác"
+  },
+  "footer": {
+    "about": "Điểm dừng chân an yên trên đỉnh dốc ngắm trọn thung lũng mây Tà Xùa. Tận hưởng hương cà phê Tây Bắc rang mộc bên bếp lửa ấm đượm mùi gỗ thông sồi già.",
+    "place": "Đỉnh gió Tà Xùa • Bắc Yên • Sơn La",
+    "villageTitle": "Bản làng & vị trí",
+    "address": "Bản Đỉnh Gió, Xã Tà Xùa, Huyện Bắc Yên, Tỉnh Sơn La",
+    "distance": "Cách biển mây Sống Lưng Khủng Long 3.5 km",
+    "hours": "Mở cửa: 05:30 - 22:30 (đón bình minh & ngắm biển mây)",
+    "contactTitle": "Liên hệ & hỗ trợ đón mây",
+    "hotline": "Hotline / Zalo: 0988 567 890",
+    "phone": "0988 567 890",
+    "bookingLine": "Đặt bàn ngắm mây: 0912 345 678",
+    "email": "bansuongmoc.taxua@gmail.com",
+    "forecastTitle": "Dự báo & cẩm nang săn mây",
+    "forecastLabel": "Biển mây hôm nay",
+    "forecastValue": "Xác suất 95%",
+    "forecastText": "Sương đọng sớm từ 05:45 đến 09:30. Khuyến khích du khách mang áo khoác ấm và giữ trật tự bản làng.",
+    "copy": "© 2026 Bản Sương Mộc - Cà phê & chạm mây đại ngàn Tây Bắc. Tự hào hạt cà phê Việt.",
+    "slogan": "Giữ gìn sự trong lành của núi rừng đại ngàn"
+  }
+}

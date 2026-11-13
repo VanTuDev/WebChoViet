@@ -1,0 +1,245 @@
+{
+  "nav": {
+    "brand": "Vuon La Botanical",
+    "linkSpace": "Spaces",
+    "linkPlants": "Plants",
+    "linkMenu": "Menu",
+    "linkWorkshop": "Workshop",
+    "linkReviews": "Reviews",
+    "linkContact": "Location",
+    "cta": "Join a workshop"
+  },
+  "hero": {
+    "badge": "Botanical Oasis & Glasshouse Cafe",
+    "title": "Touch the green and nourish your soul with tropical foliage",
+    "subtitle": "A sunlit glasshouse café with a collection of rare Aroid foliage plants and calm Terrarium workshops every weekend.",
+    "btnPrimary": "Join this week's workshop",
+    "btnSecondary": "Explore the green corners",
+    "stats": [
+      "120+ foliage species",
+      "Sat & Sun workshops",
+      "Organic tea & coffee",
+      "Fresh microclimate"
+    ]
+  },
+  "spaces": {
+    "label": "Green spaces",
+    "title": "Four authentic experiences at Vuon La",
+    "subtitle": "Every corner is its own microclimate, where leaves drink the sun and people find quiet connection again.",
+    "items": [
+      {
+        "tag": "Main area",
+        "title": "Glasshouse of giant Aroids & Monstera",
+        "text": "A glass frame catches 360° natural light, paired with a fine misting system. Watch decades-old Monstera Deliciosa canopies shade the wooden tables."
+      },
+      {
+        "tag": "Workshop Station",
+        "title": "Terrarium workshop table",
+        "text": "A craft space with velvet moss, volcanic pebbles, activated charcoal and fine glass jars to build a miniature landscape to take home."
+      },
+      {
+        "tag": "Stillness",
+        "title": "Reading nook under the Philodendron",
+        "text": "A natural oak table, hand-woven rattan chairs and botany magazines — ideal for a gentle working morning."
+      },
+      {
+        "tag": "Nursery",
+        "title": "Seedling counter & worm-casting substrate",
+        "text": "Pick healthy foliage pots acclimated to Saigon's climate, with a specialised substrate bag for aerial roots."
+      }
+    ]
+  },
+  "plants": {
+    "label": "Featured collection",
+    "title": "4 foliage masterpieces you will admire",
+    "note": "Propagated & micro-cared for in our garden",
+    "lightLabel": "Light:",
+    "humidityLabel": "Humidity:",
+    "items": [
+      {
+        "tag": "Very rare",
+        "name": "Monstera Variegata",
+        "local": "White-prince Aroid",
+        "light": "70% diffused",
+        "humidity": "65 - 80%"
+      },
+      {
+        "tag": "Velvet leaf",
+        "name": "Philodendron Melanochrysum",
+        "local": "Black-gold velvet",
+        "light": "Under canopy",
+        "humidity": "75 - 85%"
+      },
+      {
+        "tag": "Silver veins",
+        "name": "Anthurium Clarinervium",
+        "local": "Crystal heart",
+        "light": "Soft bright",
+        "humidity": "60 - 70%"
+      },
+      {
+        "tag": "Noble",
+        "name": "Alocasia Frydek Velvet",
+        "local": "Green velvet taro",
+        "light": "Partial shade",
+        "humidity": "70 - 90%"
+      }
+    ],
+    "callout": {
+      "title": "Need help diagnosing your plant?",
+      "text": "Bring a photo of the leaves or the pot — our foliage specialist will check the roots and measure humidity for free.",
+      "btn": "Book a plant chat"
+    }
+  },
+  "menu": {
+    "label": "Vuon La menu",
+    "title": "Craft coffee & herbal tea",
+    "subtitle": "Brewed from pure Cau Dat Arabica beans with herbs grown organically in our glasshouse.",
+    "featuredBadge": "100% natural",
+    "featuredText": "Rustic flavours beneath the canopy",
+    "items": [
+      {
+        "name": "Wild-herb rosemary cold brew",
+        "desc": "Arabica cold-brewed for 18 hours with warm, fragrant fresh rosemary oil",
+        "price": "60.000đ"
+      },
+      {
+        "name": "Natural oat matcha latte",
+        "desc": "Kyoto-grade Uji matcha blended with mild, nutty oat milk",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Chamomile, red date & goji tea",
+        "desc": "Nourishing and cleansing, served with lightly sweet wildflower honey",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Green celery & apple juice",
+        "desc": "100% Da Lat celery, organic green apple and a fresh lemon slice",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Vegan baked oat banana cake",
+        "desc": "No refined sugar — natural sweetness from ripe banana and sliced almond",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "workshop": {
+    "label": "Weekend activities",
+    "title": "Terrarium & Aroid art workshop schedule",
+    "subtitle": "Each weekend, step away from the screen to touch soil, smell damp moss and build a complete miniature ecosystem by hand.",
+    "priceLabel": "All-inclusive price",
+    "price": "350,000đ / person",
+    "items": [
+      {
+        "day": "This Saturday",
+        "time": "09:00 – 11:30",
+        "title": "Create a forest-moss Terrarium ecosystem",
+        "text": "Discover the water cycle inside a sealed jar, layering charcoal, gravel and soil against rot, and planting natural velvet moss.",
+        "perks": [
+          "Includes a European glass jar and specialist tweezers",
+          "Includes one herbal drink of your choice"
+        ],
+        "seats": "8/12 seats booked",
+        "btn": "Reserve Saturday"
+      },
+      {
+        "day": "This Sunday",
+        "time": "14:30 – 17:00",
+        "title": "The art of Aroid propagation & substrate mixing",
+        "text": "Secrets of mixing New Zealand pine bark, pumice and peat for healthy roots that resist rainy-season shock.",
+        "perks": [
+          "Hands-on Monstera node cutting to take home",
+          "Includes a 2 kg bag of Organic Aroid Soil"
+        ],
+        "seats": "6/10 seats booked",
+        "btn": "Reserve Sunday"
+      }
+    ],
+    "form": {
+      "title": "Reserve a workshop seat",
+      "nameLabel": "Full name",
+      "phoneLabel": "Phone number",
+      "sessionLabel": "Session",
+      "submit": "Send registration",
+      "success": "Thank you! Vuon La will contact you to confirm your seat within 15 minutes."
+    }
+  },
+  "reviews": {
+    "title": "Words from plant lovers",
+    "subtitle": "Average rating 4.96/5 from 850+ visits and workshop students.",
+    "items": [
+      {
+        "quote": "Who would have thought Thao Dien hides a glasshouse so far from traffic noise. I finished a lovely Terrarium for my desk and feel lighter every time I look at it.",
+        "name": "Hương Ly",
+        "role": "Saturday workshop student"
+      },
+      {
+        "quote": "The rosemary cold brew is unique and delicious. Monstera leaves cast cool shade while sunlight sparkles through the glass roof like a European fairytale garden.",
+        "name": "Minh Khang",
+        "role": "Landscape architect"
+      },
+      {
+        "quote": "The staff patiently showed me how to care for my yellowing Philodendron from home. You can feel a sincere love of nature in every corner.",
+        "name": "Ánh Nguyệt",
+        "role": "Foliage hobbyist"
+      }
+    ]
+  },
+  "contact": {
+    "label": "A peaceful destination",
+    "title": "Location & directions",
+    "subtitle": "Set on the quiet Thao Dien peninsula, shaded by greenery along a dreamy bend of the Saigon River.",
+    "coords": "10°48'14.2\"N 106°44'02.5\"E",
+    "mapUrl": "",
+    "mapAlt": "Directions map to Vuon La Botanical Cafe in Thao Dien",
+    "mapBadge": "Vườn Lá Sanctuary",
+    "btnOpenMaps": "Open in Google Maps",
+    "btnDirections": "Directions",
+    "area": "Thao Dien peninsula, near Xuan Thuy & Nguyen Van Huong streets",
+    "drive": "5 minutes' drive from Saigon Bridge",
+    "items": [
+      {
+        "title": "Sanctuary address",
+        "text": "124/8 Ven Rung Sinh Thai Street, Thao Dien Ward, Thu Duc City, Ho Chi Minh City",
+        "note": "A wide car-friendly alley with plenty of shade trees"
+      },
+      {
+        "title": "Opening hours",
+        "text": "07:30 – 21:30 (Monday to Sunday)",
+        "note": "Workshops run on Saturdays & Sundays"
+      },
+      {
+        "title": "Parking & access",
+        "text": "Shaded motorbike and car parking with attendants. Turn off Xuan Thuy street into the green alley — just 200 m.",
+        "note": ""
+      }
+    ],
+    "phoneLabel": "Hotline & route help",
+    "phone": "0908 123 889",
+    "phoneNote": "Seating advice, workshop sign-up and location help via Zalo"
+  },
+  "footer": {
+    "about": "A tranquil meeting place in the heart of the city, blending rustic craft-coffee aromas with the stillness of a tropical forest of aroids, green moss and delicate terrariums.",
+    "hoursTitle": "Hours & experiences",
+    "hoursText": "Every day we welcome you to breathe fresh air and enjoy herbal drinks.",
+    "hours": "07:30 – 21:30",
+    "days": "Monday to Sunday",
+    "workshopNote": "Workshops every Saturday & Sunday",
+    "contactTitle": "Glasshouse & contact",
+    "address": "124/8 Ven Rung Sinh Thai Street, Thao Dien Ward, Thu Duc City, Ho Chi Minh City",
+    "phone": "0908 123 889",
+    "phoneLabel": "Workshop hotline",
+    "email": "botanical@vuonlacaphe.vn",
+    "newsTitle": "Plant-lover newsletter",
+    "newsText": "Subscribe for rare foliage care guides, terrarium workshop schedules and green-week offers.",
+    "newsPlaceholder": "Your email...",
+    "newsThanks": "Subscribed successfully!",
+    "newsNote": "No spam. Just a sincere love of plants.",
+    "copy": "© 2026 Vườn Lá & Cà Phê Sanctuary",
+    "policy1": "Plant-care policy",
+    "policy2": "Workshop terms",
+    "policy3": "Privacy"
+  }
+}

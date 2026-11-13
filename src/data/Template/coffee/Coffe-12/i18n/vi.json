@@ -1,0 +1,245 @@
+{
+  "nav": {
+    "brand": "Vườn Lá Botanical",
+    "linkSpace": "Không gian",
+    "linkPlants": "Kiểng lá",
+    "linkMenu": "Thực đơn",
+    "linkWorkshop": "Workshop",
+    "linkReviews": "Đánh giá",
+    "linkContact": "Vị trí",
+    "cta": "Đăng ký workshop"
+  },
+  "hero": {
+    "badge": "Botanical Oasis & Glasshouse Cafe",
+    "title": "Chạm vào màu xanh & nuôi dưỡng tâm hồn cùng kiểng lá nhiệt đới",
+    "subtitle": "Không gian cà phê nhà kính ngập tràn ánh sáng tự nhiên, bộ sưu tập cây kiểng lá Aroid quý hiếm và những buổi workshop Terrarium an yên mỗi dịp cuối tuần.",
+    "btnPrimary": "Đăng ký workshop tuần này",
+    "btnSecondary": "Khám phá góc xanh",
+    "stats": [
+      "Hơn 120 loài kiểng lá",
+      "Workshop T7 & CN",
+      "Trà & cà phê hữu cơ",
+      "Vi khí hậu tươi mát"
+    ]
+  },
+  "spaces": {
+    "label": "Không gian xanh",
+    "title": "Bốn trải nghiệm nguyên bản tại Vườn Lá",
+    "subtitle": "Mỗi góc vườn là một vi khí hậu độc lập, nơi lá cây đón ánh nắng chan hòa và con người tìm lại sự kết nối tĩnh tại.",
+    "items": [
+      {
+        "tag": "Khu vực chính",
+        "title": "Khu nhà kính Aroid & Monstera khổng lồ",
+        "text": "Hệ giàn kính đón sáng 360 độ tự nhiên kết hợp dàn phun sương ẩm mịn. Nơi bạn ngắm những tán Monstera Deliciosa hàng chục năm tuổi rủ bóng xuống bàn mộc."
+      },
+      {
+        "tag": "Workshop Station",
+        "title": "Bàn trải nghiệm workshop Terrarium",
+        "text": "Không gian thủ công trang bị rêu nhung, đá cuội núi lửa, than hoạt tính và bình thủy tinh cao cấp để tự tay kiến tạo tiểu cảnh mang về."
+      },
+      {
+        "tag": "Tĩnh lặng",
+        "title": "Góc đọc sách dưới tán Philodendron",
+        "text": "Bàn gỗ sồi mộc, ghế mây đan thủ công cùng tạp chí thực vật học, lý tưởng cho buổi sáng làm việc nhẹ nhàng."
+      },
+      {
+        "tag": "Vườn ươm",
+        "title": "Quầy cây giống & giá thể trùn quế",
+        "text": "Tự tay chọn những chậu kiểng lá khỏe mạnh thuần khí hậu Sài Gòn, kèm túi giá thể chuyên dụng cho rễ gió."
+      }
+    ]
+  },
+  "plants": {
+    "label": "Bộ sưu tập tiêu biểu",
+    "title": "4 tuyệt tác kiểng lá bạn sẽ chiêm ngưỡng",
+    "note": "Được nhân giống & chăm sóc vi mô tại vườn",
+    "lightLabel": "Ánh sáng:",
+    "humidityLabel": "Độ ẩm:",
+    "items": [
+      {
+        "tag": "Rất hiếm",
+        "name": "Monstera Variegata",
+        "local": "Bạch Mã Hoàng Tử Aroid",
+        "light": "Tán xạ 70%",
+        "humidity": "65 - 80%"
+      },
+      {
+        "tag": "Lá nhung",
+        "name": "Philodendron Melanochrysum",
+        "local": "Hoàng Kim Hắc Nhung",
+        "light": "Dưới tán cây",
+        "humidity": "75 - 85%"
+      },
+      {
+        "tag": "Gân bạc",
+        "name": "Anthurium Clarinervium",
+        "local": "Trái tim pha lê",
+        "light": "Sáng dịu nhẹ",
+        "humidity": "60 - 70%"
+      },
+      {
+        "tag": "Quý phái",
+        "name": "Alocasia Frydek Velvet",
+        "local": "Khoai môn xanh nhung",
+        "light": "Bóng râm bán phần",
+        "humidity": "70 - 90%"
+      }
+    ],
+    "callout": {
+      "title": "Cần tư vấn chữa bệnh cho cây của bạn?",
+      "text": "Mang ảnh chụp lá hoặc chậu cây đến quán, chuyên viên kiểng lá sẽ kiểm tra rễ và đo độ ẩm miễn phí.",
+      "btn": "Đặt bàn trò chuyện cây"
+    }
+  },
+  "menu": {
+    "label": "Thực đơn Vườn Lá",
+    "title": "Cà phê thủ công & trà dược liệu",
+    "subtitle": "Pha chế từ nguồn hạt cà phê Arabica Cầu Đất nguyên chất kết hợp thảo mộc trồng hữu cơ tại vườn nhà kính.",
+    "featuredBadge": "100% thuần tự nhiên",
+    "featuredText": "Thưởng vị mộc mạc giữa tán cây",
+    "items": [
+      {
+        "name": "Cold brew hương thảo mộc rừng",
+        "desc": "Cà phê Arabica ủ lạnh 18 giờ, tinh dầu hương thảo tươi thơm nồng ấm",
+        "price": "60.000đ"
+      },
+      {
+        "name": "Matcha latte yến mạch mộc",
+        "desc": "Bột matcha Uji chuẩn Kyoto hòa quyện cùng sữa yến mạch béo bùi dịu nhẹ",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Trà hoa cúc táo đỏ kỷ tử",
+        "desc": "Dưỡng nhan, thanh lọc cơ thể, dùng kèm mật ong hoa rừng ngọt thanh",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Nước ép xanh celery & green apple",
+        "desc": "100% cần tây Đà Lạt, táo xanh hữu cơ và lát chanh vàng tươi mát",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Bánh chuối nướng yến mạch thuần chay",
+        "desc": "Không đường tinh luyện, vị ngọt tự nhiên từ chuối mật và hạnh nhân lát",
+        "price": "45.000đ"
+      }
+    ]
+  },
+  "workshop": {
+    "label": "Hoạt động cuối tuần",
+    "title": "Lịch workshop nghệ thuật Terrarium & Aroid",
+    "subtitle": "Mỗi cuối tuần, hãy rời xa màn hình máy tính để chạm vào đất, ngửi mùi rêu ẩm và tự tay tạo nên một hệ sinh thái thu nhỏ trọn vẹn.",
+    "priceLabel": "Chi phí trọn gói",
+    "price": "350.000đ / người",
+    "items": [
+      {
+        "day": "Thứ Bảy tuần này",
+        "time": "09:00 – 11:30",
+        "title": "Sáng tạo hệ sinh thái Terrarium rêu rừng",
+        "text": "Khám phá cấu trúc tuần hoàn nước trong bình kín, kỹ thuật xếp lớp than - sỏi - đất chống úng và cấy rêu nhung tự nhiên.",
+        "perks": [
+          "Tặng bình thủy tinh châu Âu và dụng cụ nhíp chuyên dụng",
+          "Bao gồm 1 phần nước uống thảo mộc tuỳ chọn"
+        ],
+        "seats": "Đã đăng ký 8/12 ghế",
+        "btn": "Giữ chỗ Thứ 7"
+      },
+      {
+        "day": "Chủ Nhật tuần này",
+        "time": "14:30 – 17:00",
+        "title": "Nghệ thuật nhân giống & trộn giá thể Aroid",
+        "text": "Bí quyết phối trộn vỏ thông New Zealand, đá bọt Pumice, than bùn để rễ kiểng lá khỏe mạnh, chống sốc nhiệt mùa mưa.",
+        "perks": [
+          "Thực hành cắt ươm node Monstera mang về nuôi",
+          "Tặng 1 túi giá thể Organic Aroid Soil 2kg"
+        ],
+        "seats": "Đã đăng ký 6/10 ghế",
+        "btn": "Giữ chỗ Chủ Nhật"
+      }
+    ],
+    "form": {
+      "title": "Đăng ký giữ chỗ workshop",
+      "nameLabel": "Họ và tên",
+      "phoneLabel": "Số điện thoại",
+      "sessionLabel": "Buổi workshop",
+      "submit": "Gửi đăng ký",
+      "success": "Cảm ơn bạn! Vườn Lá sẽ liên hệ xác nhận chỗ trong vòng 15 phút."
+    }
+  },
+  "reviews": {
+    "title": "Cảm nhận từ những người yêu cây",
+    "subtitle": "Đánh giá trung bình 4.96/5 từ hơn 850 lượt ghé thăm và học viên workshop.",
+    "items": [
+      {
+        "quote": "Không ngờ giữa Thảo Điền lại có một nhà kính tách biệt hẳn với tiếng ồn xe cộ. Mình đã làm xong bình Terrarium xinh xắn để bàn làm việc, nhìn ngắm mỗi ngày thấy tinh thần nhẹ nhõm hẳn.",
+        "name": "Hương Ly",
+        "role": "Học viên workshop Thứ 7"
+      },
+      {
+        "quote": "Cà phê cold brew hương thảo rất độc đáo và hợp vị. Tán lá Monstera phủ râm mát rượi, ánh nắng rọi qua mái kính lung linh như một khu vườn cổ tích châu Âu.",
+        "name": "Minh Khang",
+        "role": "Kiến trúc sư cảnh quan"
+      },
+      {
+        "quote": "Được bạn nhân viên hướng dẫn nhiệt tình cách chăm sóc cây Philodendron bị vàng lá mang từ nhà đến. Cảm nhận được tình yêu thiên nhiên chân thành trong từng góc quán.",
+        "name": "Ánh Nguyệt",
+        "role": "Người chơi kiểng lá"
+      }
+    ]
+  },
+  "contact": {
+    "label": "Điểm đến an yên",
+    "title": "Vị trí & bản đồ chỉ đường",
+    "subtitle": "Tọa lạc tại bán đảo Thảo Điền yên tĩnh, rợp bóng cây xanh ôm trọn khúc quanh sông Sài Gòn mộng mơ.",
+    "coords": "10°48'14.2\"N 106°44'02.5\"E",
+    "mapUrl": "",
+    "mapAlt": "Bản đồ chỉ dẫn đến Vườn Lá Botanical Cafe tại Thảo Điền",
+    "mapBadge": "Vườn Lá Sanctuary",
+    "btnOpenMaps": "Mở trên Google Maps",
+    "btnDirections": "Chỉ đường",
+    "area": "Khu vực bán đảo Thảo Điền, gần trục đường Xuân Thủy & Nguyễn Văn Hưởng",
+    "drive": "Cách cầu Sài Gòn 5 phút lái xe",
+    "items": [
+      {
+        "title": "Địa chỉ Sanctuary",
+        "text": "124/8 Đường Ven Rừng Sinh Thái, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+        "note": "Hẻm xe hơi rộng rãi, nhiều cây xanh bóng mát"
+      },
+      {
+        "title": "Giờ đón khách",
+        "text": "07:30 – 21:30 (Thứ Hai đến Chủ Nhật)",
+        "note": "Workshop diễn ra vào Thứ Bảy & Chủ Nhật"
+      },
+      {
+        "title": "Chỉ dẫn đỗ xe & di chuyển",
+        "text": "Bãi đỗ xe máy và ô tô râm mát có bảo vệ hướng dẫn. Rẽ từ trục đường Xuân Thủy vào hẻm cây xanh chỉ 200m.",
+        "note": ""
+      }
+    ],
+    "phoneLabel": "Hotline & hỗ trợ đường đi",
+    "phone": "0908 123 889",
+    "phoneNote": "Tư vấn chỗ ngồi, đăng ký workshop & hỗ trợ vị trí qua Zalo"
+  },
+  "footer": {
+    "about": "Một điểm hẹn thanh bình giữa lòng thành phố, nơi hòa quyện hương thơm cà phê thủ công mộc mạc và sự tĩnh lặng của khu rừng nhiệt đới kiểng lá aroid, rêu xanh và terrarium tinh tế.",
+    "hoursTitle": "Giờ mở cửa & trải nghiệm",
+    "hoursText": "Mỗi ngày chào đón bạn đến hít thở bầu không khí tinh khôi và thưởng thức đồ uống thảo mộc.",
+    "hours": "07:30 – 21:30",
+    "days": "Thứ Hai đến Chủ Nhật",
+    "workshopNote": "Workshop tổ chức mỗi Thứ Bảy & Chủ Nhật",
+    "contactTitle": "Nhà kính & liên hệ",
+    "address": "124/8 Đường Ven Rừng Sinh Thái, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+    "phone": "0908 123 889",
+    "phoneLabel": "Hotline workshop",
+    "email": "botanical@vuonlacaphe.vn",
+    "newsTitle": "Bản tin người yêu cây",
+    "newsText": "Đăng ký nhận cẩm nang chăm sóc kiểng lá quý hiếm, lịch workshop terrarium và ưu đãi tuần lễ xanh.",
+    "newsPlaceholder": "Email của bạn...",
+    "newsThanks": "Đã đăng ký thành công!",
+    "newsNote": "Không spam. Chỉ chia sẻ tình yêu thảo mộc nguyên bản.",
+    "copy": "© 2026 Vườn Lá & Cà Phê Sanctuary",
+    "policy1": "Chính sách chăm cây",
+    "policy2": "Điều khoản workshop",
+    "policy3": "Bảo mật thông tin"
+  }
+}
