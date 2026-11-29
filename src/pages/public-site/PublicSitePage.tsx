@@ -195,7 +195,7 @@ function TemplateSite({ config, isTenantHost }: { config: SiteConfig; isTenantHo
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
           </div>
         }>
-          <Component lang={activeLang} />
+          <div className="tpl-font"><Component lang={activeLang} /></div>
         </Suspense>
       </TemplateCustomProvider>
 

@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "brand": "Thông Reo Homestay",
+    "linkStays": "Tents & Cabins",
+    "linkCampfire": "Campfire & Grilled chicken",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "Mang Den · Central Highlands forest",
+    "title": "Thong Reo Camp & Homestay",
+    "subtitle": "Tucked among green pine hills and Central Highlands morning mist — wake up to the forest wind, and gather at night around the campfire for grilled chicken and bamboo-tube rice.",
+    "btnPrimary": "Message on Zalo to hold a tent",
+    "btnSecondary": "Campfire & Grilled chicken"
+  },
+  "stays": {
+    "label": "Among the pines & trees",
+    "title": "Highland tents & wooden cabins",
+    "priceRange": "VND 650,000 – 1,450,000 / night",
+    "items": [
+      {
+        "name": "Wooden-Deck Glamping Tent",
+        "meta": "2–4 guests · Deck under the pines",
+        "price": "VND 650,000",
+        "features": ["Thick mattress & down duvet for warm nights", "Private wooden porch for phin coffee in the mist"],
+        "cta": "Book a tent on Zalo"
+      },
+      {
+        "name": "Pine Hill Cabin",
+        "meta": "2–6 guests · Glass doors over the valley",
+        "price": "VND 1,450,000",
+        "features": ["Views straight out to the forest and sea of clouds", "Free firewood for an evening campfire"],
+        "cta": "Ask about the cabin on Zalo"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Comforts in the forest",
+    "title": "Close to nature, nothing missing",
+    "items": [
+      { "label": "Free campfire wood" },
+      { "label": "24/7 hot water" },
+      { "label": "Thick down duvets" },
+      { "label": "Morning phin coffee" },
+      { "label": "Wi-Fi in the common area" },
+      { "label": "Large parking area" },
+      { "label": "Pre-order grilled chicken" },
+      { "label": "Trekking guidance" }
+    ]
+  },
+  "campfire": {
+    "label": "Local specialties & evening experiences",
+    "title": "Campfire & Grilled chicken",
+    "desc": "When the mountain mist turns cold, the charcoal pit in the pine meadow starts to glow — free-range chicken grilled with wild pepper leaves, served with bamboo-tube rice and warm ginger tea.",
+    "items": [
+      {
+        "title": "Campfire under the pines",
+        "desc": "Dry pine wood · Wooden benches · Acoustic guitar nightly at 7:30 pm",
+        "tag": "Free"
+      },
+      {
+        "title": "Grilled chicken, bamboo rice & wild greens",
+        "desc": "Hill-raised chicken marinated with basil, charcoal-grilled · 3 bamboo-tube rice",
+        "tag": "VND 350,000 / tray"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "What guests say after the forest trip",
+    "count": "120+ friend groups & families",
+    "items": [
+      {
+        "quote": "Sitting around the fire in the pine forest at night, eating crispy grilled chicken dipped in wild pepper salt with hot bamboo-tube rice — pure Central Highlands.",
+        "name": "Nhat Minh · Ho Chi Minh City",
+        "stay": "Glamping Tent",
+        "rating": 5
+      },
+      {
+        "quote": "Fresh air — open the cabin door and it's all pine trees and morning mist. The host had firewood and hot water ready, very thoughtful.",
+        "name": "Thanh Truc · Da Nang",
+        "stay": "Pine Hill Cabin",
+        "rating": 5
+      },
+      {
+        "quote": "Our group of 8 rented the whole tent area and sang acoustic around the fire at night without bothering anyone. The grilled chicken was outstanding — pre-order and it's ready.",
+        "name": "Hoang Dung · Hanoi",
+        "stay": "Friend group",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map of Mang Den",
+    "desc": "Pine Hill area, Mang Den Town, Kon Plong, Kon Tum. Tap the map to open Google Maps directions right to the homestay parking.",
+    "pins": ["Thông Reo Homestay", "Pa Sy Waterfall (10 min)"],
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Book tents & grilled chicken",
+    "address": "Pine Hill area, Mang Den, Kon Plong, Kon Tum",
+    "phone": "0905 456 789",
+    "zalo": "0905 456 789",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "footer": {
+    "brand": "Thông Reo Camp & Homestay — Central Highlands",
+    "copy": "© 2026 Thông Reo Homestay"
+  }
+}

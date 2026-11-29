@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "brand": "Hàn Giang Homestay",
+    "linkGallery": "Hình ảnh",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "linkContact": "Liên hệ",
+    "cta": "Đặt chỗ qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Bờ sông Hàn · Cách Cầu Rồng 3 phút đi bộ",
+    "title": "Hàn Giang Homestay — Gần Cầu Rồng",
+    "subtitle": "Góc lưu trú ấm áp ngay bên bờ sông Hàn, mở cửa ban công là thấy Cầu Rồng rực sáng mỗi tối và đi bộ vài bước ra phố ẩm thực đêm.",
+    "btnPrimary": "Nhắn Zalo giữ chỗ",
+    "btnSecondary": "Xem hình ảnh"
+  },
+  "gallery": {
+    "label": "Hình ảnh thực tế tại homestay",
+    "title": "Từng góc nhỏ bên bờ sông Hàn",
+    "note": "3 phút đi bộ tới Cầu Rồng",
+    "items": [
+      { "caption": "Tầm nhìn Cầu Rồng phun lửa cuối tuần", "meta": "21:00 Thứ 6 – CN" },
+      { "caption": "Góc trà sáng bên khung cửa" },
+      { "caption": "Bếp nhỏ & quầy cà phê phin" },
+      { "caption": "Sân thượng hóng gió sông" },
+      { "caption": "Không gian nghỉ ngơi yên tĩnh" },
+      { "caption": "Ban công ngắm trọn Cầu Rồng & đường Bạch Đằng", "meta": "Từ 750.000đ / đêm" }
+    ]
+  },
+  "rooms": {
+    "label": "Chăn ga cotton · Ánh sáng tự nhiên",
+    "title": "Ảnh phòng nghỉ",
+    "cta": "Hỏi lịch trống qua Zalo",
+    "items": [
+      { "name": "Phòng nắng sáng", "meta": "Giường đôi · Ban công" },
+      { "name": "Phòng hướng sông", "meta": "Cửa kính · Bàn làm việc" },
+      { "name": "Góc nghỉ ngơi gác mái", "meta": "2 giường đơn · Yên tĩnh" }
+    ]
+  },
+  "amenities": {
+    "label": "Tiện nghi tại homestay",
+    "title": "Đủ đầy như ở nhà",
+    "items": [
+      { "label": "Wi-Fi miễn phí" },
+      { "label": "Điều hoà mọi phòng" },
+      { "label": "Cà phê phin buổi sáng" },
+      { "label": "Bếp chung đầy đủ" },
+      { "label": "Sân thượng ngắm sông" },
+      { "label": "Tự nhận phòng 24/7" },
+      { "label": "Cho thuê xe máy, xe đạp" },
+      { "label": "Nước nóng mọi phòng" }
+    ]
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Khách nói gì sau kỳ nghỉ",
+    "count": "140+ lượt đánh giá",
+    "items": [
+      {
+        "quote": "Tối thứ 7 đứng ngay trên sân thượng homestay xem Cầu Rồng phun lửa mà không phải chen chúc ngoài đường. Sáng dậy đi bộ dọc sông Hàn uống cà phê rất chill.",
+        "name": "Minh Thư · Hà Nội",
+        "stay": "Tháng 10",
+        "rating": 5
+      },
+      {
+        "quote": "용다리까지 걸어서 3분이라 야경 보러 나가기 정말 편했어요. 숙소 안쪽이 조용하고 깔끔해서 밤에 푹 쉬었습니다. 호스트분이 맛집도 친절히 추천해줬어요.",
+        "name": "Ji-hoon · Seoul",
+        "stay": "Tháng 11",
+        "rating": 5
+      },
+      {
+        "quote": "Góc nào trong homestay chụp hình cũng đẹp tự nhiên, ánh sáng ban ngày rất dịu. Bước ra hẻm là có đủ quán mì Quảng, bún chả cá ngon của người địa phương.",
+        "name": "Hoàng Nam · TP.HCM",
+        "stay": "Tháng 9",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Vị trí ngay chân Cầu Rồng",
+    "desc": "Đường Trần Hưng Đạo, quận Sơn Trà, Đà Nẵng — đi bộ 3 phút tới đầu Cầu Rồng và chợ đêm Sơn Trà, 10 phút từ sân bay. Nhấn vào bản đồ để mở chỉ đường.",
+    "pinLandmark": "Cầu Rồng · Sông Hàn",
+    "pinMain": "Hàn Giang Homestay",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Đặt chỗ trực tiếp với chủ nhà",
+    "address": "Đường Trần Hưng Đạo, Sơn Trà, Đà Nẵng",
+    "phone": "0905 321 678",
+    "zalo": "0905 321 678",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "footer": {
+    "brand": "Hàn Giang Homestay — Đà Nẵng",
+    "copy": "© 2026 Hàn Giang Homestay"
+  }
+}

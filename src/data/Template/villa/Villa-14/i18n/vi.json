@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "brand": "Thông Reo Homestay",
+    "linkStays": "Lều & Nhà gỗ",
+    "linkCampfire": "Đốt lửa & Gà nướng",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt chỗ qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Măng Đen · Núi Rừng Tây Nguyên",
+    "title": "Thông Reo Camp & Homestay",
+    "subtitle": "Nép mình giữa đồi thông xanh mướt và sương sớm Tây Nguyên — sáng thức dậy nghe gió rừng, tối quây quần đốt lửa trại và thưởng thức gà nướng cơm lam.",
+    "btnPrimary": "Nhắn Zalo giữ lều",
+    "btnSecondary": "Đốt lửa & Gà nướng"
+  },
+  "stays": {
+    "label": "Giữa rừng thông & cây cối",
+    "title": "Lều trại & Nhà gỗ Tây Nguyên",
+    "priceRange": "650.000đ – 1.450.000đ / đêm",
+    "items": [
+      {
+        "name": "Lều Glamping Sân Gỗ",
+        "meta": "2–4 khách · Sàn gỗ giữa tán thông",
+        "price": "650.000đ",
+        "features": ["Nệm dày, chăn lông vũ giữ ấm ban đêm", "Hiên gỗ riêng pha cà phê phin ngắm sương"],
+        "cta": "Đặt lều qua Zalo"
+      },
+      {
+        "name": "Nhà Gỗ Đồi Thông",
+        "meta": "2–6 khách · Cửa kính nhìn thung lũng",
+        "price": "1.450.000đ",
+        "features": ["Tầm nhìn thẳng ra núi rừng và biển mây", "Kèm củi đốt lửa trại buổi tối miễn phí"],
+        "cta": "Hỏi nhà gỗ qua Zalo"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Tiện nghi giữa rừng",
+    "title": "Gần thiên nhiên mà vẫn đủ đầy",
+    "items": [
+      { "label": "Củi lửa trại miễn phí" },
+      { "label": "Nước nóng 24/7" },
+      { "label": "Chăn lông vũ dày" },
+      { "label": "Cà phê phin buổi sáng" },
+      { "label": "Wi-Fi khu sinh hoạt" },
+      { "label": "Bãi đỗ xe rộng" },
+      { "label": "Gà nướng đặt trước" },
+      { "label": "Dẫn đường trekking" }
+    ]
+  },
+  "campfire": {
+    "label": "Đặc sản & Trải nghiệm buổi tối",
+    "title": "Đốt lửa & Gà nướng",
+    "desc": "Khi sương núi xuống lạnh, bếp than hồng giữa bãi cỏ thông bắt đầu đỏ lửa — gà thả vườn nướng lá tiêu rừng ăn cùng cơm lam ống nứa và nhâm nhi trà gừng ấm.",
+    "items": [
+      {
+        "title": "Đốt lửa trại dưới tán thông",
+        "desc": "Củi thông khô · Ghế gỗ · Đàn guitar mộc mỗi tối 19:30",
+        "tag": "Miễn phí"
+      },
+      {
+        "title": "Gà nướng cơm lam & rau rừng",
+        "desc": "Gà thả đồi ướp lá é, nướng than hoa · 3 ống cơm lam",
+        "tag": "350.000đ / mâm"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Khách nói gì sau chuyến đi rừng",
+    "count": "120+ nhóm bạn & gia đình",
+    "items": [
+      {
+        "quote": "Tối ngồi quanh đống lửa dưới rừng thông, ăn gà nướng da giòn chấm muối tiêu rừng với cơm lam nóng hổi — đúng chất Tây Nguyên luôn.",
+        "name": "Nhật Minh · TP.HCM",
+        "stay": "Lều Glamping",
+        "rating": 5
+      },
+      {
+        "quote": "Không khí trong lành, mở cửa nhà gỗ là thấy toàn cây thông với sương mù buổi sáng. Chủ nhà chuẩn bị sẵn củi lửa và nước nóng rất chu đáo.",
+        "name": "Thanh Trúc · Đà Nẵng",
+        "stay": "Nhà Gỗ Đồi Thông",
+        "rating": 5
+      },
+      {
+        "quote": "Nhóm mình 8 người thuê cả khu lều trại, tối đốt lửa hát acoustic không bị làm phiền ai. Gà nướng ngon xuất sắc, đặt trước là có sẵn.",
+        "name": "Hoàng Dũng · Hà Nội",
+        "stay": "Nhóm bạn",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ Măng Đen",
+    "desc": "Khu Đồi Thông, thị trấn Măng Đen, Kon Plông, Kon Tum. Nhấn vào bản đồ để mở chỉ đường Google Maps tới tận bãi đỗ xe của homestay.",
+    "pins": ["Thông Reo Homestay", "Thác Pa Sỹ (10 phút)"],
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Đặt lều & mâm gà nướng",
+    "address": "Khu Đồi Thông, Măng Đen, Kon Plông, Kon Tum",
+    "phone": "0905 456 789",
+    "zalo": "0905 456 789",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "footer": {
+    "brand": "Thông Reo Camp & Homestay — Tây Nguyên",
+    "copy": "© 2026 Thông Reo Homestay"
+  }
+}

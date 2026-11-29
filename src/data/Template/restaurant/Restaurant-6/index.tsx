@@ -52,7 +52,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
       {/* Navbar */}
       <header data-section="nav" className="sticky top-0 w-full z-50 bg-[#fbf9f1]/95 backdrop-blur-md border-b border-[#72796e]/10 shadow-sm">
         <div className="flex justify-between items-center px-6 py-3 max-w-7xl mx-auto">
-          <span data-field="nav.brand" className="font-['Lexend'] text-2xl font-bold text-[#154212]">{t.nav.brand}</span>
+          <span data-field="nav.brand" className="text-2xl font-bold text-[#154212]">{t.nav.brand}</span>
           <nav className="hidden md:flex gap-8 text-sm">
             <a className="text-[#446900] font-bold border-b-2 border-[#446900] pb-1" href="#menu">{t.nav.menu}</a>
             <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300" href="#space">{t.nav.space}</a>
@@ -72,7 +72,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
             <img className="w-full h-full object-cover brightness-75" src={IMG.heroBg} alt={t.hero.title} />
           </div>
           <div className="relative z-10 px-6 max-w-4xl mx-auto md:mx-0 md:pl-16">
-            <h1 data-field="hero.title" className="text-white font-['Lexend'] text-4xl md:text-5xl font-bold leading-tight mb-4">
+            <h1 data-field="hero.title" className="text-white text-4xl md:text-5xl font-bold leading-tight mb-4">
               {t.hero.title}
             </h1>
             <p data-field="hero.subtitle" className="text-white/90 text-lg leading-relaxed mb-8 max-w-2xl">
@@ -94,7 +94,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
         {/* Categories bento */}
         <section data-section="categories" className="py-20 px-6 max-w-7xl mx-auto" id="space">
           <div className="flex flex-col items-center mb-12">
-            <h2 data-field="categories.title" className="font-['Lexend'] text-3xl font-semibold text-[#154212] text-center">{t.categories.title}</h2>
+            <h2 data-field="categories.title" className="text-3xl font-semibold text-[#154212] text-center">{t.categories.title}</h2>
             <div aria-hidden className="w-32 h-0.5 mx-auto mt-4 bg-gradient-to-r from-transparent via-[#154212]/20 to-transparent" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:h-100">
@@ -103,7 +103,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
                 <div aria-hidden className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all z-10" />
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src={CATEGORY_IMGS[i] ?? CATEGORY_IMGS[0]} alt={cat.title} loading="lazy" />
                 <div className="absolute bottom-6 left-6 z-20">
-                  <span data-field={`categories.items.${i}.title`} className="text-white font-['Lexend'] text-2xl font-semibold">{cat.title}</span>
+                  <span data-field={`categories.items.${i}.title`} className="text-white text-2xl font-semibold">{cat.title}</span>
                 </div>
               </div>
             ))}
@@ -115,7 +115,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
           <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
             <div className="w-full md:w-1/2">
               <span data-field="signature.eyebrow" className="text-[#446900] text-sm font-semibold tracking-widest uppercase">{t.signature.eyebrow}</span>
-              <h2 data-field="signature.title" className="font-['Lexend'] text-3xl font-semibold text-[#154212] mt-2 mb-6">{t.signature.title}</h2>
+              <h2 data-field="signature.title" className="text-3xl font-semibold text-[#154212] mt-2 mb-6">{t.signature.title}</h2>
               <p data-field="signature.desc" className="text-[#42493e] text-lg leading-relaxed mb-8">
                 {t.signature.desc}
               </p>
@@ -144,7 +144,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
         {/* Menu — required section */}
         <section data-section="menuSection" className="py-20 px-6 max-w-7xl mx-auto" id="menu">
           <div className="text-center mb-16">
-            <h2 data-field="menuSection.title" className="font-['Lexend'] text-3xl font-semibold text-[#154212] mb-3">{t.menuSection.title}</h2>
+            <h2 data-field="menuSection.title" className="text-3xl font-semibold text-[#154212] mb-3">{t.menuSection.title}</h2>
             <p data-field="menuSection.subtitle" className="text-[#42493e] text-base max-w-2xl mx-auto">{t.menuSection.subtitle}</p>
           </div>
 
@@ -152,7 +152,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
             const CatIcon = MENU_ICONS[ci] ?? Soup;
             return (
               <div key={ci} className={ci < t.menuSection.categories.length - 1 ? 'mb-14' : ''}>
-                <h3 className="font-['Lexend'] text-xl font-semibold text-[#154212] mb-6 flex items-center gap-3">
+                <h3 className="text-xl font-semibold text-[#154212] mb-6 flex items-center gap-3">
                   <CatIcon aria-hidden className="w-6 h-6 text-[#446900]" />
                   <span data-field={`menuSection.categories.${ci}.title`}>{cat.title}</span>
                 </h3>
@@ -161,7 +161,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
                     <div key={i} className="p-6 rounded-xl bg-[#f6f4ec] border border-[#72796e]/10 hover:shadow-md transition-all">
                       <div className="flex justify-between items-start gap-3 mb-2">
                         <h4 data-field={`menuSection.categories.${ci}.items.${i}.name`} className="font-semibold text-[#1b1c17]">{item.name}</h4>
-                        <span data-field={`menuSection.categories.${ci}.items.${i}.price`} className="shrink-0 font-['Lexend'] font-semibold text-[#8b5e3c]">{item.price}</span>
+                        <span data-field={`menuSection.categories.${ci}.items.${i}.price`} className="shrink-0 font-semibold text-[#8b5e3c]">{item.price}</span>
                       </div>
                       <p data-field={`menuSection.categories.${ci}.items.${i}.desc`} className="text-sm text-[#42493e] leading-relaxed">{item.desc}</p>
                     </div>
@@ -175,14 +175,14 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
         {/* Kitchen team */}
         <section data-section="team" className="py-20 px-6 max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 data-field="team.title" className="font-['Lexend'] text-3xl font-semibold text-[#154212]">{t.team.title}</h2>
+            <h2 data-field="team.title" className="text-3xl font-semibold text-[#154212]">{t.team.title}</h2>
             <p data-field="team.subtitle" className="text-[#42493e] mt-2">{t.team.subtitle}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.team.members.map((m, i) => (
               <div key={i} className="bg-[#f6f4ec] p-6 rounded-2xl border border-[#72796e]/10 hover:shadow-md transition-all">
                 <img className="w-full aspect-square object-cover rounded-xl mb-4" src={CHEFS[i] ?? CHEFS[0]} alt={m.name} loading="lazy" />
-                <h3 data-field={`team.members.${i}.name`} className="font-['Lexend'] text-xl font-semibold text-[#154212]">{m.name}</h3>
+                <h3 data-field={`team.members.${i}.name`} className="text-xl font-semibold text-[#154212]">{m.name}</h3>
                 <p data-field={`team.members.${i}.role`} className="text-[#446900] text-sm font-semibold">{m.role}</p>
                 <p data-field={`team.members.${i}.quote`} className="text-[#42493e] mt-2 text-sm italic">&ldquo;{m.quote}&rdquo;</p>
               </div>
@@ -194,7 +194,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
         <section data-section="testimonials" className="bg-[#dcdad2] py-20" id="reviews">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2 data-field="testimonials.title" className="font-['Lexend'] text-3xl font-semibold text-[#154212]">{t.testimonials.title}</h2>
+              <h2 data-field="testimonials.title" className="text-3xl font-semibold text-[#154212]">{t.testimonials.title}</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {t.testimonials.items.map((item, i) => (
@@ -237,7 +237,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
             )}
           </div>
           <div className="w-full md:w-1/3 flex flex-col justify-center gap-4">
-            <h2 data-field="contact.title" className="font-['Lexend'] text-2xl font-semibold text-[#154212]">{t.contact.title}</h2>
+            <h2 data-field="contact.title" className="text-2xl font-semibold text-[#154212]">{t.contact.title}</h2>
             {([
               { Icon: CONTACT_ICONS[0], value: t.contact.address, field: 'contact.address', href: undefined },
               { Icon: CONTACT_ICONS[1], value: t.contact.phone, field: 'contact.phone', href: `tel:${t.contact.phone.replace(/[^\d+]/g, '')}` },
@@ -270,7 +270,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
       <footer data-section="footer" className="bg-[#e4e3db] border-t border-[#72796e]/10">
         <div className="flex flex-col md:flex-row justify-between items-center px-6 py-12 gap-6 max-w-7xl mx-auto">
           <div className="flex flex-col gap-1 items-center md:items-start">
-            <span data-field="footer.brand" className="font-['Lexend'] text-2xl font-semibold text-[#154212]">{t.footer.brand}</span>
+            <span data-field="footer.brand" className="text-2xl font-semibold text-[#154212]">{t.footer.brand}</span>
             <span data-field="footer.copy" className="text-[#42493e] text-xs">{t.footer.copy}</span>
           </div>
           <div className="flex flex-wrap justify-center gap-6">

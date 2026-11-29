@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "brand": "Bãi Dừa Villa",
+    "linkVillas": "Our villas",
+    "linkLocation": "Distances",
+    "linkGallery": "Photos",
+    "linkMap": "Map",
+    "linkContact": "Contact",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "Cam Thanh · Bay Mau Coconut Forest & Cua Dai Beach",
+    "title": "Coconut-Grove Villas by the Hoi An Sea",
+    "subtitle": "Villas in the soft blue of an early-morning sea, tucked beside the water-coconut groves of Cam Thanh and just a few minutes' bike ride from Cua Dai Beach.",
+    "btnPrimary": "Book via Zalo",
+    "btnSecondary": "See the villas"
+  },
+  "villas": {
+    "label": "Beach & coconut grove collection",
+    "title": "Villas near Bãi Dừa",
+    "priceRange": "VND 1,850,000 – 4,900,000 / night",
+    "items": [
+      {
+        "name": "Coconut Row Villa",
+        "meta": "3 bedrooms · 6 guests · 200m from Bãi Dừa",
+        "price": "VND 2,400,000",
+        "features": ["Saltwater pool overlooking the coconut garden", "4 free bicycles for rides to Cua Dai Beach"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "Ocean Wave Villa",
+        "meta": "4 bedrooms · 8 guests · 3-minute walk to the beach",
+        "price": "VND 3,100,000",
+        "features": ["Balcony facing the sea breeze", "Open kitchen & seafood BBQ yard"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "Boat Dock Villa",
+        "meta": "2 bedrooms · 4 guests · Right on the coconut canal",
+        "price": "VND 1,850,000",
+        "features": ["Private wooden dock for sunrise basket-boat rides", "Terrace for watching sunrise over the Thu Bon River"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "Cua Dai Pool Villa",
+        "meta": "6 bedrooms · 12–14 guests · Entire villa",
+        "price": "VND 4,900,000",
+        "features": ["Ideal for groups of friends or extended families", "Free round-trip Da Nang airport transfer"],
+        "cta": "Call for group rates"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Villa amenities",
+    "title": "Included in every villa",
+    "items": [
+      { "label": "Private pool" },
+      { "label": "Free bicycles" },
+      { "label": "Breakfast at the villa" },
+      { "label": "High-speed Wi-Fi" },
+      { "label": "Air-conditioned rooms" },
+      { "label": "Da Nang airport transfer" },
+      { "label": "Outdoor BBQ yard" },
+      { "label": "Private parking" }
+    ]
+  },
+  "gallery": {
+    "label": "Real photos",
+    "title": "Sea blues & Hoi An coconut groves",
+    "items": [
+      { "caption": "Cua Dai coastline from above" },
+      { "caption": "Pale blue swimming pool" },
+      { "caption": "Basket boats in the coconut forest" },
+      { "caption": "Sea-facing bedroom" },
+      { "caption": "Wooden boat dock" },
+      { "caption": "Outdoor stone bathtub" },
+      { "caption": "Floating pool breakfast" },
+      { "caption": "Breezy dining terrace" }
+    ]
+  },
+  "location": {
+    "title": "Everything is close to Bãi Dừa",
+    "items": [
+      { "place": "Bay Mau Coconut Forest", "time": "3-min walk" },
+      { "place": "Cua Dai Beach", "time": "5-min bike ride" },
+      { "place": "An Bang Beach", "time": "10-min scooter ride" },
+      { "place": "Hoi An Ancient Town", "time": "12-min bike ride" }
+    ]
+  },
+  "contact": {
+    "label": "Book directly with the host",
+    "title": "Reserve your villa",
+    "address": "Van Lang Hamlet, Cam Thanh, Hoi An",
+    "phone": "0905 888 234",
+    "zalo": "0905 888 234",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "Reviews from our guests",
+    "count": "95+ families & groups",
+    "items": [
+      {
+        "quote": "Cycling from the villa to Cua Dai Beach in the morning took less than 5 minutes, and in the afternoon we paddled a basket boat right behind the coconut grove. Spotless house, and the sea-blue tones are so calming.",
+        "name": "Lan Anh · Hanoi",
+        "villa": "Coconut Row Villa",
+        "rating": 5
+      },
+      {
+        "quote": "Right next to the coconut forest, so it's really quiet, and the pool was so clean the kids played in it all day. The host even recommended great places to eat at An Bang Beach.",
+        "name": "Soo-jin · Busan",
+        "villa": "Ocean Wave Villa",
+        "rating": 5
+      },
+      {
+        "quote": "Twelve of us rented the whole villa over the holiday. The BBQ yard is spacious and the airport pickup was right on time. Sitting on the porch at night listening to the coconut palms was wonderful.",
+        "name": "Quoc Bao · Ho Chi Minh City",
+        "villa": "Cua Dai Pool Villa",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map of the Bãi Dừa area",
+    "desc": "Van Lang Hamlet, Cam Thanh Commune, Hoi An — between the Bay Mau Coconut Forest and Cua Dai Beach. Tap the map or any place below to open directions.",
+    "places": [
+      { "label": "Coconut Row · Boat Dock villas", "query": "Rừng Dừa Bảy Mẫu, Hội An" },
+      { "label": "Ocean Wave Villa · Cua Dai Beach", "query": "Biển Cửa Đại, Hội An" }
+    ],
+    "btnOpen": "Open in Google Maps",
+    "pinMain": "Bãi Dừa Villa",
+    "pinSecondary": "Cua Dai Beach (5 min)",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Bãi Dừa Villa — Hoi An",
+    "copy": "© 2026 Bãi Dừa Villa"
+  }
+}

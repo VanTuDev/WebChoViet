@@ -62,7 +62,7 @@ export default function Villa4({ lang = 'vi' }: Props) {
   const IMG = { ...DEFAULT_IMGS, ...images };
 
   return (
-    <div className="font-['Lexend'] bg-[#faf9f6] text-[#1a1c1a] antialiased overflow-x-hidden">
+    <div className="bg-[#faf9f6] text-[#1a1c1a] antialiased overflow-x-hidden">
 
       {/* Navbar */}
       <header data-section="nav" className="fixed top-0 left-0 right-0 z-50 bg-[#faf9f6]/80 backdrop-blur-md">

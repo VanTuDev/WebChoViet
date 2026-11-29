@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "brand": "Hàn River Black Villa",
+    "linkSpaces": "수영장 & 공간",
+    "linkBridge": "한강 다리",
+    "linkReviews": "후기",
+    "linkMap": "지도",
+    "cta": "Zalo로 예약"
+  },
+  "hero": {
+    "eyebrow": "한강 다리 근처 · 다낭 선짜",
+    "title": "한강 블랙 빌라",
+    "subtitle": "도심 한가운데 프라이빗 현무암 수영장을 갖춘 미니멀 블랙 건축 빌라. 한강 다리까지 도보 3분입니다.",
+    "btnPrimary": "Zalo로 일정 맡기기",
+    "btnSecondary": "수영장 & 공간 보기"
+  },
+  "spaces": {
+    "label": "블랙 건축 · 전용 수영장",
+    "title": "빌라 공간 & 수영장",
+    "priceTag": "단독 · 1박 4,800,000동",
+    "main": { "caption": "중정의 전용 수영장", "meta": "사계절 온수" },
+    "side": [
+      { "caption": "복층 높이 통유리 거실" },
+      { "caption": "한강 전망 침실" }
+    ],
+    "highlights": [
+      { "title": "전용 수영장", "desc": "선베드 테라스" },
+      { "title": "침실 4개", "desc": "최대 8–10인" },
+      { "title": "24시간 스마트락", "desc": "유연한 체크인" },
+      { "title": "전용 차고", "desc": "4–7인승 주차" }
+    ]
+  },
+  "bridge": {
+    "label": "한강 동쪽 강변 중심",
+    "title": "걸어서 한강 다리까지",
+    "desc": "주말 밤 강변까지 3분만 걸으면 23시 한강 다리 회전 쇼를 볼 수 있고, 낮에는 미케 비치나 하이쩌우 시내로 빠르게 이동할 수 있어요.",
+    "distances": [
+      { "place": "한강 다리", "time": "도보 3분" },
+      { "place": "용다리 & 선짜 야시장", "time": "차로 5분" },
+      { "place": "미케 비치", "time": "차로 7분" },
+      { "place": "다낭 국제공항", "time": "차로 12분" }
+    ],
+    "photo": { "caption": "밤의 한강 다리", "meta": "빌라에서 250m" }
+  },
+  "contact": {
+    "label": "빌라 오너에게 직접 예약",
+    "address": "다낭 선짜 안하이박 쩐흥다오 거리 (Trần Hưng Đạo, An Hải Bắc, Sơn Trà)",
+    "phone": "0905 999 345",
+    "zalo": "0905 999 345",
+    "btnCall": "지금 전화하기",
+    "btnZalo": "Zalo 메시지"
+  },
+  "reviews": {
+    "label": "실제 후기 · 4.9 / 5점",
+    "title": "투숙객 후기",
+    "count": "85+ 단체 & 가족",
+    "items": [
+      {
+        "quote": "블랙 디자인이 정말 고급스럽고 눈이 편해요. 저녁에 다 같이 전용 마당 수영장에서 놀다가 몇 분 걸어 한강 다리로 커피 마시러 갔어요.",
+        "name": "자바오 · 호찌민",
+        "stay": "11월",
+        "rating": 5
+      },
+      {
+        "quote": "모던한 블랙 인테리어와 프라이빗 수영장이 사진보다 훨씬 예뻤어요. 한강 다리가 바로 앞이라 야경 산책하기에 최고였습니다.",
+        "name": "승호 · 서울",
+        "stay": "10월",
+        "rating": 5
+      },
+      {
+        "quote": "통유리 거실이 수영장과 바로 이어져 탁 트였고, 주방 도구도 다 갖춰져 있으며 집 안에 7인승 차고가 있어 가족 여행에 편했어요.",
+        "name": "투이린 · 하노이",
+        "stay": "9월",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 지도 길찾기",
+    "title": "한강 다리 근처 지도",
+    "desc": "다낭 선짜군 안하이박 쩐흥다오 거리. 지도를 누르면 빌라 문 앞까지 Google 지도 길찾기가 열립니다.",
+    "btnOpen": "Google 지도에서 열기",
+    "pinLandmark": "한강 다리",
+    "pinMain": "Hàn River Black Villa",
+    "barHint": "눌러서 길찾기",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Hàn River Black Villa — 다낭",
+    "copy": "© 2026 Hàn River Black Villa"
+  }
+}

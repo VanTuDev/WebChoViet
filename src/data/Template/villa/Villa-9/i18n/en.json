@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "brand": "An Thượng Villa",
+    "linkSpaces": "Spaces",
+    "linkStreets": "Dragon Bridge & Streets",
+    "linkLocation": "Distances",
+    "linkMap": "Map",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "An Thuong expat quarter · Ngu Hanh Son, Da Nang",
+    "title": "An Thuong Urban Villa, Da Nang",
+    "subtitle": "Modern urban architecture in the heart of a lively expat quarter — step out to cafés, 4 minutes to My Khe Beach and 7 minutes to Dragon Bridge.",
+    "btnPrimary": "Book via Zalo",
+    "btnSecondary": "Explore the spaces"
+  },
+  "spaces": {
+    "label": "Contemporary design · 24/7 Smart Lock",
+    "title": "Places to stay in An Thuong",
+    "priceRange": "VND 1,900,000 – 5,800,000 / night",
+    "items": [
+      {
+        "name": "Urban Loft Suite",
+        "meta": "2 guests · 42m² · Full-height glass",
+        "price": "VND 1,900,000",
+        "features": ["500Mbps fiber Wi-Fi & work desk", "Flexible Smart Lock self check-in"],
+        "cta": "Ask about rooms on Zalo"
+      },
+      {
+        "name": "Skyline Pool Villa",
+        "meta": "6 guests · 3 bedrooms · Rooftop pool",
+        "price": "VND 3,800,000",
+        "features": ["Views of the city lights & Dragon Bridge", "Mini bar & rooftop grill"],
+        "cta": "Ask about rooms on Zalo"
+      },
+      {
+        "name": "Entire 6-room villa",
+        "meta": "12–14 guests · The whole building to yourselves",
+        "price": "VND 5,800,000",
+        "features": ["Great for friends, remote teams or families", "Parking for a 4–7 seat car right out front"],
+        "cta": "Call for group rates"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Villa amenities",
+    "title": "Ready for holidays & workations",
+    "items": [
+      { "label": "24/7 Smart Lock check-in" },
+      { "label": "500Mbps fiber Wi-Fi" },
+      { "label": "Rooftop pool" },
+      { "label": "Dedicated work desk" },
+      { "label": "Air-conditioned rooms" },
+      { "label": "Airport transfer" },
+      { "label": "Fully equipped kitchen" },
+      { "label": "Parking for 4–7 seat cars" }
+    ]
+  },
+  "streets": {
+    "label": "Han River nights & the expat quarter",
+    "title": "From An Thuong's streets to Dragon Bridge",
+    "desc": "Spend afternoons wandering past specialty coffee shops along An Thuong, then on weekend nights ride 7 minutes to the Han River to watch Dragon Bridge breathe fire at 9 pm.",
+    "items": [
+      { "caption": "Dragon Bridge · Han River", "time": "7-min ride" },
+      { "caption": "An Thuong walking street", "time": "1-min walk" }
+    ]
+  },
+  "location": {
+    "title": "Connected to central Da Nang",
+    "items": [
+      { "place": "An Thuong walking & food street", "time": "1-min walk" },
+      { "place": "My Khe Beach", "time": "4-min walk" },
+      { "place": "Dragon Bridge & Han River", "time": "7-min drive" },
+      { "place": "Da Nang International Airport", "time": "12-min drive" }
+    ]
+  },
+  "contact": {
+    "label": "24/7 check-in support",
+    "title": "Reserve your villa",
+    "address": "An Thuong Quarter, My An, Ngu Hanh Son, Da Nang",
+    "phone": "0905 666 456",
+    "zalo": "0905 666 456",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "Reviews from our guests",
+    "count": "130+ guests hosted",
+    "items": [
+      {
+        "quote": "Right in An Thuong, so going out to eat at night or heading to My Khe Beach was just a few steps away. Strong Wi-Fi and a big desk — perfect for a workation.",
+        "name": "Duc Huy · Ho Chi Minh City",
+        "stay": "Urban Loft Suite",
+        "rating": 5
+      },
+      {
+        "quote": "Smart Lock check-in made arriving late at night easy. An Thuong has lots of great restaurants and cafés, and Dragon Bridge is a quick taxi ride away.",
+        "name": "Hyun-woo · Incheon",
+        "stay": "Skyline Pool Villa",
+        "rating": 5
+      },
+      {
+        "quote": "Our group of friends rented the whole villa for the weekend. Grilling BBQ by the rooftop pool while looking at the city lights and Dragon Bridge was amazing.",
+        "name": "Phuong Thao · Hanoi",
+        "stay": "Entire villa",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map of An Thuong · Dragon Bridge",
+    "desc": "Tap the map to open Google Maps directions from Da Nang Airport or Dragon Bridge straight to the villa door.",
+    "btnOpen": "Open in Google Maps",
+    "pinLandmark": "Dragon Bridge (7 min)",
+    "pinMain": "An Thượng Urban Villa",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "An Thượng Urban Villa — Da Nang",
+    "copy": "© 2026 An Thượng Villa"
+  }
+}

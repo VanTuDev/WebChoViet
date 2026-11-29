@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "brand": "Bãi Dừa Villa",
+    "linkVillas": "Các căn villa",
+    "linkLocation": "Khoảng cách",
+    "linkGallery": "Hình ảnh",
+    "linkMap": "Bản đồ",
+    "linkContact": "Liên hệ",
+    "cta": "Đặt villa qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Cẩm Thanh · Rừng Dừa Bảy Mẫu & Biển Cửa Đại",
+    "title": "Villa Bãi Dừa & Biển Hội An",
+    "subtitle": "Những căn villa mang sắc xanh nhạt của biển sớm, nép bên rặng dừa nước Cẩm Thanh và cách bãi biển Cửa Đại chỉ vài phút đạp xe.",
+    "btnPrimary": "Đặt villa qua Zalo",
+    "btnSecondary": "Xem các căn villa"
+  },
+  "villas": {
+    "label": "Bộ sưu tập ven biển & bãi dừa",
+    "title": "Các căn villa gần Bãi Dừa",
+    "priceRange": "1.850.000đ – 4.900.000đ / đêm",
+    "items": [
+      {
+        "name": "Villa Rặng Dừa",
+        "meta": "3 phòng ngủ · 6 khách · Cách Bãi Dừa 200m",
+        "price": "2.400.000đ",
+        "features": ["Hồ bơi nước mặn nhìn ra vườn dừa", "Tặng kèm 4 xe đạp dạo biển Cửa Đại"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Villa Sóng Biển",
+        "meta": "4 phòng ngủ · 8 khách · Cách biển 3 phút đi bộ",
+        "price": "3.100.000đ",
+        "features": ["Ban công đón gió biển trực diện", "Bếp mở & sân BBQ hải sản buổi tối"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Villa Bến Thuyền",
+        "meta": "2 phòng ngủ · 4 khách · Sát kênh dừa nước",
+        "price": "1.850.000đ",
+        "features": ["Bến gỗ riêng chèo thuyền thúng sáng sớm", "Sân hiên ngắm bình minh trên sông Thu Bồn"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Villa Hồ Bơi Cửa Đại",
+        "meta": "6 phòng ngủ · 12–14 khách · Nguyên căn",
+        "price": "4.900.000đ",
+        "features": ["Phù hợp nhóm bạn hoặc đại gia đình nghỉ biển", "Đón sân bay Đà Nẵng hai chiều miễn phí"],
+        "cta": "Gọi nhận giá đoàn"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Tiện nghi tại villa",
+    "title": "Mọi căn đều có sẵn",
+    "items": [
+      { "label": "Hồ bơi riêng" },
+      { "label": "Xe đạp miễn phí" },
+      { "label": "Bữa sáng tại villa" },
+      { "label": "Wi-Fi tốc độ cao" },
+      { "label": "Điều hoà mọi phòng" },
+      { "label": "Đưa đón sân bay Đà Nẵng" },
+      { "label": "Sân BBQ ngoài trời" },
+      { "label": "Bãi đỗ xe riêng" }
+    ]
+  },
+  "gallery": {
+    "label": "Hình ảnh thực tế",
+    "title": "Sắc xanh biển & rặng dừa Hội An",
+    "items": [
+      { "caption": "Bờ biển Cửa Đại nhìn từ trên cao" },
+      { "caption": "Hồ bơi xanh nhạt" },
+      { "caption": "Thuyền thúng rừng dừa" },
+      { "caption": "Phòng ngủ hướng biển" },
+      { "caption": "Bến thuyền gỗ" },
+      { "caption": "Bồn tắm đá ngoài trời" },
+      { "caption": "Bữa sáng nổi hồ bơi" },
+      { "caption": "Hiên ăn uống thoáng gió" }
+    ]
+  },
+  "location": {
+    "title": "Từ Bãi Dừa đi đâu cũng gần",
+    "items": [
+      { "place": "Rừng Dừa Bảy Mẫu", "time": "3 phút đi bộ" },
+      { "place": "Biển Cửa Đại", "time": "5 phút xe đạp" },
+      { "place": "Biển An Bàng", "time": "10 phút xe máy" },
+      { "place": "Phố cổ Hội An", "time": "12 phút xe đạp" }
+    ]
+  },
+  "contact": {
+    "label": "Đặt trực tiếp với chủ nhà",
+    "title": "Liên hệ giữ villa",
+    "address": "Thôn Vạn Lăng, Cẩm Thanh, Hội An",
+    "phone": "0905 888 234",
+    "zalo": "0905 888 234",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Đánh giá từ khách đã ở",
+    "count": "95+ gia đình & nhóm bạn",
+    "items": [
+      {
+        "quote": "Sáng sớm đạp xe từ villa ra biển Cửa Đại mất chưa tới 5 phút, chiều về chèo thuyền thúng ngay rặng dừa phía sau. Nhà sạch, tông xanh biển rất dịu mắt.",
+        "name": "Chị Lan Anh · Hà Nội",
+        "villa": "Villa Rặng Dừa",
+        "rating": 5
+      },
+      {
+        "quote": "코코넛 숲 바로 옆이라 정말 조용하고, 수영장 물도 깨끗해서 아이들이 하루 종일 놀았어요. 호스트가 안방 비치 맛집도 알려줘서 편했습니다.",
+        "name": "Soo-jin · Busan",
+        "villa": "Villa Sóng Biển",
+        "rating": 5
+      },
+      {
+        "quote": "Nhóm mình 12 người thuê nguyên căn dịp lễ, sân BBQ rộng rãi và có xe đón sân bay đúng giờ. Buổi tối ngồi hiên nhà nghe gió dừa rất thích.",
+        "name": "Quốc Bảo · TP.HCM",
+        "villa": "Villa Hồ Bơi Cửa Đại",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ khu Bãi Dừa",
+    "desc": "Thôn Vạn Lăng, xã Cẩm Thanh, Hội An — nằm giữa Rừng Dừa Bảy Mẫu và bãi biển Cửa Đại. Nhấn vào bản đồ hoặc từng điểm bên dưới để mở chỉ đường trực tiếp.",
+    "places": [
+      { "label": "Cụm Villa Rặng Dừa · Bến Thuyền", "query": "Rừng Dừa Bảy Mẫu, Hội An" },
+      { "label": "Villa Sóng Biển · Biển Cửa Đại", "query": "Biển Cửa Đại, Hội An" }
+    ],
+    "btnOpen": "Mở trên Google Maps",
+    "pinMain": "Bãi Dừa Villa",
+    "pinSecondary": "Biển Cửa Đại (5 phút)",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Bãi Dừa Villa — Hội An",
+    "copy": "© 2026 Bãi Dừa Villa"
+  }
+}

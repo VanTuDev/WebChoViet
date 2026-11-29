@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "brand": "Hàn Giang Homestay",
+    "linkGallery": "实景图片",
+    "linkReviews": "评价",
+    "linkMap": "地图",
+    "linkContact": "联系我们",
+    "cta": "通过 Zalo 预订"
+  },
+  "hero": {
+    "eyebrow": "韩江边 · 步行 3 分钟到龙桥",
+    "title": "韩江民宿 — 龙桥旁",
+    "subtitle": "紧邻韩江的温馨小住处，推开阳台门就能看到每晚亮灯的龙桥，走几步就是夜市美食街。",
+    "btnPrimary": "Zalo 留言预订",
+    "btnSecondary": "查看图片"
+  },
+  "gallery": {
+    "label": "民宿实景照片",
+    "title": "韩江边的每一个小角落",
+    "note": "步行 3 分钟到龙桥",
+    "items": [
+      { "caption": "周末观赏龙桥喷火", "meta": "周五至周日 21:00" },
+      { "caption": "窗边的早茶角" },
+      { "caption": "小厨房与滴漏咖啡吧台" },
+      { "caption": "江风吹拂的屋顶露台" },
+      { "caption": "安静的休憩空间" },
+      { "caption": "阳台尽览龙桥与白藤街", "meta": "750,000 越南盾 / 晚起" }
+    ]
+  },
+  "rooms": {
+    "label": "纯棉床品 · 自然采光",
+    "title": "客房照片",
+    "cta": "通过 Zalo 查询空房",
+    "items": [
+      { "name": "晨光房", "meta": "双人床 · 阳台" },
+      { "name": "江景房", "meta": "玻璃门 · 办公桌" },
+      { "name": "阁楼休憩角", "meta": "2 张单人床 · 安静" }
+    ]
+  },
+  "amenities": {
+    "label": "民宿设施",
+    "title": "像家一样齐全",
+    "items": [
+      { "label": "免费 Wi-Fi" },
+      { "label": "所有房间配空调" },
+      { "label": "早晨滴漏咖啡" },
+      { "label": "设备齐全的公共厨房" },
+      { "label": "江景屋顶露台" },
+      { "label": "24/7 自助入住" },
+      { "label": "摩托车、自行车租赁" },
+      { "label": "所有房间有热水" }
+    ]
+  },
+  "reviews": {
+    "label": "真实评价 · 4.9 / 5 星",
+    "title": "客人入住后的评价",
+    "count": "140+ 条评价",
+    "items": [
+      {
+        "quote": "周六晚上站在民宿屋顶看龙桥喷火，不用在街上人挤人。早上沿着韩江散步喝咖啡，非常惬意。",
+        "name": "明书 · 河内",
+        "stay": "10 月",
+        "rating": 5
+      },
+      {
+        "quote": "步行 3 分钟就到龙桥，出去看夜景特别方便。屋里安静整洁，晚上睡得很好。房东还热情推荐了美食。",
+        "name": "Ji-hoon · 首尔",
+        "stay": "11 月",
+        "rating": 5
+      },
+      {
+        "quote": "民宿每个角落拍照都很自然好看，白天光线柔和。走出小巷就有当地人爱吃的广南米粉和鱼饼米线。",
+        "name": "黄南 · 胡志明市",
+        "stay": "9 月",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 地图导航",
+    "title": "就在龙桥脚下",
+    "desc": "岘港山茶郡陈兴道街——步行 3 分钟到龙桥桥头和山茶夜市，距机场 10 分钟。点击地图即可打开导航。",
+    "pinLandmark": "龙桥 · 韩江",
+    "pinMain": "Hàn Giang Homestay",
+    "barHint": "点击导航",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "直接向房东预订",
+    "address": "岘港 山茶郡 陈兴道街（Trần Hưng Đạo, Sơn Trà）",
+    "phone": "0905 321 678",
+    "zalo": "0905 321 678",
+    "btnCall": "立即致电",
+    "btnZalo": "Zalo 留言"
+  },
+  "footer": {
+    "brand": "Hàn Giang Homestay — 岘港",
+    "copy": "© 2026 Hàn Giang Homestay"
+  }
+}

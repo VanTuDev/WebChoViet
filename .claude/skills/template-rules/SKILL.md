@@ -11,7 +11,7 @@ sản phẩm. Đây là bộ quy tắc đầy đủ để việc đó (và các 
 
 **Trước khi coi 1 template là xong, LUÔN chạy:**
 ```bash
-cd FrontEnd-WebChoViet
+cd WebChoViet   # thư mục frontend (cạnh WebChoViet-Server)
 node scripts/validate-templates.mjs
 ```
 Exit code 0 = đạt. Script quét MỌI template đã convert (có `index.tsx`), không cần chỉ định tên.
@@ -163,6 +163,19 @@ Quy tắc an toàn khi bọc (xem thêm comment đầu file `Reveal.tsx`):
   (lỗi TS2322 điển hình nếu làm sai — đã gặp ở DentalClinic-5).
 - Tham khảo template Coffe-1 (`src/data/Template/coffee/Coffe-1/index.tsx`) làm ví dụ
   chuẩn đã áp dụng đúng pattern trên toàn bộ section.
+
+## 9. Font — CHỈ dùng Be Vietnam Pro (không khai báo font riêng)
+
+Nguồn gốc: session 2026-11-29 — index.html bỏ tải Lexend toàn cục khiến 8 template
+đang dùng `font-['Lexend']` rơi về font Times; sau đó chủ dự án quyết định thống nhất
+font MỌI template là Be Vietnam Pro.
+
+- Template KHÔNG dùng `font-['Tên Font']`, `style={{ fontFamily: ... }}`, `font-family:` trong
+  CSS riêng, hay `<link>` Google Fonts cho font chữ. Lớp bọc `.tpl-font` (src/index.css) đặt
+  Be Vietnam Pro cho toàn bộ template và ghi đè `--font-sans/serif/mono/display/lexend...`,
+  nên các class Tailwind `font-sans`, `font-serif`, `font-display`... vẫn dùng được.
+- Tạo tương phản tiêu đề bằng độ đậm (`font-semibold`/`font-bold`/`font-extrabold`) và cỡ chữ.
+- Được phép nạp Noto Sans KR/SC làm fallback chữ Hàn/Trung (chỉ tải khi trang có ký tự đó).
 
 ## Quy trình review nhanh 1 template
 

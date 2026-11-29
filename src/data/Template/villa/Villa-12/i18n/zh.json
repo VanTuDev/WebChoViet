@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "brand": "Hàn River Black Villa",
+    "linkSpaces": "泳池与空间",
+    "linkBridge": "韩江桥",
+    "linkReviews": "评价",
+    "linkMap": "地图",
+    "cta": "通过 Zalo 预订"
+  },
+  "hero": {
+    "eyebrow": "韩江桥旁 · 岘港山茶郡",
+    "title": "韩江黑色别墅",
+    "subtitle": "极简黑色建筑别墅，城市中心的私人玄武岩泳池，步行 3 分钟即到韩江桥。",
+    "btnPrimary": "Zalo 留言预订",
+    "btnSecondary": "查看泳池与空间"
+  },
+  "spaces": {
+    "label": "黑色建筑 · 私人泳池",
+    "title": "别墅空间与泳池",
+    "priceTag": "整栋 · 4,800,000 越南盾 / 晚",
+    "main": { "caption": "内庭私人泳池", "meta": "全年恒温" },
+    "side": [
+      { "caption": "挑高玻璃客厅" },
+      { "caption": "韩江景卧室" }
+    ],
+    "highlights": [
+      { "title": "私人泳池", "desc": "日光浴露台" },
+      { "title": "4 间卧室", "desc": "最多 8–10 位客人" },
+      { "title": "24/7 智能门锁", "desc": "灵活入住" },
+      { "title": "私人车库", "desc": "可停 4–7 座车" }
+    ]
+  },
+  "bridge": {
+    "label": "韩江东岸中心",
+    "title": "出门即到韩江桥",
+    "desc": "周末夜晚步行 3 分钟到江边，观看韩江桥 23:00 旋转开桥；白天快速前往美溪海滩或海洲市中心。",
+    "distances": [
+      { "place": "韩江桥", "time": "步行 3 分钟" },
+      { "place": "龙桥与山茶夜市", "time": "车程 5 分钟" },
+      { "place": "美溪海滩", "time": "车程 7 分钟" },
+      { "place": "岘港国际机场", "time": "车程 12 分钟" }
+    ],
+    "photo": { "caption": "夜晚的韩江桥", "meta": "距别墅 250 米" }
+  },
+  "contact": {
+    "label": "直接向别墅主人预订",
+    "address": "岘港 山茶郡 安海北坊 陈兴道街（Trần Hưng Đạo, An Hải Bắc, Sơn Trà）",
+    "phone": "0905 999 345",
+    "zalo": "0905 999 345",
+    "btnCall": "立即致电",
+    "btnZalo": "Zalo 留言"
+  },
+  "reviews": {
+    "label": "真实评价 · 4.9 / 5 星",
+    "title": "入住客人的评价",
+    "count": "85+ 团体与家庭",
+    "items": [
+      {
+        "quote": "黑色设计看起来非常高级又舒服。晚上大家在私人庭院游泳，然后步行几分钟到韩江桥喝咖啡。",
+        "name": "家宝 · 胡志明市",
+        "stay": "11 月",
+        "rating": 5
+      },
+      {
+        "quote": "现代黑色室内和私人泳池比照片还漂亮。桥就在门前，夜景散步再好不过。",
+        "name": "Seung-ho · 首尔",
+        "stay": "10 月",
+        "rating": 5
+      },
+      {
+        "quote": "玻璃客厅直通泳池，非常通透；厨房用具齐全，屋内还有可停 7 座车的车库，一家人出行很方便。",
+        "name": "垂玲 · 河内",
+        "stay": "9 月",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 地图导航",
+    "title": "韩江桥附近地图",
+    "desc": "岘港山茶郡安海北坊陈兴道街。点击地图即可打开 Google 地图，直接导航到别墅门口。",
+    "btnOpen": "在 Google 地图中打开",
+    "pinLandmark": "韩江桥",
+    "pinMain": "Hàn River Black Villa",
+    "barHint": "点击导航",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Hàn River Black Villa — 岘港",
+    "copy": "© 2026 Hàn River Black Villa"
+  }
+}

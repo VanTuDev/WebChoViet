@@ -41,10 +41,6 @@ const DEFAULT_IMGS = {
   map: imgMap,
 };
 
-const FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
-const SERIF = { fontFamily: "'Literata', Georgia, serif" } as const;
-const SANS = { fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" } as const;
 
 const GALLERY_KEYS = ['gallery0', 'gallery1', 'gallery2', 'gallery3'] as const;
 const MENU_KEYS = ['menu0', 'menu1', 'menu2', 'menu3', 'menu4', 'menu5'] as const;
@@ -81,15 +77,14 @@ export default function Coffe13({ lang = 'vi' }: Props) {
   };
 
   return (
-    <div className="bg-[#fdf9f3] text-[#1c1c18] antialiased overflow-x-hidden selection:bg-[#ffdbca] selection:text-[#331200]" style={SANS}>
-      <link rel="stylesheet" href={FONT_URL} />
+    <div className="bg-[#fdf9f3] text-[#1c1c18] antialiased overflow-x-hidden selection:bg-[#ffdbca] selection:text-[#331200]">
       <style>{MIST_CSS}</style>
 
       {/* Header */}
       <header data-section="nav" className="sticky top-0 z-40 bg-[#fdf9f3]/90 backdrop-blur-md border-b border-[#d7c2b9]/40">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-6">
           <a href="#top" className="flex flex-col leading-tight">
-            <span data-field="nav.brand" className="text-xl text-[#703e20] font-medium" style={SERIF}>{t.nav.brand}</span>
+            <span data-field="nav.brand" className="text-xl text-[#703e20] font-medium">{t.nav.brand}</span>
             <span data-field="nav.tagline" className="text-[10px] uppercase tracking-[0.18em] text-[#4f6351] whitespace-nowrap">{t.nav.tagline}</span>
           </a>
           <nav aria-label="Main" className="hidden xl:block">
@@ -124,7 +119,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
             <Reveal as="p" data-field="hero.eyebrow" className="flex items-center gap-2 text-xs tracking-[0.25em] uppercase text-[#ffdcc3] mb-4">
               <Cloud aria-hidden className="w-4 h-4" />{t.hero.eyebrow}
             </Reveal>
-            <Reveal as="h1" delay={100} data-field="hero.title" className="text-4xl sm:text-5xl md:text-6xl text-white font-medium leading-tight max-w-3xl mb-4" style={SERIF}>{t.hero.title}</Reveal>
+            <Reveal as="h1" delay={100} data-field="hero.title" className="text-4xl sm:text-5xl md:text-6xl text-white font-medium leading-tight max-w-3xl mb-4">{t.hero.title}</Reveal>
             <Reveal as="p" delay={200} data-field="hero.subtitle" className="text-white/85 text-lg font-light max-w-xl mb-8">{t.hero.subtitle}</Reveal>
             <Reveal delay={300} className="flex flex-wrap gap-3">
               <a data-track="cta_reserve" data-field="hero.btnPrimary" href="#giu-cho" className="bg-white text-[#1c1c18] px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-[#f1ede7] transition-colors shadow-lg">{t.hero.btnPrimary}</a>
@@ -138,7 +133,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
         {/* Gallery */}
         <section data-section="gallery" id="phong-canh" aria-labelledby="gallery-title" className="max-w-[1280px] mx-auto px-5 md:px-10 py-20">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <h2 id="gallery-title" data-field="gallery.title" className="text-3xl md:text-4xl font-medium text-[#703e20] max-w-xl" style={SERIF}>{t.gallery.title}</h2>
+            <h2 id="gallery-title" data-field="gallery.title" className="text-3xl md:text-4xl font-medium text-[#703e20] max-w-xl">{t.gallery.title}</h2>
             <p data-field="gallery.subtitle" className="text-[#52443d] max-w-md">{t.gallery.subtitle}</p>
           </Reveal>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -152,7 +147,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
                     <time data-field={`gallery.items.${i}.time`} className="bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">{g.time}</time>
                   </p>
                   <figcaption className="absolute bottom-4 left-4 right-4 text-white">
-                    <span data-field={`gallery.items.${i}.title`} className="block text-xl font-medium mb-1" style={SERIF}>{g.title}</span>
+                    <span data-field={`gallery.items.${i}.title`} className="block text-xl font-medium mb-1">{g.title}</span>
                     <span data-field={`gallery.items.${i}.text`} className="block text-xs text-white/80 leading-relaxed">{g.text}</span>
                   </figcaption>
                 </figure>
@@ -166,7 +161,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
           <div className="max-w-[1280px] mx-auto px-5 md:px-10">
             <Reveal className="text-center max-w-xl mx-auto mb-12">
               <p data-field="menu.label" className="text-xs uppercase tracking-[0.22em] text-[#4f6351] font-semibold mb-2">{t.menu.label}</p>
-              <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-4xl font-medium text-[#703e20] mb-2" style={SERIF}>{t.menu.title}</h2>
+              <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-4xl font-medium text-[#703e20] mb-2">{t.menu.title}</h2>
               <p data-field="menu.subtitle" className="text-[#52443d]">{t.menu.subtitle}</p>
             </Reveal>
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -178,7 +173,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
                   </figure>
                   <div className="p-5 flex flex-col gap-2 flex-1">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#1c1c18] leading-snug" style={SERIF}>{m.name}</h3>
+                      <h3 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#1c1c18] leading-snug">{m.name}</h3>
                       <span data-field={`menu.items.${i}.price`} className="font-semibold text-[#703e20] whitespace-nowrap">{m.price}</span>
                     </div>
                     <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#52443d] leading-relaxed">{m.desc}</p>
@@ -192,10 +187,10 @@ export default function Coffe13({ lang = 'vi' }: Props) {
         {/* Reviews */}
         <section data-section="testimonials" id="danh-gia" aria-labelledby="reviews-title" className="max-w-[1280px] mx-auto px-5 md:px-10 py-20">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-4xl font-medium text-[#703e20]" style={SERIF}>{t.reviews.title}</h2>
+            <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-4xl font-medium text-[#703e20]">{t.reviews.title}</h2>
             <p className="flex items-center gap-3">
               <span aria-hidden className="flex text-[#8c5535]">{[0, 1, 2, 3, 4].map(n => <Star key={n} className="w-4 h-4 fill-current" />)}</span>
-              <strong data-field="reviews.rating" className="text-3xl text-[#703e20]" style={SERIF}>{t.reviews.rating}</strong>
+              <strong data-field="reviews.rating" className="text-3xl text-[#703e20]">{t.reviews.rating}</strong>
               <span data-field="reviews.ratingNote" className="text-sm text-[#52443d]">{t.reviews.ratingNote}</span>
             </p>
           </Reveal>
@@ -203,7 +198,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
             {t.reviews.items.map((r, i) => (
               <Reveal as="li" key={i} delay={i * 100} className="bg-[#f7f3ed] rounded-2xl overflow-hidden flex flex-col">
                 <img src={IMG[MOMENT_KEYS[i]]} alt="" loading="lazy" className="w-full h-40 object-cover" />
-                <blockquote data-field={`reviews.items.${i}.quote`} className="p-6 text-[#1c1c18] leading-relaxed italic" style={SERIF}>&ldquo;{r.quote}&rdquo;</blockquote>
+                <blockquote data-field={`reviews.items.${i}.quote`} className="p-6 text-[#1c1c18] leading-relaxed italic">&ldquo;{r.quote}&rdquo;</blockquote>
               </Reveal>
             ))}
           </ul>
@@ -214,7 +209,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
           <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <Reveal className="mb-8">
-                <h2 id="route-title" data-field="route.title" className="text-3xl md:text-4xl font-medium text-[#703e20] mb-2" style={SERIF}>{t.route.title}</h2>
+                <h2 id="route-title" data-field="route.title" className="text-3xl md:text-4xl font-medium text-[#703e20] mb-2">{t.route.title}</h2>
                 <p data-field="route.subtitle" className="text-[#52443d]">{t.route.subtitle}</p>
               </Reveal>
               <ul className="flex flex-col gap-4 mb-6">
@@ -258,7 +253,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
             </div>
 
             <Reveal id="giu-cho" variant="fade-left" className="bg-white rounded-3xl p-6 md:p-10 shadow-lg self-start">
-              <h3 data-field="booking.title" className="text-2xl font-medium text-[#703e20] mb-2" style={SERIF}>{t.booking.title}</h3>
+              <h3 data-field="booking.title" className="text-2xl font-medium text-[#703e20] mb-2">{t.booking.title}</h3>
               <p data-field="booking.subtitle" className="text-sm text-[#52443d] mb-6">{t.booking.subtitle}</p>
               {booked ? (
                 <div role="status" className="text-center py-8">
@@ -307,7 +302,7 @@ export default function Coffe13({ lang = 'vi' }: Props) {
       <footer data-section="footer" className="bg-[#31302d] text-[#f4f0ea]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
           <div>
-            <p className="text-xl text-[#ffdcc3] mb-1" style={SERIF}><span data-field="nav.brand">{t.nav.brand}</span></p>
+            <p className="text-xl text-[#ffdcc3] mb-1"><span data-field="nav.brand">{t.nav.brand}</span></p>
             <p data-field="nav.tagline" className="text-[11px] uppercase tracking-[0.18em] text-[#b6ccb6] mb-4">{t.nav.tagline}</p>
             <p data-field="footer.about" className="text-xs text-[#f4f0ea]/70 leading-relaxed mb-4">{t.footer.about}</p>
             <p data-field="footer.place" className="flex items-center gap-2 text-xs text-[#ffdcc3]"><MapPin aria-hidden className="w-4 h-4" />{t.footer.place}</p>

@@ -1,0 +1,134 @@
+{
+  "nav": {
+    "brand": "Mỹ Khê Ocean Villa",
+    "linkVillas": "Our villas",
+    "linkLocation": "Distances",
+    "linkGallery": "Photos",
+    "linkMap": "Map",
+    "linkContact": "Contact",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "My Khe Beach · Son Tra, Da Nang",
+    "title": "My Khe Ocean Villas, Da Nang",
+    "subtitle": "Open the doors to My Khe sunshine, an infinity pool facing the Son Tra Peninsula, and just 15 minutes from Da Nang International Airport.",
+    "btnPrimary": "Book via Zalo",
+    "btnSecondary": "See the villas"
+  },
+  "villas": {
+    "label": "Vo Nguyen Giap beachfront · My Khe",
+    "title": "Da Nang beach villas",
+    "priceRange": "VND 3,200,000 – 7,500,000 / night",
+    "items": [
+      {
+        "name": "Son Tra Panorama Villa",
+        "meta": "4 bedrooms · 8 guests · Rooftop pool",
+        "price": "VND 4,200,000",
+        "features": ["Infinity pool looking straight out to My Khe Beach", "Free one-way Da Nang airport pickup"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "My Khe Beachfront Villa",
+        "meta": "3 bedrooms · 6 guests · 1 minute to the sand",
+        "price": "VND 3,200,000",
+        "features": ["Floor-to-ceiling glass for sunrise over the sea", "Island kitchen fully equipped for seafood"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "Non Nuoc Garden Villa",
+        "meta": "5 bedrooms · 10 guests · Garden pool",
+        "price": "VND 5,400,000",
+        "features": ["Evening BBQ yard for family groups", "Spacious living room + garden-view work desk"],
+        "cta": "Check availability on Zalo"
+      },
+      {
+        "name": "Grand Ocean Villa (Entire)",
+        "meta": "7 bedrooms · 14–16 guests · Steps from the sea",
+        "price": "VND 7,500,000",
+        "features": ["Ideal for small company trips & large families", "Help booking cars to Ba Na Hills & Hoi An"],
+        "cta": "Call for group rates"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Villa amenities",
+    "title": "Included in every villa",
+    "items": [
+      { "label": "Private pool" },
+      { "label": "Beach bicycles" },
+      { "label": "Fully equipped kitchen" },
+      { "label": "High-speed Wi-Fi" },
+      { "label": "Air-conditioned rooms" },
+      { "label": "Airport transfer" },
+      { "label": "Seafood BBQ yard" },
+      { "label": "Private parking" }
+    ]
+  },
+  "gallery": {
+    "label": "Resort spaces",
+    "title": "Morning sun & Da Nang's blue sea",
+    "items": [
+      { "caption": "My Khe Beach & the Son Tra Peninsula" },
+      { "caption": "Infinity pool" },
+      { "caption": "Sea-view bedroom" },
+      { "caption": "Open living room" },
+      { "caption": "Outdoor stone bathtub" }
+    ]
+  },
+  "location": {
+    "title": "Travel times",
+    "items": [
+      { "place": "My Khe Beach", "time": "1-min walk" },
+      { "place": "Dragon Bridge & Han River", "time": "8-min drive" },
+      { "place": "Son Tra Peninsula", "time": "10-min drive" },
+      { "place": "Da Nang International Airport", "time": "15-min drive" }
+    ]
+  },
+  "contact": {
+    "label": "Book directly with the villa manager",
+    "title": "Reserve your villa",
+    "address": "Vo Nguyen Giap Street, Phuoc My, Son Tra, Da Nang",
+    "phone": "0905 777 890",
+    "zalo": "0905 777 890",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "Reviews from our guests",
+    "count": "110+ stays",
+    "items": [
+      {
+        "quote": "Just cross Vo Nguyen Giap Street and you're on the sand at My Khe. The rooftop pool looking over to Son Tra at sunset is stunning.",
+        "name": "Ngoc Ha · Hanoi",
+        "villa": "Son Tra Panorama Villa",
+        "rating": 5
+      },
+      {
+        "quote": "My Khe Beach is right in front, so morning walks were lovely. The kitchen is big and easy for cooking seafood, so we had family dinner parties too.",
+        "name": "Min-seo · Seoul",
+        "villa": "My Khe Beachfront Villa",
+        "rating": 5
+      },
+      {
+        "quote": "Our company team of 14 stayed at Grand Ocean Villa very comfortably. The manager helped book cars to Ba Na Hills and kept our luggage safe.",
+        "name": "Tuan Kiet · Ho Chi Minh City",
+        "villa": "Grand Ocean Villa",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map of My Khe, Da Nang",
+    "desc": "On the Vo Nguyen Giap beach road, Son Tra District — a 1-minute walk to My Khe Beach. Tap the map to open Google Maps directions.",
+    "btnOpen": "Open in Google Maps",
+    "pinMain": "Mỹ Khê Ocean Villa",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Mỹ Khê Ocean Villa — Da Nang",
+    "copy": "© 2026 Mỹ Khê Ocean Villa"
+  }
+}

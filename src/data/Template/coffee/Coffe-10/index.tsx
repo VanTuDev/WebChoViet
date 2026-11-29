@@ -42,10 +42,6 @@ const DEFAULT_IMGS = {
   map: imgMap,
 };
 
-const FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,300&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap';
-const SERIF = { fontFamily: "'Literata', Georgia, serif" } as const;
-const SANS = { fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" } as const;
 
 const SPACE_ALTS = [
   'Wooden sunset deck overlooking the Da Lat valley',
@@ -85,8 +81,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
   ];
 
   return (
-    <div className="bg-[#fdf9f3] text-[#1c1c18] antialiased overflow-x-hidden selection:bg-[#8c5535] selection:text-white" style={SANS}>
-      <link rel="stylesheet" href={FONT_URL} />
+    <div className="bg-[#fdf9f3] text-[#1c1c18] antialiased overflow-x-hidden selection:bg-[#8c5535] selection:text-white">
 
       {/* Header */}
       <header
@@ -97,7 +92,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
       >
         <nav aria-label="Main" className="max-w-7xl mx-auto flex items-center justify-between">
           <a href="#top" className="flex items-center gap-3 text-white">
-            <span data-field="nav.brand" className="text-2xl tracking-wide" style={SERIF}>{t.nav.brand}</span>
+            <span data-field="nav.brand" className="text-2xl tracking-wide">{t.nav.brand}</span>
             <span data-field="nav.place" className="hidden sm:inline text-xs uppercase tracking-widest text-white/70 font-light border-l border-white/30 pl-3">
               {t.nav.place}
             </span>
@@ -130,7 +125,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
               <Reveal as="p" variant="fade-up" data-field="hero.eyebrow" className="text-xs md:text-sm font-light tracking-[0.25em] text-white/80 uppercase mb-3">
                 {t.hero.eyebrow}
               </Reveal>
-              <Reveal as="h1" variant="fade-up" delay={100} className="text-4xl sm:text-6xl md:text-7xl font-light text-white leading-tight mb-4 tracking-tight" style={SERIF}>
+              <Reveal as="h1" variant="fade-up" delay={100} className="text-4xl sm:text-6xl md:text-7xl font-light text-white leading-tight mb-4 tracking-tight">
                 <span data-field="hero.titleLine1">{t.hero.titleLine1}</span>
                 <br />
                 <span data-field="hero.titleLine2" className="italic font-light text-[#ffdcc3]">{t.hero.titleLine2}</span>
@@ -164,7 +159,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
             <div>
               <p data-field="spaces.label" className="text-xs uppercase tracking-[0.2em] text-[#703e20] mb-2 font-medium">{t.spaces.label}</p>
-              <h2 id="spaces-title" data-field="spaces.title" className="text-3xl md:text-5xl font-light" style={SERIF}>{t.spaces.title}</h2>
+              <h2 id="spaces-title" data-field="spaces.title" className="text-3xl md:text-5xl font-light">{t.spaces.title}</h2>
             </div>
             <p data-field="spaces.subtitle" className="text-sm md:text-base text-[#52443d] font-light max-w-sm">{t.spaces.subtitle}</p>
           </Reveal>
@@ -182,7 +177,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
                   <figcaption className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3 text-white">
                     <span>
                       <span data-field={`spaces.items.${i}.tag`} className="block text-xs tracking-widest uppercase text-[#ffdcc3] font-light mb-1">{item.tag}</span>
-                      <span data-field={`spaces.items.${i}.title`} className="block text-2xl font-light" style={SERIF}>{item.title}</span>
+                      <span data-field={`spaces.items.${i}.title`} className="block text-2xl font-light">{item.title}</span>
                     </span>
                     <span data-field={`spaces.items.${i}.time`} className="shrink-0 text-xs tracking-wider uppercase border border-white/30 px-3 py-1 rounded-full backdrop-blur-sm">{item.time}</span>
                   </figcaption>
@@ -198,7 +193,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
               <div>
                 <p data-field="menu.label" className="text-xs uppercase tracking-[0.2em] text-[#703e20] mb-2 font-medium">{t.menu.label}</p>
-                <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-5xl font-light" style={SERIF}>{t.menu.title}</h2>
+                <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-5xl font-light">{t.menu.title}</h2>
               </div>
               <p data-field="menu.note" className="text-sm font-light text-[#52443d]">{t.menu.note}</p>
             </Reveal>
@@ -213,7 +208,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <h3 data-field={`menu.items.${i}.name`} className="text-base font-medium" style={SERIF}>{item.name}</h3>
+                  <h3 data-field={`menu.items.${i}.name`} className="text-base font-medium">{item.name}</h3>
                   <p data-field={`menu.items.${i}.price`} className="text-sm text-[#703e20] font-medium">{item.price}</p>
                 </Reveal>
               ))}
@@ -231,7 +226,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
             </Reveal>
             <Reveal variant="fade-left" className="lg:col-span-5 flex flex-col justify-center">
               <p data-field="music.label" className="text-xs uppercase tracking-[0.2em] text-[#ffdcc3] mb-2 font-medium">{t.music.label}</p>
-              <h2 id="music-title" data-field="music.title" className="text-3xl md:text-5xl font-light mb-8" style={SERIF}>{t.music.title}</h2>
+              <h2 id="music-title" data-field="music.title" className="text-3xl md:text-5xl font-light mb-8">{t.music.title}</h2>
               <ul className="space-y-4">
                 {t.music.items.map((item, i) => (
                   <li
@@ -242,7 +237,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
                   >
                     <div>
                       <span data-field={`music.items.${i}.day`} className="block text-xs uppercase tracking-wider text-[#ffdcc3]">{item.day}</span>
-                      <h3 data-field={`music.items.${i}.title`} className="text-lg" style={SERIF}>{item.title}</h3>
+                      <h3 data-field={`music.items.${i}.title`} className="text-lg">{item.title}</h3>
                     </div>
                     <time className={`text-xs tracking-wider px-3 py-1 rounded-full ${i === 1 ? 'bg-[#703e20] text-white font-medium' : 'border border-white/20'}`}>{item.time}</time>
                   </li>
@@ -258,17 +253,17 @@ export default function Coffe10({ lang = 'vi' }: Props) {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
             <div>
               <p data-field="reviews.label" className="text-xs uppercase tracking-[0.2em] text-[#703e20] mb-2 font-medium">{t.reviews.label}</p>
-              <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-5xl font-light" style={SERIF}>{t.reviews.title}</h2>
+              <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-5xl font-light">{t.reviews.title}</h2>
             </div>
             <p className="text-sm text-[#52443d]">
-              <strong data-field="reviews.rating" className="text-2xl text-[#703e20] font-medium mr-2" style={SERIF}>{t.reviews.rating}</strong>
+              <strong data-field="reviews.rating" className="text-2xl text-[#703e20] font-medium mr-2">{t.reviews.rating}</strong>
               <span data-field="reviews.ratingNote">{t.reviews.ratingNote}</span>
             </p>
           </Reveal>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.reviews.items.map((item, i) => (
               <Reveal as="li" key={i} variant="fade-up" delay={i * 110} className="bg-[#f7f3ed] rounded-2xl p-8 flex flex-col justify-between">
-                <blockquote data-field={`reviews.items.${i}.quote`} className="font-light leading-relaxed text-[#1c1c18] mb-8 italic" style={SERIF}>
+                <blockquote data-field={`reviews.items.${i}.quote`} className="font-light leading-relaxed text-[#1c1c18] mb-8 italic">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
                 <footer>
@@ -285,7 +280,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
           <div className="max-w-[1400px] mx-auto">
             <Reveal className="mb-12">
               <p data-field="contact.label" className="text-xs uppercase tracking-[0.2em] text-[#703e20] mb-2 font-medium">{t.contact.label}</p>
-              <h2 id="contact-title" data-field="contact.title" className="text-3xl md:text-5xl font-light" style={SERIF}>{t.contact.title}</h2>
+              <h2 id="contact-title" data-field="contact.title" className="text-3xl md:text-5xl font-light">{t.contact.title}</h2>
             </Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <Reveal variant="fade-right" className="lg:col-span-7">
@@ -318,7 +313,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
               <ul className="lg:col-span-5 space-y-4">
                 {t.contact.items.map((item, i) => (
                   <Reveal as="li" key={i} variant="fade-up" delay={i * 100} className="bg-white rounded-2xl p-6 shadow-sm">
-                    <h3 data-field={`contact.items.${i}.title`} className="text-lg font-medium text-[#703e20] mb-1" style={SERIF}>{item.title}</h3>
+                    <h3 data-field={`contact.items.${i}.title`} className="text-lg font-medium text-[#703e20] mb-1">{item.title}</h3>
                     <p data-field={`contact.items.${i}.text`} className="text-sm text-[#52443d] leading-relaxed">{item.text}</p>
                   </Reveal>
                 ))}
@@ -344,7 +339,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
         <section data-section="booking" id="booking" aria-labelledby="booking-title" className="py-24 md:py-32 px-6 md:px-12 max-w-4xl mx-auto">
           <Reveal className="text-center mb-10">
             <p data-field="booking.label" className="text-xs uppercase tracking-[0.2em] text-[#703e20] mb-2 font-medium">{t.booking.label}</p>
-            <h2 id="booking-title" data-field="booking.title" className="text-3xl md:text-4xl font-light" style={SERIF}>{t.booking.title}</h2>
+            <h2 id="booking-title" data-field="booking.title" className="text-3xl md:text-4xl font-light">{t.booking.title}</h2>
           </Reveal>
           <Reveal className="bg-[#f1ede7] rounded-2xl p-6 md:p-8 shadow-sm">
             {booked ? (
@@ -388,7 +383,7 @@ export default function Coffe10({ lang = 'vi' }: Props) {
       <footer data-section="footer" className="border-t border-[#d7c2b9]/40 py-12 px-6 md:px-12 bg-[#fdf9f3]">
         <address className="not-italic max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-[#52443d] font-light">
           <span className="flex items-center gap-3 text-center md:text-left">
-            <strong data-field="footer.brand" className="text-lg text-[#703e20] font-normal" style={SERIF}>{t.footer.brand}</strong>
+            <strong data-field="footer.brand" className="text-lg text-[#703e20] font-normal">{t.footer.brand}</strong>
             <span data-field="footer.address" className="text-xs">{t.footer.address}</span>
           </span>
           <span className="flex items-center gap-6 text-xs uppercase tracking-wider">

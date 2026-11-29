@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "brand": "An Thượng Villa",
+    "linkSpaces": "住宿空间",
+    "linkStreets": "龙桥与街区",
+    "linkLocation": "周边距离",
+    "linkMap": "地图",
+    "cta": "通过 Zalo 预订"
+  },
+  "hero": {
+    "eyebrow": "安上西人街 · 岘港五行山郡",
+    "title": "岘港安上都市别墅",
+    "subtitle": "位于热闹西人街中心的现代都市建筑——出门就是咖啡馆，4 分钟到美溪海滩，7 分钟到龙桥。",
+    "btnPrimary": "通过 Zalo 预订",
+    "btnSecondary": "探索空间"
+  },
+  "spaces": {
+    "label": "当代设计 · 24/7 智能门锁",
+    "title": "安上的住宿空间",
+    "priceRange": "1,900,000 – 5,800,000 越南盾 / 晚",
+    "items": [
+      {
+        "name": "Urban Loft 套房",
+        "meta": "2 位客人 · 42m² · 全景玻璃",
+        "price": "1,900,000 越南盾",
+        "features": ["500Mbps 光纤 Wi-Fi 与办公桌", "智能门锁灵活自助入住"],
+        "cta": "通过 Zalo 咨询房间"
+      },
+      {
+        "name": "Skyline 泳池别墅",
+        "meta": "6 位客人 · 3 间卧室 · 屋顶泳池",
+        "price": "3,800,000 越南盾",
+        "features": ["俯瞰城市灯火与龙桥", "迷你吧台与屋顶烧烤"],
+        "cta": "通过 Zalo 咨询房间"
+      },
+      {
+        "name": "整栋 6 间房",
+        "meta": "12–14 位客人 · 整栋私享",
+        "price": "5,800,000 越南盾",
+        "features": ["适合朋友、远程团队或家庭", "门前可停 4–7 座汽车"],
+        "cta": "致电获取团体价"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "别墅设施",
+    "title": "度假与远程办公都合适",
+    "items": [
+      { "label": "24/7 智能门锁入住" },
+      { "label": "500Mbps 光纤 Wi-Fi" },
+      { "label": "屋顶泳池" },
+      { "label": "独立办公桌" },
+      { "label": "所有房间配空调" },
+      { "label": "机场接送" },
+      { "label": "厨具齐全的厨房" },
+      { "label": "4–7 座车位" }
+    ]
+  },
+  "streets": {
+    "label": "韩江夜色与西人街",
+    "title": "从安上街区到龙桥",
+    "desc": "午后漫步安上街上的精品咖啡馆，周末夜晚骑车 7 分钟到韩江边，观看龙桥 21:00 喷火表演。",
+    "items": [
+      { "caption": "龙桥 · 韩江", "time": "7 分钟车程" },
+      { "caption": "安上步行街", "time": "步行 1 分钟" }
+    ]
+  },
+  "location": {
+    "title": "畅通岘港市中心",
+    "items": [
+      { "place": "安上步行街与美食", "time": "步行 1 分钟" },
+      { "place": "美溪海滩", "time": "步行 4 分钟" },
+      { "place": "龙桥与韩江边", "time": "车程 7 分钟" },
+      { "place": "岘港国际机场", "time": "车程 12 分钟" }
+    ]
+  },
+  "contact": {
+    "label": "24/7 入住协助",
+    "title": "联系预留别墅",
+    "address": "岘港 五行山郡 美安坊 安上街区（An Thượng, Mỹ An, Ngũ Hành Sơn）",
+    "phone": "0905 666 456",
+    "zalo": "0905 666 456",
+    "btnCall": "立即致电",
+    "btnZalo": "Zalo 留言"
+  },
+  "reviews": {
+    "label": "真实评价 · 4.9 / 5 星",
+    "title": "入住客人的评价",
+    "count": "130+ 位入住客人",
+    "items": [
+      {
+        "quote": "就在安上街区，晚上出去吃饭或去美溪海滩都只有几步路。Wi-Fi 很快，办公桌宽敞，非常适合边旅行边工作。",
+        "name": "德辉 · 胡志明市",
+        "stay": "Urban Loft 套房",
+        "rating": 5
+      },
+      {
+        "quote": "智能门锁入住，深夜到达也很方便。安上街有很多美食和咖啡馆，打车去龙桥也很快。",
+        "name": "Hyun-woo · 仁川",
+        "stay": "Skyline 泳池别墅",
+        "rating": 5
+      },
+      {
+        "quote": "我们一群朋友周末包下整栋，晚上在屋顶泳池边烧烤，看着城市灯火和龙桥，太享受了。",
+        "name": "芳草 · 河内",
+        "stay": "整栋",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 地图导航",
+    "title": "安上 · 龙桥地图",
+    "desc": "点击地图即可打开 Google 地图，从岘港机场或龙桥直接导航到别墅门口。",
+    "btnOpen": "在 Google 地图中打开",
+    "pinLandmark": "龙桥（7 分钟）",
+    "pinMain": "An Thượng Urban Villa",
+    "barHint": "点击导航",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "An Thượng Urban Villa — 岘港",
+    "copy": "© 2026 An Thượng Villa"
+  }
+}

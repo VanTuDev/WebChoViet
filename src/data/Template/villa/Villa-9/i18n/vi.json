@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "brand": "An Thượng Villa",
+    "linkSpaces": "Không gian",
+    "linkStreets": "Cầu Rồng & Phố xá",
+    "linkLocation": "Khoảng cách",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt phòng qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Khu phố Tây An Thượng · Ngũ Hành Sơn, Đà Nẵng",
+    "title": "An Thượng Urban Villa Đà Nẵng",
+    "subtitle": "Kiến trúc phố thị hiện đại giữa lòng khu phố Tây sôi động — bước chân ra quán cà phê, 4 phút tới biển Mỹ Khê và 7 phút sang Cầu Rồng.",
+    "btnPrimary": "Đặt phòng qua Zalo",
+    "btnSecondary": "Khám phá không gian"
+  },
+  "spaces": {
+    "label": "Thiết kế đương đại · Smart Lock 24/7",
+    "title": "Không gian lưu trú tại An Thượng",
+    "priceRange": "1.900.000đ – 5.800.000đ / đêm",
+    "items": [
+      {
+        "name": "Urban Loft Suite",
+        "meta": "2 khách · 42m² · Kính toàn phần",
+        "price": "1.900.000đ",
+        "features": ["Wi-Fi cáp quang 500Mbps & bàn làm việc", "Tự nhận phòng Smart Lock linh hoạt"],
+        "cta": "Hỏi phòng qua Zalo"
+      },
+      {
+        "name": "Skyline Pool Villa",
+        "meta": "6 khách · 3 phòng ngủ · Hồ bơi sân thượng",
+        "price": "3.800.000đ",
+        "features": ["Tầm nhìn ánh đèn thành phố & Cầu Rồng", "Quầy bar mini & bếp nướng tầng thượng"],
+        "cta": "Hỏi phòng qua Zalo"
+      },
+      {
+        "name": "Nguyên căn 6 phòng",
+        "meta": "12–14 khách · Riêng tư trọn toà",
+        "price": "5.800.000đ",
+        "features": ["Phù hợp nhóm bạn, remote team hoặc gia đình", "Có chỗ đậu xe 4–7 chỗ ngay trước villa"],
+        "cta": "Gọi nhận giá đoàn"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Tiện nghi tại villa",
+    "title": "Sẵn sàng cho kỳ nghỉ & workation",
+    "items": [
+      { "label": "Check-in Smart Lock 24/7" },
+      { "label": "Wi-Fi cáp quang 500Mbps" },
+      { "label": "Hồ bơi sân thượng" },
+      { "label": "Bàn làm việc riêng" },
+      { "label": "Điều hoà mọi phòng" },
+      { "label": "Đưa đón sân bay" },
+      { "label": "Bếp đầy đủ dụng cụ" },
+      { "label": "Chỗ đậu xe 4–7 chỗ" }
+    ]
+  },
+  "streets": {
+    "label": "Đêm sông Hàn & Phố Tây",
+    "title": "Từ phố xá An Thượng đến Cầu Rồng",
+    "desc": "Buổi chiều tản bộ qua những quán cà phê specialty dọc phố An Thượng, tối cuối tuần chạy xe 7 phút ra bờ sông Hàn ngắm Cầu Rồng phun lửa lúc 21:00.",
+    "items": [
+      { "caption": "Cầu Rồng · Sông Hàn", "time": "7 phút di chuyển" },
+      { "caption": "Phố đi bộ An Thượng", "time": "1 phút đi bộ" }
+    ]
+  },
+  "location": {
+    "title": "Kết nối trung tâm Đà Nẵng",
+    "items": [
+      { "place": "Phố đi bộ & ẩm thực An Thượng", "time": "1 phút đi bộ" },
+      { "place": "Bãi biển Mỹ Khê", "time": "4 phút đi bộ" },
+      { "place": "Cầu Rồng & Bờ sông Hàn", "time": "7 phút xe" },
+      { "place": "Sân bay Quốc tế Đà Nẵng", "time": "12 phút xe" }
+    ]
+  },
+  "contact": {
+    "label": "Hỗ trợ check-in 24/7",
+    "title": "Liên hệ giữ villa",
+    "address": "Khu phố An Thượng, Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 666 456",
+    "zalo": "0905 666 456",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Đánh giá từ khách đã ở",
+    "count": "130+ khách lưu trú",
+    "items": [
+      {
+        "quote": "Ở ngay khu An Thượng nên tối xuống phố ăn uống hay ra biển Mỹ Khê đều chỉ vài bước chân. Wi-Fi mạnh và bàn làm việc rộng, rất hợp đi workation.",
+        "name": "Đức Huy · TP.HCM",
+        "stay": "Urban Loft Suite",
+        "rating": 5
+      },
+      {
+        "quote": "스마트락 체크인이라 밤늦게 도착했는데도 편했어요. 안트엉 거리에 맛집과 카페가 많고 용다리까지 택시로 금방 가서 좋았습니다.",
+        "name": "Hyun-woo · Incheon",
+        "stay": "Skyline Pool Villa",
+        "rating": 5
+      },
+      {
+        "quote": "Nhóm bạn mình thuê nguyên căn cuối tuần, tối lên hồ bơi sân thượng nướng BBQ nhìn đèn thành phố và Cầu Rồng cực kỳ thích.",
+        "name": "Phương Thảo · Hà Nội",
+        "stay": "Nguyên căn",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ An Thượng · Cầu Rồng",
+    "desc": "Nhấn vào bản đồ để mở Google Maps chỉ đường từ sân bay Đà Nẵng hoặc Cầu Rồng về thẳng cửa villa.",
+    "btnOpen": "Mở trên Google Maps",
+    "pinLandmark": "Cầu Rồng (7 phút)",
+    "pinMain": "An Thượng Urban Villa",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "An Thượng Urban Villa — Đà Nẵng",
+    "copy": "© 2026 An Thượng Villa"
+  }
+}

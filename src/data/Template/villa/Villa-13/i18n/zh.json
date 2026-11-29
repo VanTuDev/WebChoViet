@@ -1,0 +1,134 @@
+{
+  "nav": {
+    "brand": "Mỹ Khê Ocean Villa",
+    "linkVillas": "别墅房型",
+    "linkLocation": "周边距离",
+    "linkGallery": "实景图片",
+    "linkMap": "地图",
+    "linkContact": "联系我们",
+    "cta": "通过 Zalo 预订"
+  },
+  "hero": {
+    "eyebrow": "美溪海滩 · 岘港山茶",
+    "title": "岘港美溪海景别墅",
+    "subtitle": "推门即迎美溪海滩的阳光，无边泳池面朝山茶半岛，距岘港国际机场仅 15 分钟。",
+    "btnPrimary": "通过 Zalo 预订",
+    "btnSecondary": "查看别墅"
+  },
+  "villas": {
+    "label": "武元甲海滨大道 · 美溪",
+    "title": "岘港海景别墅",
+    "priceRange": "3,200,000 – 7,500,000 越南盾 / 晚",
+    "items": [
+      {
+        "name": "山茶全景别墅",
+        "meta": "4 间卧室 · 8 位客人 · 屋顶泳池",
+        "price": "4,200,000 越南盾",
+        "features": ["无边泳池正对美溪海滩", "免费岘港机场单程接机"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "美溪临海别墅",
+        "meta": "3 间卧室 · 6 位客人 · 1 分钟到沙滩",
+        "price": "3,200,000 越南盾",
+        "features": ["落地玻璃窗迎接海上日出", "岛台厨房，海鲜烹饪用具齐全"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "五行山花园别墅",
+        "meta": "5 间卧室 · 10 位客人 · 花园泳池",
+        "price": "5,400,000 越南盾",
+        "features": ["晚间家庭烧烤派对院", "宽敞客厅 + 面朝花园的工作桌"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "Grand Ocean 别墅（整栋）",
+        "meta": "7 间卧室 · 14–16 位客人 · 紧邻海边",
+        "price": "7,500,000 越南盾",
+        "features": ["适合小型公司团建与大家庭", "协助租车前往巴拿山与会安"],
+        "cta": "致电获取团体价"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "别墅设施",
+    "title": "每栋别墅均配备",
+    "items": [
+      { "label": "私人泳池" },
+      { "label": "海边自行车" },
+      { "label": "厨具齐全的厨房" },
+      { "label": "高速 Wi-Fi" },
+      { "label": "所有房间配空调" },
+      { "label": "机场接送" },
+      { "label": "海鲜烧烤院" },
+      { "label": "私人停车位" }
+    ]
+  },
+  "gallery": {
+    "label": "度假空间",
+    "title": "岘港的晨光与碧海",
+    "items": [
+      { "caption": "美溪海滩与山茶半岛" },
+      { "caption": "无边泳池" },
+      { "caption": "海景卧室" },
+      { "caption": "开放式客厅" },
+      { "caption": "户外石砌浴缸" }
+    ]
+  },
+  "location": {
+    "title": "交通距离",
+    "items": [
+      { "place": "美溪海滩", "time": "步行 1 分钟" },
+      { "place": "龙桥与韩江", "time": "车程 8 分钟" },
+      { "place": "山茶半岛", "time": "车程 10 分钟" },
+      { "place": "岘港国际机场", "time": "车程 15 分钟" }
+    ]
+  },
+  "contact": {
+    "label": "直接向别墅管家预订",
+    "title": "联系预留别墅",
+    "address": "岘港 山茶郡 福美坊 武元甲街（Võ Nguyên Giáp, Phước Mỹ, Sơn Trà）",
+    "phone": "0905 777 890",
+    "zalo": "0905 777 890",
+    "btnCall": "立即致电",
+    "btnZalo": "Zalo 留言"
+  },
+  "reviews": {
+    "label": "真实评价 · 4.9 / 5 星",
+    "title": "入住客人的评价",
+    "count": "110+ 次入住",
+    "items": [
+      {
+        "quote": "穿过武元甲街就直接到美溪沙滩。黄昏时在屋顶泳池眺望山茶半岛，美极了。",
+        "name": "玉霞 · 河内",
+        "villa": "山茶全景别墅",
+        "rating": 5
+      },
+      {
+        "quote": "美溪海滩就在门口，每天早上散步很舒服。厨房宽敞，做海鲜很方便，全家还办了晚餐派对。",
+        "name": "Min-seo · 首尔",
+        "villa": "美溪临海别墅",
+        "rating": 5
+      },
+      {
+        "quote": "公司 14 人团建住在 Grand Ocean 别墅非常舒适，管家帮忙订车去巴拿山，还细心帮我们寄存行李。",
+        "name": "俊杰 · 胡志明市",
+        "villa": "Grand Ocean 别墅",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 地图导航",
+    "title": "岘港美溪地图",
+    "desc": "位于山茶郡武元甲海滨大道，步行 1 分钟到美溪海滩。点击地图即可打开 Google 地图导航。",
+    "btnOpen": "在 Google 地图中打开",
+    "pinMain": "Mỹ Khê Ocean Villa",
+    "barHint": "点击导航",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Mỹ Khê Ocean Villa — 岘港",
+    "copy": "© 2026 Mỹ Khê Ocean Villa"
+  }
+}

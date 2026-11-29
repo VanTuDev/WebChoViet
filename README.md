@@ -10,11 +10,11 @@ Người phát triển: **Nguyễn Văn Tú** — Đại học FPT Đà Nẵng �
 
 - **Vite 6 + React 19 + TypeScript** — SPA thuần (client-side render)
 - **react-router-dom v7** — routing, `createBrowserRouter`
-- **TailwindCSS 4** — token FnB ấm nóng trong `src/index.css` (`bg-primary`, `fnb-*`)
+- **TailwindCSS 4** — token màu "VNGOWEB Pin" (lam ngọc → xanh dương → tím) trong `src/index.css` (`bg-primary`, `fnb-*`, `viet-*`)
 - **react-i18next** — i18n giao diện hệ thống 6 ngôn ngữ (vi/en/ko/th/zh/lo), lazy-load JSON theo namespace
 - **react-helmet-async** — SEO meta/canonical/hreflang/JSON-LD từng trang
 - **lucide-react** — icon (quy ước: không dùng emoji trang trí)
-- Backend thật: NestJS + MongoDB (repo `../BackEnd-WebChoViet`), gọi qua `VITE_API_URL`
+- Backend thật: NestJS + MongoDB (repo `../WebChoViet-Server`), gọi qua `VITE_API_URL`
 
 ## Hai hệ thống i18n ĐỘC LẬP (đừng nhầm lẫn)
 

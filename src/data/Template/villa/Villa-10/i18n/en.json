@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "brand": "Hòa Bắc Field Camp",
+    "linkStory": "The space",
+    "linkFacilities": "Dining & Private baths",
+    "linkZones": "Tent zones",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book a tent via Zalo"
+  },
+  "hero": {
+    "eyebrow": "Hoa Bac · Hoa Vang, Da Nang",
+    "titleStart": "A Tent Field Among Rice Paddies",
+    "titleAccent": "&",
+    "titleEnd": "Nature",
+    "subtitle": "A 5,000m² meadow where long rows of tents line up beside lush green rice fields, with a cosy communal dining area and clean private bathrooms.",
+    "btnZones": "See the tent zones"
+  },
+  "summary": [
+    { "title": "Long rows of tents", "desc": "5,000m² lawn" },
+    { "title": "By the rice fields", "desc": "Next to Cu De stream" },
+    { "title": "Communal dining", "desc": "Seats 60+ guests" },
+    { "title": "Private bathrooms", "desc": "Clean, with hot water" }
+  ],
+  "story": {
+    "label": "Open space · Hoa Bac",
+    "titleStart": "Tents",
+    "titleAccent": "by the rice fields",
+    "desc": "Unlike crowded campsites, every row of tents here is neatly laid out on a 5,000m² lawn looking straight out to green rice fields and the Truong Son mountains.",
+    "imageAlt": "Long, straight rows of tents on the wide Hoa Bac lawn",
+    "insetAlt": "Lush green rice fields right next to the Hoa Bac campsite",
+    "stats": [
+      { "value": "35 minutes", "label": "From central Da Nang" },
+      { "value": "2-min walk", "label": "Down to Cu De stream" }
+    ]
+  },
+  "facilities": {
+    "label": "Everything the whole group needs",
+    "title": "Communal dining & private bathrooms",
+    "note": "For friends, families & team building",
+    "items": [
+      {
+        "title": "Communal dining area",
+        "chip": "60+ seats",
+        "desc": "Long covered wooden tables under warm string lights — where the whole group gathers for BBQ dinners, tea and long talks in nature."
+      },
+      {
+        "title": "Clean private bathrooms",
+        "chip": "24/7 hot water",
+        "desc": "Self-contained private bathrooms with wooden walls, bright mirrors and fresh towels for every guest — handy for families with young kids."
+      }
+    ]
+  },
+  "zones": {
+    "label": "Pick your favourite spot",
+    "title": "Camping zones",
+    "priceRange": "VND 350,000 – 750,000",
+    "items": [
+      {
+        "name": "Long Tent Lawn",
+        "meta": "2–4 guests · Wide lawn",
+        "price": "VND 350,000",
+        "desc": "Mattress, pillows and tent lights included; shares the long dining tables and hot-water bathroom block.",
+        "cta": "Book the lawn"
+      },
+      {
+        "name": "Rice Field View",
+        "meta": "2 guests · Right by the paddies",
+        "price": "VND 450,000",
+        "desc": "Private wooden porch over the green rice fields, with free morning coffee and a private bathroom.",
+        "cta": "Book the rice field zone"
+      },
+      {
+        "name": "Family Glamping",
+        "meta": "4–6 guests · Own bathroom key",
+        "price": "VND 750,000",
+        "desc": "Spacious tent with a fan, power sockets, a private dining table beside the tent and your own bathroom key.",
+        "cta": "Book glamping"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "What guests say after the trip",
+    "count": "150+ weekend groups",
+    "items": [
+      {
+        "quote": "The lawn is huge and the long rows of tents look beautiful. Open the tent in the morning and the green rice fields are right there — the air is so pleasant.",
+        "name": "Minh Khoa · Da Nang",
+        "stay": "Long Tent Lawn",
+        "rating": 5
+      },
+      {
+        "quote": "Camping with a long dining area for our group of 20 to sit together — and the private bathrooms are really clean with hot water.",
+        "name": "Hai Yen · Hue",
+        "stay": "Family Glamping",
+        "rating": 5
+      },
+      {
+        "quote": "Only about 35 minutes' drive from central Da Nang. Easy roads, close to nature yet fully equipped — perfect for a weekend with little kids.",
+        "name": "Anh Tuan · Da Nang",
+        "stay": "Rice Field View",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map of Hoa Bac",
+    "desc": "Pho Nam Village, Hoa Bac Commune, Hoa Vang, Da Nang. Tap the map to open Google Maps directions straight to the campsite parking.",
+    "pins": ["Hòa Bắc Field Camp", "Pho Nam rice fields"],
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Book tents & group dining",
+    "address": "Pho Nam Village, Hoa Bac Commune, Hoa Vang, Da Nang",
+    "phone": "0905 789 123",
+    "zalo": "0905 789 123",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "footer": {
+    "brand": "Hòa Bắc Field Camp — Da Nang",
+    "copy": "© 2026 Hòa Bắc Field Camp"
+  }
+}

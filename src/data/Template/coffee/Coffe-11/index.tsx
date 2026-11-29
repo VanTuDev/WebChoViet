@@ -42,10 +42,6 @@ const DEFAULT_IMGS = {
   map: imgMap,
 };
 
-const FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap';
-const SERIF = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
-const SANS = { fontFamily: "'Manrope', system-ui, sans-serif" } as const;
 
 const DRINK_KEYS = ['drink0', 'drink1', 'drink2', 'drink3', 'drink4', 'drink5', 'drink6', 'drink7'] as const;
 const SPACE_KEYS = ['space0', 'space1', 'space2', 'space3'] as const;
@@ -113,14 +109,13 @@ export default function Coffe11({ lang = 'vi' }: Props) {
   ];
 
   return (
-    <div className="bg-[#fff8f5] text-[#211a15] antialiased overflow-x-hidden" style={SANS}>
-      <link rel="stylesheet" href={FONT_URL} />
+    <div className="bg-[#fff8f5] text-[#211a15] antialiased overflow-x-hidden">
 
       {/* Header */}
       <header data-section="nav" className="sticky top-0 z-40 bg-[#fff8f5]/90 backdrop-blur-md border-b border-[#d2c4be]/40">
         <nav aria-label="Main" className="max-w-[1280px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-6">
           <a href="#top" className="flex flex-col leading-none">
-            <span data-field="nav.brand" className="text-xl font-bold tracking-wide text-[#110603]" style={SERIF}>{t.nav.brand}</span>
+            <span data-field="nav.brand" className="text-xl font-bold tracking-wide text-[#110603]">{t.nav.brand}</span>
             <span data-field="nav.tagline" className="text-[10px] uppercase tracking-[0.25em] text-[#785a2d]">{t.nav.tagline}</span>
           </a>
           <ul className="hidden lg:flex items-center gap-7 text-sm text-[#52443d]">
@@ -159,7 +154,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
       {cartOpen && (
         <aside aria-label={t.menu.cartTitle} className="fixed top-20 right-4 z-50 w-[calc(100%-2rem)] max-w-sm bg-white shadow-2xl border border-[#d2c4be]/50 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold" style={SERIF}>{t.menu.cartTitle}</h2>
+            <h2 className="text-lg font-semibold">{t.menu.cartTitle}</h2>
             <button type="button" aria-label="Close" onClick={() => setCartOpen(false)} className="p-1 hover:bg-[#fff1ea] cursor-pointer"><X aria-hidden className="w-4 h-4" /></button>
           </div>
           <ul className="space-y-3 max-h-64 overflow-y-auto">
@@ -209,7 +204,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             <Reveal as="p" delay={80} data-field="hero.eyebrow" className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-[#dac1b6] mb-4">
               <span aria-hidden className="w-10 h-px bg-[#dac1b6]" />{t.hero.eyebrow}
             </Reveal>
-            <Reveal as="h1" delay={160} className="text-5xl md:text-7xl text-white leading-[1.1] mb-6" style={SERIF}>
+            <Reveal as="h1" delay={160} className="text-5xl md:text-7xl text-white leading-[1.1] mb-6">
               <span data-field="hero.titleLine1" className="block italic">{t.hero.titleLine1}</span>
               <span data-field="hero.titleLine2" className="block italic text-[#e5c07b]">{t.hero.titleLine2}</span>
             </Reveal>
@@ -229,7 +224,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                   <Reveal as="li" key={i} delay={i * 100} className="flex items-center gap-4 bg-white/10 backdrop-blur border border-white/10 p-4">
                     <span className="w-10 h-10 bg-[#785a2d]/60 flex items-center justify-center text-[#e5c07b] shrink-0"><Icon aria-hidden className="w-5 h-5" /></span>
                     <span>
-                      <strong data-field={`hero.badges.${i}.title`} className="block text-sm italic text-white" style={SERIF}>{b.title}</strong>
+                      <strong data-field={`hero.badges.${i}.title`} className="block text-sm italic text-white">{b.title}</strong>
                       <span data-field={`hero.badges.${i}.text`} className="text-xs text-[#dac1b6]">{b.text}</span>
                     </span>
                   </Reveal>
@@ -247,23 +242,23 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                 <img src={IMG.story} alt="Hands holding ripe red Robusta cherries" loading="lazy" className="w-full aspect-[4/5] object-cover" />
                 <figcaption className="absolute left-4 right-4 bottom-4 bg-white/90 p-3 text-xs">
                   <span data-field="story.captionTitle" className="block uppercase tracking-wider text-[#785a2d]">{t.story.captionTitle}</span>
-                  <span data-field="story.captionText" className="block italic text-sm" style={SERIF}>{t.story.captionText}</span>
+                  <span data-field="story.captionText" className="block italic text-sm">{t.story.captionText}</span>
                 </figcaption>
               </figure>
               <p className="absolute -top-5 -right-3 md:-right-6 bg-[#110603] text-white w-24 h-24 flex flex-col items-center justify-center text-center">
                 <Mountain aria-hidden className="w-4 h-4 text-[#e5c07b] mb-1" />
-                <strong data-field="story.altitudeValue" className="text-lg italic" style={SERIF}>{t.story.altitudeValue}</strong>
+                <strong data-field="story.altitudeValue" className="text-lg italic">{t.story.altitudeValue}</strong>
                 <span data-field="story.altitudeLabel" className="text-[9px] uppercase tracking-wider text-[#dac1b6]">{t.story.altitudeLabel}</span>
               </p>
             </Reveal>
             <Reveal variant="fade-left" className="lg:col-span-7">
               <p data-field="story.label" className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-[#785a2d] mb-4">{t.story.label}<span aria-hidden className="w-12 h-px bg-[#785a2d]" /></p>
-              <h2 id="story-title" data-field="story.title" className="text-3xl md:text-4xl italic leading-tight mb-6" style={SERIF}>{t.story.title}</h2>
+              <h2 id="story-title" data-field="story.title" className="text-3xl md:text-4xl italic leading-tight mb-6">{t.story.title}</h2>
               <p data-field="story.p1" className="text-[#52443d] leading-relaxed mb-4">{t.story.p1}</p>
               <p data-field="story.p2" className="text-[#52443d] leading-relaxed mb-8">{t.story.p2}</p>
               <blockquote className="relative bg-[#fff1ea] border-l-4 border-[#785a2d] p-6 mb-8">
                 <Quote aria-hidden className="absolute right-4 top-4 w-10 h-10 text-[#dac1b6]/60" />
-                <p data-field="story.quote" className="italic text-[#211a15] leading-relaxed mb-4" style={SERIF}>&ldquo;{t.story.quote}&rdquo;</p>
+                <p data-field="story.quote" className="italic text-[#211a15] leading-relaxed mb-4">&ldquo;{t.story.quote}&rdquo;</p>
                 <footer className="flex items-center gap-3">
                   <span aria-hidden className="w-9 h-9 bg-[#785a2d] text-white text-xs font-bold flex items-center justify-center">YN</span>
                   <span>
@@ -285,7 +280,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
                 <p data-field="menu.label" className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-[#785a2d] mb-3"><span aria-hidden className="w-10 h-px bg-[#785a2d]" />{t.menu.label}</p>
-                <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-4xl italic mb-2" style={SERIF}>{t.menu.title}</h2>
+                <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-4xl italic mb-2">{t.menu.title}</h2>
                 <p data-field="menu.subtitle" className="text-sm text-[#52443d] max-w-lg">{t.menu.subtitle}</p>
               </div>
               <label className="relative block w-full md:w-72">
@@ -332,7 +327,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                     </figure>
                     <div className="p-5 flex flex-col flex-1">
                       <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 data-field={`menu.items.${i}.name`} className="text-lg italic leading-snug" style={SERIF}>{item.name}</h3>
+                        <h3 data-field={`menu.items.${i}.name`} className="text-lg italic leading-snug">{item.name}</h3>
                         <span data-field={`menu.items.${i}.price`} className="text-sm font-semibold text-[#785a2d] whitespace-nowrap">{item.price}</span>
                       </div>
                       <p data-field={`menu.items.${i}.desc`} className="text-xs text-[#52443d] leading-relaxed line-clamp-3 mb-4">{item.desc}</p>
@@ -357,7 +352,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
           <div className="max-w-[1280px] mx-auto">
             <Reveal className="text-center max-w-2xl mx-auto mb-14">
               <p data-field="space.label" className="text-xs tracking-[0.25em] uppercase text-[#785a2d] mb-3">{t.space.label}</p>
-              <h2 id="space-title" data-field="space.title" className="text-3xl md:text-4xl italic mb-3" style={SERIF}>{t.space.title}</h2>
+              <h2 id="space-title" data-field="space.title" className="text-3xl md:text-4xl italic mb-3">{t.space.title}</h2>
               <p data-field="space.subtitle" className="text-sm text-[#52443d] leading-relaxed">{t.space.subtitle}</p>
             </Reveal>
             <ul className="grid grid-cols-1 md:grid-cols-12 gap-5">
@@ -368,7 +363,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                     <figcaption className="absolute left-5 bottom-5 right-14 text-white">
                       <span data-field={`space.items.${i}.tag`} className="block text-[10px] uppercase tracking-[0.2em] text-[#dac1b6] mb-1">{s.tag}</span>
-                      <span data-field={`space.items.${i}.title`} className="block text-xl italic" style={SERIF}>{s.title}</span>
+                      <span data-field={`space.items.${i}.title`} className="block text-xl italic">{s.title}</span>
                     </figcaption>
                     <Maximize2 aria-hidden className="absolute right-4 bottom-5 w-8 h-8 p-2 bg-white/20 backdrop-blur text-white" />
                   </figure>
@@ -384,12 +379,12 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <p data-field="reviews.label" className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-[#785a2d] mb-3"><span aria-hidden className="w-10 h-px bg-[#785a2d]" />{t.reviews.label}</p>
-                <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-4xl italic mb-2" style={SERIF}>{t.reviews.title}</h2>
+                <h2 id="reviews-title" data-field="reviews.title" className="text-3xl md:text-4xl italic mb-2">{t.reviews.title}</h2>
                 <p data-field="reviews.subtitle" className="text-sm text-[#52443d] max-w-md">{t.reviews.subtitle}</p>
               </div>
               <p className="flex items-center gap-2 text-sm">
                 <span aria-hidden className="flex text-[#e5c07b]">{[0, 1, 2, 3, 4].map(n => <Star key={n} className="w-4 h-4 fill-current" />)}</span>
-                <strong data-field="reviews.rating" className="text-base italic" style={SERIF}>{t.reviews.rating}</strong>
+                <strong data-field="reviews.rating" className="text-base italic">{t.reviews.rating}</strong>
                 <span data-field="reviews.ratingNote" className="text-xs text-[#52443d]">{t.reviews.ratingNote}</span>
               </p>
             </Reveal>
@@ -401,7 +396,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                   <Reveal as="li" key={`${r.name}-${n}`} delay={(n % 3) * 90} className="bg-white p-6 flex flex-col justify-between shadow-sm">
                     <div>
                       <span aria-label={`${r.stars}/5`} className="flex text-[#785a2d] mb-3">{Array.from({ length: r.stars }, (_, k) => <Star key={k} aria-hidden className="w-3.5 h-3.5 fill-current" />)}</span>
-                      <blockquote {...(idx >= 0 ? { 'data-field': `reviews.items.${idx}.quote` } : {})} className="text-sm italic text-[#52443d] leading-relaxed mb-5" style={SERIF}>
+                      <blockquote {...(idx >= 0 ? { 'data-field': `reviews.items.${idx}.quote` } : {})} className="text-sm italic text-[#52443d] leading-relaxed mb-5">
                         &ldquo;{r.quote}&rdquo;
                       </blockquote>
                     </div>
@@ -410,7 +405,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                         {r.name.split(' ').slice(-2).map(w => w[0]).join('').toUpperCase()}
                       </span>
                       <span>
-                        <strong {...(idx >= 0 ? { 'data-field': `reviews.items.${idx}.name` } : {})} className="block text-sm italic" style={SERIF}>{r.name}</strong>
+                        <strong {...(idx >= 0 ? { 'data-field': `reviews.items.${idx}.name` } : {})} className="block text-sm italic">{r.name}</strong>
                         {r.meta && <span {...(idx >= 0 ? { 'data-field': `reviews.items.${idx}.meta` } : {})} className="text-[11px] text-[#52443d]">{r.meta}</span>}
                       </span>
                     </footer>
@@ -421,7 +416,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
 
             <Reveal className="bg-white p-6 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 shadow-sm">
               <div className="md:col-span-4">
-                <h3 data-field="reviews.formTitle" className="text-xl italic mb-2" style={SERIF}>{t.reviews.formTitle}</h3>
+                <h3 data-field="reviews.formTitle" className="text-xl italic mb-2">{t.reviews.formTitle}</h3>
                 <p data-field="reviews.formText" className="text-xs text-[#52443d] leading-relaxed">{t.reviews.formText}</p>
               </div>
               <form onSubmit={submitReview} onChange={() => setReviewThanks(false)} className="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -459,7 +454,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
           <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
             <Reveal variant="fade-right" className="lg:col-span-5 bg-[#fff1ea] p-8 md:p-10">
               <p data-field="contact.label" className="flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-[#785a2d] mb-3"><span aria-hidden className="w-10 h-px bg-[#785a2d]" />{t.contact.label}</p>
-              <h2 id="contact-title" data-field="contact.title" className="text-3xl italic mb-4" style={SERIF}>{t.contact.title}</h2>
+              <h2 id="contact-title" data-field="contact.title" className="text-3xl italic mb-4">{t.contact.title}</h2>
               <p data-field="contact.subtitle" className="text-sm text-[#52443d] leading-relaxed mb-8">{t.contact.subtitle}</p>
               <address className="not-italic space-y-5 mb-8">
                 {[
@@ -470,7 +465,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
                   <p key={key} className="flex items-start gap-4">
                     <span className="w-9 h-9 bg-[#110603] text-white flex items-center justify-center shrink-0"><Icon aria-hidden className="w-4 h-4" /></span>
                     <span>
-                      <strong className="block text-sm italic" style={SERIF}>{label}</strong>
+                      <strong className="block text-sm italic">{label}</strong>
                       <span data-field={`contact.${key}`} className="text-sm text-[#52443d]">{value}</span>
                     </span>
                   </p>
@@ -520,12 +515,12 @@ export default function Coffe11({ lang = 'vi' }: Props) {
       <footer data-section="footer" className="bg-[#fff1ea] pt-16 pb-8 px-5 md:px-8 border-t border-[#d2c4be]/40">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div>
-            <p className="text-xl font-bold tracking-wide mb-3" style={SERIF}><span data-field="nav.brand">{t.nav.brand}</span></p>
+            <p className="text-xl font-bold tracking-wide mb-3"><span data-field="nav.brand">{t.nav.brand}</span></p>
             <p data-field="footer.about" className="text-xs text-[#52443d] leading-relaxed mb-4">{t.footer.about}</p>
             <p data-field="footer.coords" className="text-[10px] uppercase tracking-[0.15em] text-[#785a2d]">{t.footer.coords}</p>
           </div>
           <nav aria-label={t.footer.exploreTitle}>
-            <h2 className="text-lg italic mb-4" style={SERIF}>{t.footer.exploreTitle}</h2>
+            <h2 className="text-lg italic mb-4">{t.footer.exploreTitle}</h2>
             <ul className="space-y-2 text-sm text-[#52443d]">
               <li><a className="hover:text-[#785a2d]" href="#top">{t.nav.linkHome}</a></li>
               <li><a className="hover:text-[#785a2d]" href="#cau-chuyen">{t.nav.linkStory}</a></li>
@@ -535,7 +530,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             </ul>
           </nav>
           <address className="not-italic">
-            <h2 className="text-lg italic mb-4" style={SERIF}>{t.footer.contactTitle}</h2>
+            <h2 className="text-lg italic mb-4">{t.footer.contactTitle}</h2>
             <ul className="space-y-3 text-sm text-[#52443d]">
               <li className="flex gap-2"><MapPin aria-hidden className="w-4 h-4 mt-0.5 shrink-0 text-[#785a2d]" /><span data-field="footer.address">{t.footer.address}</span></li>
               <li className="flex gap-2"><Phone aria-hidden className="w-4 h-4 mt-0.5 shrink-0 text-[#785a2d]" /><a data-track="cta_call" href={`tel:${t.footer.phone.replace(/[^\d+]/g, '')}`} data-field="footer.phone">{t.footer.phone}</a></li>
@@ -544,7 +539,7 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             </ul>
           </address>
           <div>
-            <h2 className="text-lg italic mb-4" style={SERIF}>{t.footer.newsTitle}</h2>
+            <h2 className="text-lg italic mb-4">{t.footer.newsTitle}</h2>
             <p data-field="footer.newsText" className="text-xs text-[#52443d] leading-relaxed mb-4">{t.footer.newsText}</p>
             {newsDone ? (
               <p role="status" className="text-sm text-[#785a2d]">{t.footer.newsThanks}</p>

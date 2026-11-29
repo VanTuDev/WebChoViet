@@ -867,7 +867,7 @@ export default function TemplateEditorPage() {
                             </div>
                           }
                         >
-                          <TemplateComponent lang={site.lang} />
+                          <div className="tpl-font"><TemplateComponent lang={site.lang} /></div>
                         </Suspense>
                       </div>
                     </TemplateCustomProvider>
@@ -891,7 +891,7 @@ export default function TemplateEditorPage() {
                       </div>
                     }
                   >
-                    <TemplateComponent lang={site.lang} />
+                    <div className="tpl-font"><TemplateComponent lang={site.lang} /></div>
                   </Suspense>
                 </TemplateCustomProvider>
               </PreviewErrorBoundary>

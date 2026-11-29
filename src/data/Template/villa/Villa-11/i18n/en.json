@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "brand": "Hàn Giang Homestay",
+    "linkGallery": "Photos",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "linkContact": "Contact",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "Han Riverside · 3-minute walk to Dragon Bridge",
+    "title": "Han Giang Homestay — Near Dragon Bridge",
+    "subtitle": "A warm little stay right on the Han River — open the balcony door to see Dragon Bridge glowing every night, and walk a few steps to the night food streets.",
+    "btnPrimary": "Message on Zalo to book",
+    "btnSecondary": "See the photos"
+  },
+  "gallery": {
+    "label": "Real photos from the homestay",
+    "title": "Every little corner by the Han River",
+    "note": "3-minute walk to Dragon Bridge",
+    "items": [
+      { "caption": "View of Dragon Bridge breathing fire on weekends", "meta": "9 pm Fri – Sun" },
+      { "caption": "Morning tea corner by the window" },
+      { "caption": "Small kitchen & phin coffee bar" },
+      { "caption": "Breezy rooftop over the river" },
+      { "caption": "Quiet relaxing space" },
+      { "caption": "Balcony overlooking Dragon Bridge & Bach Dang Street", "meta": "From VND 750,000 / night" }
+    ]
+  },
+  "rooms": {
+    "label": "Cotton bedding · Natural light",
+    "title": "Room photos",
+    "cta": "Check availability on Zalo",
+    "items": [
+      { "name": "Morning Sun Room", "meta": "Double bed · Balcony" },
+      { "name": "River-facing Room", "meta": "Glass doors · Work desk" },
+      { "name": "Attic Retreat", "meta": "2 single beds · Quiet" }
+    ]
+  },
+  "amenities": {
+    "label": "Homestay amenities",
+    "title": "Everything you need, like home",
+    "items": [
+      { "label": "Free Wi-Fi" },
+      { "label": "Air-conditioned rooms" },
+      { "label": "Morning phin coffee" },
+      { "label": "Shared full kitchen" },
+      { "label": "River-view rooftop" },
+      { "label": "24/7 self check-in" },
+      { "label": "Scooter & bike rental" },
+      { "label": "Hot water in every room" }
+    ]
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "What guests say after their stay",
+    "count": "140+ reviews",
+    "items": [
+      {
+        "quote": "On Saturday night we watched Dragon Bridge breathe fire from the homestay rooftop without fighting the crowds. Mornings walking along the Han River with coffee were so chill.",
+        "name": "Minh Thu · Hanoi",
+        "stay": "October",
+        "rating": 5
+      },
+      {
+        "quote": "Dragon Bridge is a 3-minute walk, so heading out for the night views was really easy. Inside it's quiet and clean, and I slept well. The host kindly recommended great places to eat.",
+        "name": "Ji-hoon · Seoul",
+        "stay": "November",
+        "rating": 5
+      },
+      {
+        "quote": "Every corner of the homestay is photogenic with soft daylight. Step out into the alley and there are local spots for mi Quang and fish-cake noodle soup.",
+        "name": "Hoang Nam · Ho Chi Minh City",
+        "stay": "September",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Right at the foot of Dragon Bridge",
+    "desc": "Tran Hung Dao Street, Son Tra District, Da Nang — a 3-minute walk to Dragon Bridge and Son Tra Night Market, 10 minutes from the airport. Tap the map for directions.",
+    "pinLandmark": "Dragon Bridge · Han River",
+    "pinMain": "Hàn Giang Homestay",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Book directly with the host",
+    "address": "Tran Hung Dao Street, Son Tra, Da Nang",
+    "phone": "0905 321 678",
+    "zalo": "0905 321 678",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "footer": {
+    "brand": "Hàn Giang Homestay — Da Nang",
+    "copy": "© 2026 Hàn Giang Homestay"
+  }
+}

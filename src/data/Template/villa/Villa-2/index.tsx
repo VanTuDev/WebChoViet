@@ -84,7 +84,7 @@ export default function Villa2({ lang = 'vi' }: Props) {
   const phoneHref = `tel:${t.contact.phone.replace(/\s/g, '')}`;
 
   return (
-    <div className="font-['Lexend'] bg-[#faf9f6] text-[#1a1c1a] antialiased overflow-x-hidden">
+    <div className="bg-[#faf9f6] text-[#1a1c1a] antialiased overflow-x-hidden">
 
       {/* Navbar */}
       <header data-section="nav" className="bg-[#faf9f6]/80 backdrop-blur-md sticky top-0 z-50 w-full">

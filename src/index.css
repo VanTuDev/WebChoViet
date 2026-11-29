@@ -110,6 +110,26 @@
   --font-viet: 'Inter', 'Be Vietnam Pro', sans-serif;
 }
 
+/* ── Font thống nhất cho MỌI template site khách: Be Vietnam Pro ─────────────
+   Bọc quanh <Component> template (TemplatePreviewPage, PublicSitePage,
+   TemplateEditorPage). Tailwind 4 sinh `.font-sans { font-family: var(--font-sans) }`
+   nên ghi đè biến ở đây là mọi class font-sans/serif/mono/display/lexend... bên
+   trong template đều ra Be Vietnam Pro, không phải sửa từng file. Template
+   KHÔNG khai báo font cứng (font-['X'], fontFamily inline) — đi qua biến này.
+   `display: contents` để lớp bọc không ảnh hưởng layout của template. */
+.tpl-font {
+  display: contents;
+  --tpl-font-stack: 'Be Vietnam Pro', 'Noto Sans KR', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--tpl-font-stack);
+  --font-serif: var(--tpl-font-stack);
+  --font-mono: var(--tpl-font-stack);
+  --font-inter: var(--tpl-font-stack);
+  --font-lexend: var(--tpl-font-stack);
+  --font-display: var(--tpl-font-stack);
+  --font-viet: var(--tpl-font-stack);
+  font-family: var(--tpl-font-stack);
+}
+
 /* Class giữ lại cho tương thích — bảng màu FnB giờ là mặc định ở @theme */
 .fnb-theme {}
 

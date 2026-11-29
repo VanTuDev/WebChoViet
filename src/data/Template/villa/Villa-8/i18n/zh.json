@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "brand": "Bãi Dừa Villa",
+    "linkVillas": "别墅房型",
+    "linkLocation": "周边距离",
+    "linkGallery": "实景图片",
+    "linkMap": "地图",
+    "linkContact": "联系我们",
+    "cta": "通过 Zalo 预订"
+  },
+  "hero": {
+    "eyebrow": "锦清 · 七亩椰林 & Cửa Đại 海滩",
+    "title": "会安椰林海滨别墅",
+    "subtitle": "别墅带着清晨海水般的浅蓝色调，依偎在锦清的水椰林旁，骑自行车几分钟即可抵达 Cửa Đại 海滩。",
+    "btnPrimary": "通过 Zalo 预订",
+    "btnSecondary": "查看别墅"
+  },
+  "villas": {
+    "label": "海滨与椰林精选",
+    "title": "Bãi Dừa 附近的别墅",
+    "priceRange": "1,850,000 – 4,900,000 越南盾 / 晚",
+    "items": [
+      {
+        "name": "椰林别墅",
+        "meta": "3 间卧室 · 6 位客人 · 距 Bãi Dừa 200 米",
+        "price": "2,400,000 越南盾",
+        "features": ["咸水泳池，面朝椰子园", "免费提供 4 辆自行车前往 Cửa Đại 海滩"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "海浪别墅",
+        "meta": "4 间卧室 · 8 位客人 · 步行 3 分钟到海边",
+        "price": "3,100,000 越南盾",
+        "features": ["阳台正对海风", "开放式厨房与晚间海鲜烧烤院"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "码头别墅",
+        "meta": "2 间卧室 · 4 位客人 · 紧邻水椰运河",
+        "price": "1,850,000 越南盾",
+        "features": ["私人木码头，清晨可划簸箕船", "露台可观秋盆河日出"],
+        "cta": "通过 Zalo 查询空房"
+      },
+      {
+        "name": "Cửa Đại 泳池别墅",
+        "meta": "6 间卧室 · 12–14 位客人 · 整栋出租",
+        "price": "4,900,000 越南盾",
+        "features": ["适合朋友团体或大家庭海边度假", "免费岘港机场往返接送"],
+        "cta": "致电获取团体价"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "别墅设施",
+    "title": "每栋别墅均配备",
+    "items": [
+      { "label": "私人泳池" },
+      { "label": "免费自行车" },
+      { "label": "别墅内早餐" },
+      { "label": "高速 Wi-Fi" },
+      { "label": "所有房间配空调" },
+      { "label": "岘港机场接送" },
+      { "label": "户外烧烤院" },
+      { "label": "私人停车位" }
+    ]
+  },
+  "gallery": {
+    "label": "实景照片",
+    "title": "会安的碧海与椰林",
+    "items": [
+      { "caption": "从高处俯瞰 Cửa Đại 海岸" },
+      { "caption": "浅蓝色泳池" },
+      { "caption": "椰林中的簸箕船" },
+      { "caption": "海景卧室" },
+      { "caption": "木制码头" },
+      { "caption": "户外石砌浴缸" },
+      { "caption": "泳池漂浮早餐" },
+      { "caption": "通风的用餐露台" }
+    ]
+  },
+  "location": {
+    "title": "从 Bãi Dừa 出发，去哪都近",
+    "items": [
+      { "place": "七亩椰林", "time": "步行 3 分钟" },
+      { "place": "Cửa Đại 海滩", "time": "骑车 5 分钟" },
+      { "place": "安邦海滩", "time": "摩托车 10 分钟" },
+      { "place": "会安古镇", "time": "骑车 12 分钟" }
+    ]
+  },
+  "contact": {
+    "label": "直接向房东预订",
+    "title": "联系预留别墅",
+    "address": "会安 锦清 万朗村（Thôn Vạn Lăng, Cẩm Thanh, Hội An）",
+    "phone": "0905 888 234",
+    "zalo": "0905 888 234",
+    "btnCall": "立即致电",
+    "btnZalo": "Zalo 留言"
+  },
+  "reviews": {
+    "label": "真实评价 · 4.9 / 5 星",
+    "title": "入住客人的评价",
+    "count": "95+ 家庭与朋友团体",
+    "items": [
+      {
+        "quote": "早上从别墅骑车到 Cửa Đại 海滩不到 5 分钟，傍晚回来就在后面的椰林划簸箕船。房子很干净，海蓝色调看着很舒服。",
+        "name": "兰英 · 河内",
+        "villa": "椰林别墅",
+        "rating": 5
+      },
+      {
+        "quote": "就在椰林旁边，非常安静，泳池水也很干净，孩子们玩了一整天。房东还推荐了安邦海滩的美食，很方便。",
+        "name": "Soo-jin · 釜山",
+        "villa": "海浪别墅",
+        "rating": 5
+      },
+      {
+        "quote": "我们 12 个人节假日包下了整栋别墅，烧烤院很宽敞，机场接送也很准时。晚上坐在门廊听椰风，非常惬意。",
+        "name": "国宝 · 胡志明市",
+        "villa": "Cửa Đại 泳池别墅",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google 地图导航",
+    "title": "Bãi Dừa 区域地图",
+    "desc": "会安锦清乡万朗村，位于七亩椰林与 Cửa Đại 海滩之间。点击地图或下方地点即可直接打开导航。",
+    "places": [
+      { "label": "椰林别墅 · 码头别墅", "query": "Rừng Dừa Bảy Mẫu, Hội An" },
+      { "label": "海浪别墅 · Cửa Đại 海滩", "query": "Biển Cửa Đại, Hội An" }
+    ],
+    "btnOpen": "在 Google 地图中打开",
+    "pinMain": "Bãi Dừa Villa",
+    "pinSecondary": "Cửa Đại 海滩（5 分钟）",
+    "barHint": "点击导航",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Bãi Dừa Villa — 会安",
+    "copy": "© 2026 Bãi Dừa Villa"
+  }
+}

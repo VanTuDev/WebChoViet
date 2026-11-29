@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "brand": "Hàn River Black Villa",
+    "linkSpaces": "Hồ bơi & Không gian",
+    "linkBridge": "Cầu Sông Hàn",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt villa qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Gần Cầu Sông Hàn · Sơn Trà, Đà Nẵng",
+    "title": "Hàn River Black Villa",
+    "subtitle": "Biệt thự kiến trúc đen tối giản với hồ bơi đá bazan riêng tư giữa lòng thành phố, cách Cầu Sông Hàn chỉ 3 phút đi bộ.",
+    "btnPrimary": "Nhắn Zalo giữ lịch",
+    "btnSecondary": "Xem hồ bơi & không gian"
+  },
+  "spaces": {
+    "label": "Kiến trúc đen · Hồ bơi riêng",
+    "title": "Không gian biệt thự & hồ bơi",
+    "priceTag": "Nguyên căn · 4.800.000đ / đêm",
+    "main": { "caption": "Hồ bơi riêng giữa sân trong", "meta": "Nước ấm quanh năm" },
+    "side": [
+      { "caption": "Phòng khách kính thông tầng" },
+      { "caption": "Phòng ngủ hướng sông Hàn" }
+    ],
+    "highlights": [
+      { "title": "Hồ bơi riêng", "desc": "Sân hiên tắm nắng" },
+      { "title": "4 phòng ngủ", "desc": "Tối đa 8–10 khách" },
+      { "title": "Smart Lock 24/7", "desc": "Check-in linh hoạt" },
+      { "title": "Gara riêng", "desc": "Đậu xe 4–7 chỗ" }
+    ]
+  },
+  "bridge": {
+    "label": "Trung tâm bờ Đông sông Hàn",
+    "title": "Bước chân ra Cầu Sông Hàn",
+    "desc": "Tối cuối tuần đi bộ 3 phút ra bờ sông ngắm Cầu Sông Hàn xoay nhịp lúc 23:00, ban ngày di chuyển nhanh sang biển Mỹ Khê hay trung tâm Hải Châu.",
+    "distances": [
+      { "place": "Cầu Sông Hàn", "time": "3 phút đi bộ" },
+      { "place": "Cầu Rồng & Chợ đêm Sơn Trà", "time": "5 phút xe" },
+      { "place": "Bãi biển Mỹ Khê", "time": "7 phút xe" },
+      { "place": "Sân bay Quốc tế Đà Nẵng", "time": "12 phút xe" }
+    ],
+    "photo": { "caption": "Cầu Sông Hàn về đêm", "meta": "Cách villa 250m" }
+  },
+  "contact": {
+    "label": "Đặt trực tiếp với chủ villa",
+    "address": "Đường Trần Hưng Đạo, An Hải Bắc, Sơn Trà, Đà Nẵng",
+    "phone": "0905 999 345",
+    "zalo": "0905 999 345",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Đánh giá từ khách lưu trú",
+    "count": "85+ đoàn khách & gia đình",
+    "items": [
+      {
+        "quote": "Thiết kế nhà màu đen nhìn cực kỳ sang và mát mắt. Buổi tối cả nhóm bơi ngay trong sân riêng rồi đi bộ vài phút ra Cầu Sông Hàn uống cà phê.",
+        "name": "Gia Bảo · TP.HCM",
+        "stay": "Tháng 11",
+        "rating": 5
+      },
+      {
+        "quote": "모던한 블랙 인테리어와 프라이빗 수영장이 사진보다 훨씬 예뻤어요. 한강 다리가 바로 앞이라 야경 산책하기에 최고였습니다.",
+        "name": "Seung-ho · Seoul",
+        "stay": "Tháng 10",
+        "rating": 5
+      },
+      {
+        "quote": "Phòng khách kính mở thẳng ra hồ bơi rất thoáng, bếp đầy đủ đồ nấu nướng và có gara đậu xe 7 chỗ ngay trong nhà nên gia đình đi lại tiện.",
+        "name": "Thuỳ Linh · Hà Nội",
+        "stay": "Tháng 9",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ gần Cầu Sông Hàn",
+    "desc": "Đường Trần Hưng Đạo, An Hải Bắc, Sơn Trà, Đà Nẵng. Nhấn vào bản đồ để mở chỉ đường Google Maps trực tiếp đến cửa villa.",
+    "btnOpen": "Mở trên Google Maps",
+    "pinLandmark": "Cầu Sông Hàn",
+    "pinMain": "Hàn River Black Villa",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Hàn River Black Villa — Đà Nẵng",
+    "copy": "© 2026 Hàn River Black Villa"
+  }
+}

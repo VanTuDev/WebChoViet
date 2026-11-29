@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "brand": "Hàn River Black Villa",
+    "linkSpaces": "Pool & Spaces",
+    "linkBridge": "Han River Bridge",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book via Zalo"
+  },
+  "hero": {
+    "eyebrow": "Near Han River Bridge · Son Tra, Da Nang",
+    "title": "Han River Black Villa",
+    "subtitle": "A minimalist black-architecture villa with a private basalt pool in the heart of the city, just a 3-minute walk from Han River Bridge.",
+    "btnPrimary": "Message on Zalo to book",
+    "btnSecondary": "See the pool & spaces"
+  },
+  "spaces": {
+    "label": "Black architecture · Private pool",
+    "title": "Villa spaces & pool",
+    "priceTag": "Entire villa · VND 4,800,000 / night",
+    "main": { "caption": "Private pool in the inner courtyard", "meta": "Heated all year" },
+    "side": [
+      { "caption": "Double-height glass living room" },
+      { "caption": "Bedroom facing the Han River" }
+    ],
+    "highlights": [
+      { "title": "Private pool", "desc": "Sun-bathing terrace" },
+      { "title": "4 bedrooms", "desc": "Up to 8–10 guests" },
+      { "title": "24/7 Smart Lock", "desc": "Flexible check-in" },
+      { "title": "Private garage", "desc": "Fits a 4–7 seat car" }
+    ]
+  },
+  "bridge": {
+    "label": "Heart of the Han River's east bank",
+    "title": "Steps from Han River Bridge",
+    "desc": "On weekend nights walk 3 minutes to the riverbank to watch Han River Bridge swing open at 11 pm; by day, get quickly to My Khe Beach or downtown Hai Chau.",
+    "distances": [
+      { "place": "Han River Bridge", "time": "3-min walk" },
+      { "place": "Dragon Bridge & Son Tra Night Market", "time": "5-min drive" },
+      { "place": "My Khe Beach", "time": "7-min drive" },
+      { "place": "Da Nang International Airport", "time": "12-min drive" }
+    ],
+    "photo": { "caption": "Han River Bridge at night", "meta": "250m from the villa" }
+  },
+  "contact": {
+    "label": "Book directly with the owner",
+    "address": "Tran Hung Dao Street, An Hai Bac, Son Tra, Da Nang",
+    "phone": "0905 999 345",
+    "zalo": "0905 999 345",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "reviews": {
+    "label": "Guest impressions · 4.9 / 5 stars",
+    "title": "Reviews from our guests",
+    "count": "85+ groups & families",
+    "items": [
+      {
+        "quote": "The black design looks so classy and calming. In the evening the whole group swam in the private courtyard, then walked a few minutes to Han River Bridge for coffee.",
+        "name": "Gia Bao · Ho Chi Minh City",
+        "stay": "November",
+        "rating": 5
+      },
+      {
+        "quote": "The modern black interior and private pool were even prettier than the photos. With the bridge right in front, it was perfect for night-view walks.",
+        "name": "Seung-ho · Seoul",
+        "stay": "October",
+        "rating": 5
+      },
+      {
+        "quote": "The glass living room opens straight onto the pool, the kitchen is fully stocked, and there's a garage for a 7-seat car inside, so getting around as a family was easy.",
+        "name": "Thuy Linh · Hanoi",
+        "stay": "September",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Map near Han River Bridge",
+    "desc": "Tran Hung Dao Street, An Hai Bac, Son Tra, Da Nang. Tap the map to open Google Maps directions straight to the villa door.",
+    "btnOpen": "Open in Google Maps",
+    "pinLandmark": "Han River Bridge",
+    "pinMain": "Hàn River Black Villa",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Hàn River Black Villa — Da Nang",
+    "copy": "© 2026 Hàn River Black Villa"
+  }
+}

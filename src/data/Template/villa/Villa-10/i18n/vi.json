@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "brand": "Hòa Bắc Field Camp",
+    "linkStory": "Không gian",
+    "linkFacilities": "Bàn ăn & Tắm riêng",
+    "linkZones": "Khu lều",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt lều qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Hòa Bắc · Hòa Vang, Đà Nẵng",
+    "titleStart": "Bãi Lều Giữa Đồng Lúa",
+    "titleAccent": "&",
+    "titleEnd": "Thiên Nhiên",
+    "subtitle": "Thảo nguyên 5.000m² nơi dãy lều xếp hàng dài thẳng tắp bên ruộng lúa xanh mướt, có khu bàn ăn sinh hoạt chung ấm cúng và nhà tắm riêng sạch sẽ.",
+    "btnZones": "Xem các khu lều"
+  },
+  "summary": [
+    { "title": "Lều xếp hàng dài", "desc": "Bãi cỏ 5.000m²" },
+    { "title": "Gần đồng lúa", "desc": "Sát suối Cu Đê" },
+    { "title": "Bàn ăn sinh hoạt", "desc": "Sức chứa 60+ khách" },
+    { "title": "Nhà tắm riêng", "desc": "Nước nóng sạch sẽ" }
+  ],
+  "story": {
+    "label": "Không gian mở · Hòa Bắc",
+    "titleStart": "Lều",
+    "titleAccent": "bên đồng lúa",
+    "desc": "Khác với những bãi cắm trại chen chúc, mỗi dãy lều tại đây được sắp xếp ngay ngắn trên thảm cỏ rộng 5.000m² nhìn thẳng ra cánh đồng lúa xanh và dãy núi Trường Sơn.",
+    "imageAlt": "Dãy lều xếp hàng dài thẳng tắp trên bãi cỏ rộng Hòa Bắc",
+    "insetAlt": "Cánh đồng lúa xanh mướt ngay cạnh khu cắm trại Hòa Bắc",
+    "stats": [
+      { "value": "35 phút", "label": "Từ trung tâm Đà Nẵng" },
+      { "value": "2 phút đi bộ", "label": "Xuống bờ suối Cu Đê" }
+    ]
+  },
+  "facilities": {
+    "label": "Tiện nghi đầy đủ cho cả đoàn",
+    "title": "Bàn ăn sinh hoạt & Nhà tắm riêng",
+    "note": "Phục vụ nhóm bạn, gia đình & teambuilding",
+    "items": [
+      {
+        "title": "Khu bàn ăn sinh hoạt chung",
+        "chip": "60+ chỗ ngồi",
+        "desc": "Dãy bàn gỗ dài có mái che và đèn dây ấm áp — nơi cả đoàn quây quần ăn tối BBQ, pha trà và trò chuyện cùng nhau giữa thiên nhiên."
+      },
+      {
+        "title": "Nhà tắm riêng sạch sẽ",
+        "chip": "Nước nóng 24/7",
+        "desc": "Cụm phòng tắm khép kín riêng tư với vách gỗ, gương sáng và khăn sạch thay mới mỗi lượt khách, tiện lợi cho gia đình có trẻ nhỏ."
+      }
+    ]
+  },
+  "zones": {
+    "label": "Chọn vị trí yêu thích",
+    "title": "Các khu cắm trại",
+    "priceRange": "350.000đ – 750.000đ",
+    "items": [
+      {
+        "name": "Bãi Cỏ Lều Dài",
+        "meta": "2–4 khách · Sân cỏ rộng",
+        "price": "350.000đ",
+        "desc": "Nệm, gối, đèn lều đầy đủ, sử dụng chung khu bàn ăn dài và cụm nhà tắm nước nóng.",
+        "cta": "Đặt khu bãi cỏ"
+      },
+      {
+        "name": "Khu View Đồng Lúa",
+        "meta": "2 khách · Sát ruộng lúa",
+        "price": "450.000đ",
+        "desc": "Hiên gỗ riêng nhìn ra ruộng lúa xanh mướt, tặng kèm cà phê sáng và nhà tắm riêng.",
+        "cta": "Đặt khu đồng lúa"
+      },
+      {
+        "name": "Glamping Gia Đình",
+        "meta": "4–6 khách · Khóa tắm riêng",
+        "price": "750.000đ",
+        "desc": "Lều rộng có quạt, ổ cắm, bàn ăn riêng cạnh lều và chìa khóa phòng tắm riêng biệt.",
+        "cta": "Đặt khu Glamping"
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Khách nói gì sau chuyến đi",
+    "count": "150+ đoàn khách cuối tuần",
+    "items": [
+      {
+        "quote": "Bãi cỏ rộng mênh mông, lều xếp hàng dài nhìn rất đẹp. Sáng mở cửa lều là thấy ngay đồng lúa xanh mát, không khí dễ chịu vô cùng.",
+        "name": "Minh Khoa · Đà Nẵng",
+        "stay": "Bãi Cỏ Lều Dài",
+        "rating": 5
+      },
+      {
+        "quote": "Đi cắm trại mà có khu bàn ăn dài cho cả nhóm 20 người ngồi sinh hoạt, đặc biệt là nhà tắm riêng rất sạch và có nước nóng.",
+        "name": "Hải Yến · Huế",
+        "stay": "Glamping Gia Đình",
+        "rating": 5
+      },
+      {
+        "quote": "Từ trung tâm Đà Nẵng chạy lên chỉ tầm 35 phút. Đường dễ đi, gần thiên nhiên mà tiện nghi đầy đủ, cuối tuần đưa con nhỏ lên chơi rất hợp.",
+        "name": "Anh Tuấn · Đà Nẵng",
+        "stay": "View Đồng Lúa",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ Hòa Bắc",
+    "desc": "Thôn Phò Nam, xã Hòa Bắc, Hòa Vang, Đà Nẵng. Nhấn vào bản đồ để mở chỉ đường Google Maps trực tiếp tới bãi đỗ xe của khu camping.",
+    "pins": ["Hòa Bắc Field Camp", "Cánh đồng lúa Phò Nam"],
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Đặt lều & bàn ăn đoàn",
+    "address": "Thôn Phò Nam, Xã Hòa Bắc, Hòa Vang, Đà Nẵng",
+    "phone": "0905 789 123",
+    "zalo": "0905 789 123",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "footer": {
+    "brand": "Hòa Bắc Field Camp — Đà Nẵng",
+    "copy": "© 2026 Hòa Bắc Field Camp"
+  }
+}

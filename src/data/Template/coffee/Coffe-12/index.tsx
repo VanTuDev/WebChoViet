@@ -37,10 +37,6 @@ const DEFAULT_IMGS = {
   map: imgMap,
 };
 
-const FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap';
-const SERIF = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
-const SANS = { fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" } as const;
 
 const STAT_ICONS = [Sprout, Layers, Coffee, Trees];
 const MENU_ICONS = [Coffee, Leaf, Flower2, Apple, Cookie];
@@ -67,15 +63,14 @@ export default function Coffe12({ lang = 'vi' }: Props) {
   };
 
   return (
-    <div className="bg-[#fff8f5] text-[#211a15] antialiased overflow-x-hidden" style={SANS}>
-      <link rel="stylesheet" href={FONT_URL} />
+    <div className="bg-[#fff8f5] text-[#211a15] antialiased overflow-x-hidden">
 
       {/* Header */}
       <header data-section="nav" className="sticky top-0 z-40 bg-[#fff8f5]/90 backdrop-blur-md border-b border-[#c2c8c2]/40">
         <nav aria-label="Main" className="max-w-[1280px] mx-auto px-5 md:px-12 h-16 flex items-center justify-between gap-6">
           <a href="#top" className="flex items-center gap-2 text-[#042217]">
             <span className="w-8 h-8 rounded-full bg-[#1b382b] text-[#82a291] flex items-center justify-center"><Trees aria-hidden className="w-4 h-4" /></span>
-            <span data-field="nav.brand" className="text-lg font-semibold" style={SERIF}>{t.nav.brand}</span>
+            <span data-field="nav.brand" className="text-lg font-semibold">{t.nav.brand}</span>
           </a>
           <ul className="hidden lg:flex items-center gap-7 text-sm text-[#424844]">
             <li><a className="hover:text-[#38684a] transition-colors" href="#khong-gian">{t.nav.linkSpace}</a></li>
@@ -102,7 +97,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
               <Reveal as="p" data-field="hero.badge" className="inline-flex items-center gap-2 w-fit px-4 py-1 rounded-full bg-[#baefc9]/20 text-[#baefc9] text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
                 <Trees aria-hidden className="w-4 h-4" />{t.hero.badge}
               </Reveal>
-              <Reveal as="h1" delay={100} data-field="hero.title" className="text-3xl md:text-5xl leading-tight font-semibold" style={SERIF}>{t.hero.title}</Reveal>
+              <Reveal as="h1" delay={100} data-field="hero.title" className="text-3xl md:text-5xl leading-tight font-semibold">{t.hero.title}</Reveal>
               <Reveal as="p" delay={200} data-field="hero.subtitle" className="text-[#82a291] max-w-xl leading-relaxed">{t.hero.subtitle}</Reveal>
               <Reveal delay={300} className="flex flex-wrap items-center gap-3 pt-2">
                 <a data-track="cta_workshop" data-field="hero.btnPrimary" href="#workshop" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#38684a] text-white font-semibold hover:bg-[#baefc9] hover:text-[#002110] transition-colors shadow-md">
@@ -131,7 +126,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p data-field="spaces.label" className="text-xs uppercase tracking-widest text-[#38684a] font-semibold mb-1">{t.spaces.label}</p>
-              <h2 id="spaces-title" data-field="spaces.title" className="text-2xl md:text-3xl font-medium text-[#042217]" style={SERIF}>{t.spaces.title}</h2>
+              <h2 id="spaces-title" data-field="spaces.title" className="text-2xl md:text-3xl font-medium text-[#042217]">{t.spaces.title}</h2>
             </div>
             <p data-field="spaces.subtitle" className="text-sm text-[#424844] max-w-md">{t.spaces.subtitle}</p>
           </Reveal>
@@ -152,7 +147,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
                         <figcaption data-field={`spaces.items.${i}.tag`} className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-0.5 rounded-full text-white ${i === 0 ? 'bg-[#042217]/80 backdrop-blur-md' : 'bg-[#38684a]'}`}>{s.tag}</figcaption>
                       </figure>
                       <div className="p-5">
-                        <h3 data-field={`spaces.items.${i}.title`} className="text-xl font-medium text-[#042217] mb-1" style={SERIF}>{s.title}</h3>
+                        <h3 data-field={`spaces.items.${i}.title`} className="text-xl font-medium text-[#042217] mb-1">{s.title}</h3>
                         <p data-field={`spaces.items.${i}.text`} className="text-sm text-[#424844] leading-relaxed">{s.text}</p>
                       </div>
                     </>
@@ -178,7 +173,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-10">
               <div>
                 <p data-field="plants.label" className="text-xs uppercase tracking-widest text-[#38684a] font-semibold mb-1">{t.plants.label}</p>
-                <h2 id="plants-title" data-field="plants.title" className="text-2xl md:text-3xl font-medium text-[#042217]" style={SERIF}>{t.plants.title}</h2>
+                <h2 id="plants-title" data-field="plants.title" className="text-2xl md:text-3xl font-medium text-[#042217]">{t.plants.title}</h2>
               </div>
               <p className="flex items-center gap-2 text-sm text-[#424844]"><span aria-hidden className="w-2.5 h-2.5 rounded-full bg-[#38684a]" /><span data-field="plants.note">{t.plants.note}</span></p>
             </Reveal>
@@ -222,14 +217,14 @@ export default function Coffe12({ lang = 'vi' }: Props) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#042217]/70 via-transparent to-transparent" />
                 <figcaption className="absolute bottom-5 left-5 right-5 text-white">
                   <span data-field="menu.featuredBadge" className="inline-block px-2 py-0.5 rounded bg-[#38684a] text-xs font-semibold uppercase tracking-wider mb-2">{t.menu.featuredBadge}</span>
-                  <span data-field="menu.featuredText" className="block text-xl" style={SERIF}>{t.menu.featuredText}</span>
+                  <span data-field="menu.featuredText" className="block text-xl">{t.menu.featuredText}</span>
                 </figcaption>
               </figure>
             </Reveal>
             <div className="lg:col-span-7 flex flex-col gap-6">
               <Reveal>
                 <p data-field="menu.label" className="text-xs uppercase tracking-widest text-[#38684a] font-semibold mb-1">{t.menu.label}</p>
-                <h2 id="menu-title" data-field="menu.title" className="text-2xl md:text-3xl font-medium text-[#042217] mb-2" style={SERIF}>{t.menu.title}</h2>
+                <h2 id="menu-title" data-field="menu.title" className="text-2xl md:text-3xl font-medium text-[#042217] mb-2">{t.menu.title}</h2>
                 <p data-field="menu.subtitle" className="text-[#424844] leading-relaxed">{t.menu.subtitle}</p>
               </Reveal>
               <ul className="flex flex-col gap-3">
@@ -258,7 +253,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
           <div className="max-w-[1280px] mx-auto px-5 md:px-12">
             <Reveal className="max-w-2xl mb-10">
               <p data-field="workshop.label" className="text-xs uppercase tracking-widest text-[#baefc9] font-semibold mb-1">{t.workshop.label}</p>
-              <h2 id="workshop-title" data-field="workshop.title" className="text-2xl md:text-3xl font-medium mb-2" style={SERIF}>{t.workshop.title}</h2>
+              <h2 id="workshop-title" data-field="workshop.title" className="text-2xl md:text-3xl font-medium mb-2">{t.workshop.title}</h2>
               <p data-field="workshop.subtitle" className="text-[#82a291] leading-relaxed">{t.workshop.subtitle}</p>
             </Reveal>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -269,7 +264,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
                       <span data-field={`workshop.items.${i}.day`} className={`px-3 py-1 rounded text-xs font-semibold ${i === 0 ? 'bg-[#38684a]' : 'bg-[#4b2b05] text-[#c09163]'}`}>{w.day}</span>
                       <time data-field={`workshop.items.${i}.time`} className="font-semibold text-[#baefc9]">{w.time}</time>
                     </div>
-                    <h3 data-field={`workshop.items.${i}.title`} className="text-xl font-medium" style={SERIF}>{w.title}</h3>
+                    <h3 data-field={`workshop.items.${i}.title`} className="text-xl font-medium">{w.title}</h3>
                     <p data-field={`workshop.items.${i}.text`} className="text-sm text-[#82a291] leading-relaxed">{w.text}</p>
                     <ul className="flex flex-col gap-1 text-xs text-white/80 pt-2">
                       {w.perks.map((p, k) => (
@@ -292,7 +287,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
             </ul>
 
             <Reveal id="workshop-form" className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8">
-              <h3 data-field="workshop.form.title" className="text-lg font-semibold mb-4" style={SERIF}>{t.workshop.form.title}</h3>
+              <h3 data-field="workshop.form.title" className="text-lg font-semibold mb-4">{t.workshop.form.title}</h3>
               {registered ? (
                 <p role="status" className="flex items-center gap-3 text-[#baefc9]"><CheckCircle2 aria-hidden className="w-6 h-6 shrink-0" /><span data-field="workshop.form.success">{t.workshop.form.success}</span></p>
               ) : (
@@ -326,7 +321,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
         <section data-section="testimonials" id="danh-gia" aria-labelledby="reviews-title" className="max-w-[1280px] mx-auto px-5 md:px-12 py-20">
           <Reveal className="text-center max-w-xl mx-auto mb-10">
             <span aria-hidden className="inline-flex text-[#38684a] mb-2">{[0, 1, 2, 3, 4].map(n => <Star key={n} className="w-5 h-5 fill-current" />)}</span>
-            <h2 id="reviews-title" data-field="reviews.title" className="text-2xl md:text-3xl font-medium text-[#042217]" style={SERIF}>{t.reviews.title}</h2>
+            <h2 id="reviews-title" data-field="reviews.title" className="text-2xl md:text-3xl font-medium text-[#042217]">{t.reviews.title}</h2>
             <p data-field="reviews.subtitle" className="text-[#424844] mt-1">{t.reviews.subtitle}</p>
           </Reveal>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -351,7 +346,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <p data-field="contact.label" className="text-xs uppercase tracking-widest text-[#38684a] font-semibold mb-1">{t.contact.label}</p>
-                <h2 id="contact-title" data-field="contact.title" className="text-2xl md:text-3xl font-medium text-[#042217] mb-2" style={SERIF}>{t.contact.title}</h2>
+                <h2 id="contact-title" data-field="contact.title" className="text-2xl md:text-3xl font-medium text-[#042217] mb-2">{t.contact.title}</h2>
                 <p data-field="contact.subtitle" className="text-[#424844] max-w-xl">{t.contact.subtitle}</p>
               </div>
               <p data-field="contact.coords" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#faebe3] text-[#38684a] text-xs font-semibold shadow-sm w-fit">
@@ -423,7 +418,7 @@ export default function Coffe12({ lang = 'vi' }: Props) {
         <div className="max-w-[1280px] mx-auto px-5 md:px-12 py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
             <div className="flex flex-col gap-3">
-              <p className="flex items-center gap-2 text-lg font-semibold text-[#042217]" style={SERIF}>
+              <p className="flex items-center gap-2 text-lg font-semibold text-[#042217]">
                 <span className="w-8 h-8 rounded-full bg-[#1b382b] text-[#82a291] flex items-center justify-center"><Trees aria-hidden className="w-4 h-4" /></span>
                 <span data-field="nav.brand">{t.nav.brand}</span>
               </p>

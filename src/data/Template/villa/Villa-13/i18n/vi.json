@@ -1,0 +1,134 @@
+{
+  "nav": {
+    "brand": "Mỹ Khê Ocean Villa",
+    "linkVillas": "Các căn villa",
+    "linkLocation": "Khoảng cách",
+    "linkGallery": "Hình ảnh",
+    "linkMap": "Bản đồ",
+    "linkContact": "Liên hệ",
+    "cta": "Đặt villa qua Zalo"
+  },
+  "hero": {
+    "eyebrow": "Bãi biển Mỹ Khê · Sơn Trà, Đà Nẵng",
+    "title": "Mỹ Khê Ocean Villa Đà Nẵng",
+    "subtitle": "Mở cửa đón nắng biển Mỹ Khê, hồ bơi vô cực hướng bán đảo Sơn Trà và chỉ 15 phút từ sân bay quốc tế Đà Nẵng.",
+    "btnPrimary": "Đặt villa qua Zalo",
+    "btnSecondary": "Xem các căn villa"
+  },
+  "villas": {
+    "label": "Mặt biển Võ Nguyên Giáp · Mỹ Khê",
+    "title": "Các căn villa biển Đà Nẵng",
+    "priceRange": "3.200.000đ – 7.500.000đ / đêm",
+    "items": [
+      {
+        "name": "Villa Sơn Trà Panorama",
+        "meta": "4 phòng ngủ · 8 khách · Hồ bơi tầng thượng",
+        "price": "4.200.000đ",
+        "features": ["Hồ bơi vô cực nhìn thẳng ra bãi biển Mỹ Khê", "Đón sân bay Đà Nẵng miễn phí 1 chiều"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Villa Mặt Biển Mỹ Khê",
+        "meta": "3 phòng ngủ · 6 khách · 1 phút ra bãi cát",
+        "price": "3.200.000đ",
+        "features": ["Cửa kính toàn phần đón bình minh trên biển", "Bếp đảo đầy đủ dụng cụ nấu hải sản"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Villa Non Nước Garden",
+        "meta": "5 phòng ngủ · 10 khách · Hồ bơi sân vườn",
+        "price": "5.400.000đ",
+        "features": ["Sân tiệc BBQ buổi tối cho nhóm gia đình", "Phòng khách rộng + bàn làm việc hướng vườn"],
+        "cta": "Hỏi lịch trống qua Zalo"
+      },
+      {
+        "name": "Grand Ocean Villa (Nguyên căn)",
+        "meta": "7 phòng ngủ · 14–16 khách · Sát biển",
+        "price": "7.500.000đ",
+        "features": ["Phù hợp đoàn công ty nhỏ & đại gia đình", "Hỗ trợ thuê xe du lịch đi Bà Nà & Hội An"],
+        "cta": "Gọi nhận giá đoàn"
+      }
+    ]
+  },
+  "amenities": {
+    "label": "Tiện nghi tại villa",
+    "title": "Mọi căn đều có sẵn",
+    "items": [
+      { "label": "Hồ bơi riêng" },
+      { "label": "Xe đạp dạo biển" },
+      { "label": "Bếp đầy đủ dụng cụ" },
+      { "label": "Wi-Fi tốc độ cao" },
+      { "label": "Điều hoà mọi phòng" },
+      { "label": "Đưa đón sân bay" },
+      { "label": "Sân BBQ hải sản" },
+      { "label": "Bãi đỗ xe riêng" }
+    ]
+  },
+  "gallery": {
+    "label": "Không gian nghỉ dưỡng",
+    "title": "Nắng sớm & biển xanh Đà Nẵng",
+    "items": [
+      { "caption": "Bãi biển Mỹ Khê & bán đảo Sơn Trà" },
+      { "caption": "Hồ bơi vô cực" },
+      { "caption": "Phòng ngủ view biển" },
+      { "caption": "Phòng khách mở" },
+      { "caption": "Bồn tắm đá ngoài trời" }
+    ]
+  },
+  "location": {
+    "title": "Khoảng cách di chuyển",
+    "items": [
+      { "place": "Bãi biển Mỹ Khê", "time": "1 phút đi bộ" },
+      { "place": "Cầu Rồng & Sông Hàn", "time": "8 phút xe" },
+      { "place": "Bán đảo Sơn Trà", "time": "10 phút xe" },
+      { "place": "Sân bay Quốc tế Đà Nẵng", "time": "15 phút xe" }
+    ]
+  },
+  "contact": {
+    "label": "Đặt trực tiếp với quản lý villa",
+    "title": "Liên hệ giữ villa",
+    "address": "Đường Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng",
+    "phone": "0905 777 890",
+    "zalo": "0905 777 890",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế · 4.9 / 5 sao",
+    "title": "Đánh giá từ khách đã ở",
+    "count": "110+ lượt lưu trú",
+    "items": [
+      {
+        "quote": "Chỉ cần băng qua đường Võ Nguyên Giáp là xuống thẳng bãi cát Mỹ Khê. Hồ bơi tầng thượng nhìn sang bán đảo Sơn Trà lúc hoàng hôn đẹp xuất sắc.",
+        "name": "Ngọc Hà · Hà Nội",
+        "villa": "Villa Sơn Trà Panorama",
+        "rating": 5
+      },
+      {
+        "quote": "미케 비치가 바로 앞이라 아침마다 산책하기 좋았어요. 주방이 넓고 해산물 요리하기 편해서 가족끼리 저녁 파티도 즐겼습니다.",
+        "name": "Min-seo · Seoul",
+        "villa": "Villa Mặt Biển Mỹ Khê",
+        "rating": 5
+      },
+      {
+        "quote": "Công ty mình đi team building 14 người ở Grand Ocean Villa rất thoải mái, quản lý hỗ trợ đặt xe đi Bà Nà và giữ hành lý chu đáo.",
+        "name": "Tuấn Kiệt · TP.HCM",
+        "villa": "Grand Ocean Villa",
+        "rating": 5
+      }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ Mỹ Khê, Đà Nẵng",
+    "desc": "Trục đường biển Võ Nguyên Giáp, quận Sơn Trà — đi bộ 1 phút ra bãi tắm Mỹ Khê. Nhấn vào bản đồ để mở chỉ đường Google Maps.",
+    "btnOpen": "Mở trên Google Maps",
+    "pinMain": "Mỹ Khê Ocean Villa",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "Mỹ Khê Ocean Villa — Đà Nẵng",
+    "copy": "© 2026 Mỹ Khê Ocean Villa"
+  }
+}
