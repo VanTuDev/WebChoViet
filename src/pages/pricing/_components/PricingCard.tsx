@@ -1,5 +1,6 @@
 import { Check, Loader2, Rocket, BadgeCheck, Crown, Globe, NotebookPen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import type { PlanPrice } from '../../../services/billingService';
 
 export interface PricingPlanDef {
   id: 'free' | 'pro' | 'ultra';
@@ -8,10 +9,10 @@ export interface PricingPlanDef {
   desc: string;
   features: string[];
   /**
-   * Giá 1 năm (chỉ bán theo năm) — null = gói miễn phí. listPrice chỉ để trưng bày (gạch
-   * ngang); số tiền thật BE tính theo firstYear/renewal ở src/billing/plan-pricing.ts.
+   * Giá 1 năm lấy từ DB (GET /billing/plans) — null = gói miễn phí, undefined = đang tải /
+   * chưa cấu hình (hiện "…" và khoá nút). listPrice chỉ để trưng bày (gạch ngang).
    */
-  price: { listPrice: number; firstYear: number; renewal: number } | null;
+  price: PlanPrice | null | undefined;
   /** Giới hạn số site — tách riêng draft/published, khớp PLAN_SITE_LIMIT phía backend */
   limits: { draft: number; published: number };
   popular: boolean;
@@ -55,8 +56,9 @@ const PLAN_VISUAL: Record<PricingPlanDef['id'], { iconBg: string; ring: string; 
 export default function PricingCard({ plan, returning, cta, disabled, loading, onSelect }: Props) {
   const { t } = useTranslation('pricing');
   const { price } = plan;
+  const loadingPrice = price === undefined;
   const amount = price ? (returning ? price.renewal : price.firstYear) : 0;
-  const periodLabel = price ? (returning ? t('price.perYear') : t('price.firstYear')) : t('price.forever');
+  const periodLabel = price === null ? t('price.forever') : returning ? t('price.perYear') : t('price.firstYear');
   const visual = PLAN_VISUAL[plan.id];
   const Icon = PLAN_ICON[plan.id];
 
@@ -87,17 +89,17 @@ export default function PricingCard({ plan, returning, cta, disabled, loading, o
         </div>
 
         <div className="py-2 border-b border-gray-50">
-          {price && !returning && (
+          {price && !returning && price.listPrice != null && price.listPrice > amount && (
             <p className="text-xs text-gray-400">
               <span className="sr-only">{t('price.listPrice')}: </span>
               <s>{fmt(price.listPrice)}</s>
             </p>
           )}
           <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-display font-extrabold text-gray-900">{price ? fmt(amount) : '0đ'}</span>
+            <span className="text-3xl font-display font-extrabold text-gray-900">{loadingPrice ? '…' : price ? fmt(amount) : '0đ'}</span>
             <span className="text-xs text-gray-500">/ {periodLabel}</span>
           </div>
-          {price && (
+          {price && price.renewal !== price.firstYear && (
             <p className="text-[11px] text-gray-500 font-semibold mt-1">
               {returning ? t('price.renewalApplied') : t('price.renewalNote', { price: fmt(price.renewal) })}
             </p>

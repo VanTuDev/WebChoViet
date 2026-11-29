@@ -1,6 +1,5 @@
 import type { SiteConfig } from '../types';
 import { apiFetch } from './apiClient';
-import { ALL_TEMPLATES } from '../data/templates/registry';
 
 // ── Backend Site shape (BackEnd-WebChoViet/src/sites/schemas/site.schema.ts) ────
 
@@ -49,9 +48,6 @@ function toBackend(config: SiteConfig) {
     images: config.images,
     contact: config.contact,
     status: config.status,
-    // Giá tĩnh từ registry — backend chỉ dùng làm fallback khi admin CHƯA set override riêng
-    // cho templateId này (xem BackEnd-WebChoViet/src/templates/templates.service.ts resolveEffectivePrice).
-    templatePrice: ALL_TEMPLATES.find(t => t.id === config.templateId)?.price ?? 0,
   };
 }
 

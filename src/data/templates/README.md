@@ -1,7 +1,9 @@
 # `src/data/templates/` — Registry hệ thống template
 
-Đây là nơi khai báo **metadata** của mọi template bán trên Marketplace (giá,
-tag, ảnh preview, image slots...). Code React thật của từng template nằm ở
+Đây là nơi khai báo **metadata** của mọi template bán trên Marketplace (tag, ảnh
+preview, image slots...). **Giá KHÔNG khai báo ở đây** — giá template chỉ nằm trong DB
+backend (collection `templateaccesses`, admin chỉnh ở Admin → Templates); template chưa có
+giá trong DB = miễn phí. Code React thật của từng template nằm ở
 `src/data/Template/<category>/<TemplateName>/` (xem README ở đó).
 
 ## Cấu trúc

@@ -26,8 +26,7 @@ export interface Template {
   name: string;
   description: string;
   category: string;
-  price: number;
-  priceText: string;
+  // Giá KHÔNG nằm ở đây — chỉ lấy từ DB backend (hooks/useTemplateAccess).
   badge?: 'BÁN CHẠY' | 'PREMIUM' | 'MỚI';
   tags: string[];
   imageUrl: string;

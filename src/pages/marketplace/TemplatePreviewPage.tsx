@@ -5,7 +5,7 @@ import { Star } from 'lucide-react';
 import { ROUTES } from '../../config/routes';
 import { TEMPLATES } from '../../data';
 import { COMPONENT_MAP } from '../../data/templates/registry';
-import { useTemplateAccess } from '../../hooks/useTemplateAccess';
+import { useTemplateAccess, formatTemplatePrice } from '../../hooks/useTemplateAccess';
 import { useTemplateStars } from '../../hooks/useTemplateStars';
 import { useAppContext } from '../../store/AppContext';
 
@@ -47,8 +47,8 @@ export default function TemplatePreviewPage() {
     );
   }
 
-  const access = getEffectiveAccess(template.id, template.price, user?.plan ?? 'free');
-  const isFree = access.price === 0;
+  const access = getEffectiveAccess(template.id, user?.plan ?? 'free');
+  const isFree = access.ready && access.price === 0;
   const starred = isStarred(template.id);
 
   const handleToggleStar = () => {
@@ -138,7 +138,7 @@ export default function TemplatePreviewPage() {
           <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
             isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-800 border border-gray-200'
           }`}>
-            {isFree ? 'Miễn phí' : `${access.price.toLocaleString('vi-VN')}đ`}
+            {formatTemplatePrice(access)}
           </span>
           <button
             onClick={() => navigate(`/template-editor/new?template=${templateId}`)}

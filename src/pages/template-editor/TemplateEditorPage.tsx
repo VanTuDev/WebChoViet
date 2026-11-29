@@ -101,9 +101,8 @@ export default function TemplateEditorPage() {
   const schema = getTemplateSchema(templateId);
   const imageSlots = TEMPLATE_IMAGE_KEYS[templateId] ?? [];
 
-  // ALL_TEMPLATES: site đã tạo từ template category tạm ẩn vẫn phải tính đúng giá.
-  const templateStaticPrice = ALL_TEMPLATES.find(t => t.id === templateId)?.price ?? 0;
-  const templateAccess = getEffectiveAccess(templateId, templateStaticPrice, user?.plan ?? 'free');
+  // Giá lấy từ DB (kể cả template thuộc category tạm ẩn) — không có giá cứng trong registry.
+  const templateAccess = getEffectiveAccess(templateId, user?.plan ?? 'free');
 
   // ── Load configuration asynchronously ──────────────────────────────────────
   // `ignore` chặn kết quả trả về TRỄ (StrictMode dev chạy effect 2 lần liên tiếp
@@ -361,7 +360,7 @@ export default function TemplateEditorPage() {
       setSite(saved);
       upsertSiteConfig(saved);
 
-      const { checkoutUrl } = await createTemplateCheckout(templateId, saved.id, templateStaticPrice);
+      const { checkoutUrl } = await createTemplateCheckout(templateId, saved.id);
       window.location.href = checkoutUrl;
     } catch (error) {
       showSnackbar(error instanceof Error ? error.message : 'Không thể tạo đơn thanh toán. Vui lòng thử lại.', 'error');

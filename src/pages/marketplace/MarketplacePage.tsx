@@ -12,6 +12,7 @@ import TemplateCard from './_components/TemplateCard';
 import TemplateFilters, { type PriceFilter, type SortBy } from './_components/TemplateFilters';
 import HreflangLinks from '../../i18n/HreflangLinks';
 import { useTemplateStars } from '../../hooks/useTemplateStars';
+import { useTemplateAccess } from '../../hooks/useTemplateAccess';
 
 export default function MarketplacePage() {
   const { t } = useTranslation('marketplace');
@@ -27,6 +28,7 @@ export default function MarketplacePage() {
   const [sortBy, setSortBy] = useState<SortBy>('newest');
   const [visibleCount, setVisibleCount] = useState(15);
   const { getStarCount } = useTemplateStars();
+  const { getBasePrice } = useTemplateAccess();
 
   const allHeading = { title: t('allHeading.title'), desc: t('allHeading.desc') };
   const heading = category === 'all' ? allHeading : (CATEGORY_HEADING_MAP[category] ?? allHeading);
@@ -44,8 +46,8 @@ export default function MarketplacePage() {
         t.tags.some(tag => tag.toLowerCase().includes(q)),
       );
     }
-    if (priceFilter === 'free') result = result.filter(t => t.price === 0);
-    if (priceFilter === 'paid') result = result.filter(t => t.price > 0);
+    if (priceFilter === 'free') result = result.filter(t => getBasePrice(t.id) === 0);
+    if (priceFilter === 'paid') result = result.filter(t => getBasePrice(t.id) > 0);
 
     if (sortBy === 'bestseller')
       result.sort((a, b) => {
@@ -54,12 +56,12 @@ export default function MarketplacePage() {
         return getStarCount(b.id) - getStarCount(a.id);
       });
     else if (sortBy === 'mostStarred') result.sort((a, b) => getStarCount(b.id) - getStarCount(a.id));
-    else if (sortBy === 'priceAsc') result.sort((a, b) => a.price - b.price);
-    else if (sortBy === 'priceDesc') result.sort((a, b) => b.price - a.price);
+    else if (sortBy === 'priceAsc') result.sort((a, b) => getBasePrice(a.id) - getBasePrice(b.id));
+    else if (sortBy === 'priceDesc') result.sort((a, b) => getBasePrice(b.id) - getBasePrice(a.id));
     else result.sort((a, b) => b.id.localeCompare(a.id));
 
     return result;
-  }, [category, searchQuery, priceFilter, sortBy, getStarCount]);
+  }, [category, searchQuery, priceFilter, sortBy, getStarCount, getBasePrice]);
 
   const visible = filtered.slice(0, visibleCount);
 

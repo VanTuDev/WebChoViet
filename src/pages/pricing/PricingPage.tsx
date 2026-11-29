@@ -11,24 +11,28 @@ import { DOMAIN, BRAND_NAME } from '../../config/contact';
 import { setPostLoginRedirect } from '../../services/authService';
 import HreflangLinks from '../../i18n/HreflangLinks';
 import {
-  fetchMySubscription, createCheckout, cancelSubscription, reactivateSubscription,
-  type MySubscription, type PaidPlanId,
+  fetchMySubscription, fetchPlanPrices, createCheckout, cancelSubscription, reactivateSubscription,
+  type MySubscription, type PaidPlanId, type PlanPrice,
 } from '../../services/billingService';
 
-// Giá niêm yết + hạn mức site — phần KHÔNG dịch; nguồn sự thật amount ở BE src/billing/plan-pricing.ts,
-// hạn mức khớp BE src/users/schemas/user.schema.ts (PLAN_SITE_LIMIT) — sửa phải sửa cả 2 nơi.
-// Chỉ bán theo NĂM: firstYear = lần đầu mua gói, renewal = từ năm 2 (gia hạn/mua lại),
-// listPrice chỉ để gạch ngang trưng bày. Nội dung text (name/desc/features) lấy từ i18n namespace pricing.
+// Hạn mức site + màu — phần KHÔNG dịch; hạn mức khớp BE src/users/schemas/user.schema.ts
+// (PLAN_SITE_LIMIT). GIÁ gói KHÔNG nằm ở đây — lấy từ DB qua GET /billing/plans (admin chỉnh).
+// Chỉ bán theo NĂM: firstYear = lần đầu mua gói, renewal = từ năm 2 (gia hạn/mua lại).
+// Nội dung text (name/desc/features) lấy từ i18n namespace pricing.
 const PLAN_STATIC = [
-  { id: 'free',  color: '#475569', price: null, limits: { draft: 2, published: 1 },  popular: false },
-  { id: 'pro',   color: '#0a6ee6', price: { listPrice: 2_499_000, firstYear: 1_999_000, renewal: 2_999_000 }, limits: { draft: 4, published: 1 },  popular: true },
-  { id: 'ultra', color: '#6d28d9', price: { listPrice: 3_499_000, firstYear: 2_999_000, renewal: 3_499_000 }, limits: { draft: 15, published: 3 }, popular: false },
+  { id: 'free',  color: '#475569', limits: { draft: 2, published: 1 },  popular: false },
+  { id: 'pro',   color: '#0a6ee6', limits: { draft: 4, published: 1 },  popular: true },
+  { id: 'ultra', color: '#6d28d9', limits: { draft: 15, published: 3 }, popular: false },
 ] as const;
 
-function buildPlanDefs(t: TFunction<'pricing'>): PricingPlanDef[] {
+function buildPlanDefs(
+  t: TFunction<'pricing'>,
+  planPrices: Partial<Record<PaidPlanId, PlanPrice>> | null,
+): PricingPlanDef[] {
   return PLAN_STATIC.map(p => ({
     ...p,
-    price: p.price ? { ...p.price } : null,
+    // free → null; gói trả phí chưa tải / chưa cấu hình giá → undefined (card hiện "…", khoá nút)
+    price: p.id === 'free' ? null : planPrices?.[p.id] ?? undefined,
     name: t(`plans.${p.id}.name`),
     desc: t(`plans.${p.id}.desc`),
     features: t(`plans.${p.id}.features`, { returnObjects: true }) as string[],
@@ -68,7 +72,12 @@ export default function PricingPage() {
   const [checkoutLoading, setCheckoutLoading] = useState<PaidPlanId | null>(null);
   const [cancelLoading, setCancelLoading] = useState(false);
 
-  const planDefs = useMemo(() => buildPlanDefs(t), [t]);
+  const [planPrices, setPlanPrices] = useState<Partial<Record<PaidPlanId, PlanPrice>> | null>(null);
+  const planDefs = useMemo(() => buildPlanDefs(t, planPrices), [t, planPrices]);
+
+  useEffect(() => {
+    fetchPlanPrices().then(setPlanPrices).catch(() => setPlanPrices(null));
+  }, []);
   // Định dạng ngày theo locale đang xem (vi-VN, en-US...)
   const dateLocale = i18n.resolvedLanguage === 'vi' ? 'vi-VN' : i18n.resolvedLanguage;
 
@@ -204,7 +213,7 @@ export default function PricingPage() {
               plan={plan}
               returning={plan.id !== 'free' && !!subscription?.purchasedPlans?.includes(plan.id)}
               cta={cta}
-              disabled={disabled || checkoutLoading !== null}
+              disabled={disabled || checkoutLoading !== null || plan.price === undefined}
               loading={checkoutLoading === plan.id}
               onSelect={() => actionable && handleUpgrade(plan.id as PaidPlanId)}
             />

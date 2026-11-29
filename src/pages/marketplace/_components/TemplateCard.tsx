@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Template } from '../../../data/templates/registry';
 import { CATEGORY_REGISTRY } from '../../../data/templates/registry';
 import { TEMPLATE_SCREEN_BY_ID } from '../../../utils/templateScreens';
-import { useTemplateAccess } from '../../../hooks/useTemplateAccess';
+import { useTemplateAccess, formatTemplatePrice } from '../../../hooks/useTemplateAccess';
 import { useTemplateStars } from '../../../hooks/useTemplateStars';
 import { useAppContext } from '../../../store/AppContext';
 
@@ -26,8 +26,8 @@ export default function TemplateCard({ template: t, onUse }: Props) {
   const { user, isAuthenticated, openLoginModal, showSnackbar } = useAppContext();
   const { getEffectiveAccess } = useTemplateAccess();
   const { getStarCount, isStarred, toggleStar } = useTemplateStars();
-  const access = getEffectiveAccess(t.id, t.price, user?.plan ?? 'free');
-  const isFree = access.price === 0;
+  const access = getEffectiveAccess(t.id, user?.plan ?? 'free');
+  const isFree = access.ready && access.price === 0;
   const starCount = getStarCount(t.id);
   const starred = isStarred(t.id);
   // Ưu tiên screenshot full-page thật (hover cuộn xem toàn trang), fallback ảnh cover
@@ -117,7 +117,7 @@ export default function TemplateCard({ template: t, onUse }: Props) {
               <span className="text-[9px] text-gray-400 line-through">{access.basePrice.toLocaleString('vi-VN')}đ</span>
             )}
             <span className={`text-[10px] font-extrabold ${isFree ? 'text-fnb-green' : 'text-primary'}`}>
-              {isFree ? 'Miễn phí' : `${access.price.toLocaleString('vi-VN')}đ`}
+              {formatTemplatePrice(access)}
             </span>
           </span>
         </div>

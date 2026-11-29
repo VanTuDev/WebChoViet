@@ -29,8 +29,7 @@ export interface TemplateCheckoutStatus {
   note?: string;
 }
 
-/** Override giá/gói admin đã set cho từng template — key là templateId. Template chưa có trong
- * response nghĩa là admin chưa đụng vào, FE tự fallback về giá tĩnh trong registry. */
+/** Giá template theo gói lưu trong DB — key là templateId. Template không có trong response = miễn phí. */
 export function fetchTemplatePrices(): Promise<Record<string, TemplateAccessInfo>> {
   return apiFetch<Record<string, TemplateAccessInfo>>('/templates/prices');
 }
@@ -38,11 +37,11 @@ export function fetchTemplatePrices(): Promise<Record<string, TemplateAccessInfo
 export function createTemplateCheckout(
   templateId: string,
   siteId: string,
-  staticFallbackPrice: number,
 ): Promise<TemplateCheckoutResult> {
+  // Số tiền do backend tự tính từ DB — client không gửi giá.
   return apiFetch<TemplateCheckoutResult>(`/templates/${templateId}/checkout`, {
     method: 'POST',
-    data: { siteId, staticFallbackPrice },
+    data: { siteId },
   });
 }
 

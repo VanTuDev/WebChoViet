@@ -131,7 +131,7 @@ export default function AdminTemplatesPage() {
     for (const t of TEMPLATES) {
       const ov: TemplateAccessInfo | undefined = overrides[t.id];
       const snapshot: PriceSnapshot = {
-        price: ov?.price ?? t.price,
+        price: ov?.price ?? 0, // chưa có trong DB = miễn phí (khớp backend)
         proPrice: ov?.proPrice ?? null,
         ultraPrice: ov?.ultraPrice ?? null,
       };
@@ -169,8 +169,8 @@ export default function AdminTemplatesPage() {
     const dir = sortDir === 'asc' ? 1 : -1;
     return [...list].sort((a, b) => {
       if (sortKey === 'price') {
-        const pa = drafts[a.id]?.price ?? a.price;
-        const pb = drafts[b.id]?.price ?? b.price;
+        const pa = drafts[a.id]?.price ?? 0;
+        const pb = drafts[b.id]?.price ?? 0;
         return (pa - pb) * dir;
       }
       if (sortKey === 'category') {

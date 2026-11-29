@@ -28,6 +28,7 @@ import SiteHeader from '../../components/shared/SiteHeader';
 import SiteFooter from '../../components/shared/SiteFooter';
 import HreflangLinks from '../../i18n/HreflangLinks';
 import { useTemplateStars } from '../../hooks/useTemplateStars';
+import { useTemplateAccess, formatTemplatePrice } from '../../hooks/useTemplateAccess';
 
 /* ═══════════════════════════════════════════════════════════════════════
    Showcase data — screenshot thật của template (utils/templateScreens)
@@ -95,6 +96,7 @@ function TemplateCarousel3D({
   onOpen: () => void;
 }) {
   const { t } = useTranslation('landing');
+  const { ready: pricesReady, getBasePrice } = useTemplateAccess();
   const [active, setActive] = useState(0);
   const pausedRef = useRef(false);
   const n = items.length;
@@ -152,6 +154,7 @@ function TemplateCarousel3D({
       {/* Sân khấu 3D */}
       <div ref={stageRef} className="carousel-3d relative h-[460px] sm:h-[520px] overflow-hidden">
         {items.map((tmpl, i) => {
+          const price = getBasePrice(tmpl.id);
           const off = offsetOf(i);
           const abs = Math.abs(off);
           // Chỉ mount 9 slide quanh tâm (5 hiện + 2 ẩn mỗi bên, đủ cho cú nhảy 2 bước
@@ -227,12 +230,12 @@ function TemplateCarousel3D({
                     </div>
                     <span
                       className={`shrink-0 text-[11px] font-inter font-bold px-2.5 py-1 rounded-full ${
-                        tmpl.price === 0
+                        pricesReady && price === 0
                           ? 'bg-fnb-green/10 text-fnb-green'
                           : 'bg-primary/10 text-primary'
                       }`}
                     >
-                      {tmpl.priceText}
+                      {formatTemplatePrice({ ready: pricesReady, price })}
                     </span>
                   </div>
                 </div>

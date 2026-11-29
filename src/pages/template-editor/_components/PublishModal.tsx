@@ -29,7 +29,7 @@ export default function PublishModal({
   const [finalSlug, setFinalSlug] = useState('');
   const [publishing, setPublishing] = useState(false);
   const [copied, setCopied] = useState(false);
-  const isFree = access.price === 0;
+  const isFree = access.ready && access.price === 0;
   // Site đã publish từ trước (đã qua cửa thanh toán) — sửa tên/nội dung rồi "xuất bản" lại
   // không cần đi qua bước thanh toán nữa, kể cả khi template vẫn đang tính phí cho user mới.
   const skipPayment = isFree || alreadyPublished;
@@ -150,7 +150,7 @@ export default function PublishModal({
                 </button>
                 <button
                   onClick={primaryCta.action}
-                  disabled={!name.trim() || !!slugError || publishing}
+                  disabled={!name.trim() || !!slugError || publishing || !access.ready}
                   className="flex-1 py-2.5 text-sm font-bold text-white bg-primary rounded-xl hover:bg-[#b33912] disabled:opacity-50 transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
                 >
                   {publishing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}

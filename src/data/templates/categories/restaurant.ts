@@ -62,8 +62,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Phố Ẩm Thực',
     description: 'Giao diện ấm cúng tông nâu gỗ cho nhà hàng Việt Nam truyền thống. Hero fullscreen với overlay, menu 6 món đặc sắc dạng card, info bar nâu sang trọng. Phù hợp quán ăn, nhà hàng gia đình.',
     category: 'restaurant',
-    price: 0,
-    priceText: 'Miễn phí',
     badge: 'MỚI',
     tags: ['Nhà Hàng', 'Ẩm Thực Việt', 'Đặt Bàn'],
     imageUrl: img_Restaurant1_card,
@@ -78,8 +76,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Bếp Việt Premium',
     description: 'Nhà hàng cao cấp phong cách corporate hiện đại. Hero fullscreen thanh lịch, menu bento 4 món đặc sắc, đánh giá khách hàng dạng glassmorphism, form đặt bàn đầy đủ kèm bản đồ. Hỗ trợ sẵn 4 ngôn ngữ Việt/Anh/Trung/Hàn.',
     category: 'restaurant',
-    price: 300000,
-    priceText: '300,000đ',
     badge: 'MỚI',
     tags: ['Nhà Hàng Cao Cấp', 'Form Đặt Bàn', '4 Ngôn Ngữ'],
     imageUrl: img_Restaurant2_card,
@@ -102,8 +98,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Sizzling Hearth',
     description: 'Trải nghiệm hương vị lẩu truyền thống tinh tế trong không gian hiện đại và ấm cúng.',
     category: 'restaurant',
-    price: 0,
-    priceText: 'Miễn phí',
     
     
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá","Đặt Lịch"],
@@ -157,8 +151,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Siam Street Food',
     description: 'Đưa bạn đến những con hẻm rực rỡ ánh đèn neon tại Bangkok, nơi những chảo hủ tiếu nghi ngút khói và hương vị cay nồng quyến rũ.',
     category: 'restaurant',
-    price: 300000,
-    priceText: '300,000đ',
     badge: 'MỚI',
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá"],
     imageUrl: img_Restaurant4_card,
@@ -206,8 +198,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Golden Lotus Dining',
     description: 'Nơi nghệ thuật ẩm thực Thái Lan giao thoa với sự thanh tao của không gian hiện đại. Trải nghiệm hương vị tinh hoa được chế tác từ nguyên liệu thuần khiết nhất.',
     category: 'restaurant',
-    price: 0,
-    priceText: 'Miễn phí',
     
     
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá","Đặt Lịch"],
@@ -261,8 +251,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Siam Teak House',
     description: 'Trải nghiệm không gian sang trọng với nội thất gỗ Teak chạm khắc thủ công, nơi mỗi món ăn là một tác phẩm nghệ thuật truyền thống.',
     category: 'restaurant',
-    price: 300000,
-    priceText: '300,000đ',
     badge: 'MỚI',
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá","Đặt Lịch"],
     imageUrl: img_Restaurant6_card,
@@ -320,8 +308,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Crimson Sushi',
     description: 'Mỗi miếng sushi tại Crimson là một tác phẩm điêu khắc tinh vi, nơi sự tươi ngon của đại dương hòa quyện cùng kỹ thuật bậc thầy của các nghệ nhân.',
     category: 'restaurant',
-    price: 300000,
-    priceText: '300,000đ',
     
     
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá"],

@@ -31,6 +31,19 @@ export interface CheckoutStatus {
   note?: string;
 }
 
+/** Giá 1 năm của gói trả phí — lưu trong DB backend (collection `planprices`), admin chỉnh được. */
+export interface PlanPrice {
+  firstYear: number;
+  renewal: number;
+  /** Giá gốc chỉ để gạch ngang trưng bày — null = không hiển thị */
+  listPrice: number | null;
+}
+
+/** GET /billing/plans — public. Gói chưa cấu hình giá sẽ không có trong response. */
+export function fetchPlanPrices(): Promise<Partial<Record<PaidPlanId, PlanPrice>>> {
+  return apiFetch<Partial<Record<PaidPlanId, PlanPrice>>>('/billing/plans');
+}
+
 export function fetchMySubscription(): Promise<MySubscription> {
   return apiFetch<MySubscription>('/billing/me');
 }
