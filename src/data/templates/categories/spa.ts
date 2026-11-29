@@ -140,8 +140,6 @@ export const SPA_TEMPLATES: TemplateDefinition[] = [
     name: 'Zenith',
     description: 'Một không gian tinh tuyển được thiết kế để thanh lọc tâm trí và hồi phục cơ thể thông qua nghệ thuật tối giản.',
     category: 'spa',
-    
-    
     tags: ["SPA","Bản Đồ","Đánh Giá"],
     imageUrl: img_Spa5_card,
     component: lazy(() => import('../../Template/spa/Spa-5/index')),

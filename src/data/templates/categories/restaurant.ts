@@ -55,6 +55,53 @@ import img_Restaurant6_chef2 from '../../Template/restaurant/Restaurant-6/images
 import img_Restaurant6_map from '../../Template/restaurant/Restaurant-6/images/map.jpg';
 import img_Restaurant7_menuHighlight from '../../Template/restaurant/Restaurant-7/images/menuHighlight.jpg';
 import img_Restaurant7_mapFallback from '../../Template/restaurant/Restaurant-7/images/mapFallback.jpg';
+import img_Restaurant7_card from '../../Template/restaurant/Restaurant-7/images/card.jpg';
+import img_Restaurant7_hero from '../../Template/restaurant/Restaurant-7/images/hero.jpg';
+import img_Restaurant7_story from '../../Template/restaurant/Restaurant-7/images/story.jpg';
+import img_Restaurant8_card from '../../Template/restaurant/Restaurant-8/images/card.jpg';
+import img_Restaurant8_campfire from '../../Template/restaurant/Restaurant-8/images/campfire.jpg';
+import img_Restaurant8_chicken from '../../Template/restaurant/Restaurant-8/images/chicken.jpg';
+import img_Restaurant8_grill from '../../Template/restaurant/Restaurant-8/images/grill.jpg';
+import img_Restaurant8_heroBg from '../../Template/restaurant/Restaurant-8/images/heroBg.jpg';
+import img_Restaurant8_hotpot from '../../Template/restaurant/Restaurant-8/images/hotpot.jpg';
+import img_Restaurant8_interior from '../../Template/restaurant/Restaurant-8/images/interior.jpg';
+import img_Restaurant8_pork from '../../Template/restaurant/Restaurant-8/images/pork.jpg';
+import img_Restaurant8_riceWine from '../../Template/restaurant/Restaurant-8/images/riceWine.jpg';
+import img_Restaurant8_terrace from '../../Template/restaurant/Restaurant-8/images/terrace.jpg';
+import img_Restaurant9_card from '../../Template/restaurant/Restaurant-9/images/card.jpg';
+import img_Restaurant9_heroBg from '../../Template/restaurant/Restaurant-9/images/heroBg.jpg';
+import img_Restaurant9_meditationHall from '../../Template/restaurant/Restaurant-9/images/meditationHall.jpg';
+import img_Restaurant9_mushroomHotpot from '../../Template/restaurant/Restaurant-9/images/mushroomHotpot.jpg';
+import img_Restaurant9_teaPorch from '../../Template/restaurant/Restaurant-9/images/teaPorch.jpg';
+import img_Restaurant9_veganTray from '../../Template/restaurant/Restaurant-9/images/veganTray.jpg';
+import img_Restaurant10_card from '../../Template/restaurant/Restaurant-10/images/card.jpg';
+import img_Restaurant10_cheers from '../../Template/restaurant/Restaurant-10/images/cheers.jpg';
+import img_Restaurant10_frontage from '../../Template/restaurant/Restaurant-10/images/frontage.jpg';
+import img_Restaurant10_grillStation from '../../Template/restaurant/Restaurant-10/images/grillStation.jpg';
+import img_Restaurant10_grilledSeafood from '../../Template/restaurant/Restaurant-10/images/grilledSeafood.jpg';
+import img_Restaurant10_heroBg from '../../Template/restaurant/Restaurant-10/images/heroBg.jpg';
+import img_Restaurant10_hotpotBeer from '../../Template/restaurant/Restaurant-10/images/hotpotBeer.jpg';
+import img_Restaurant10_liveSeafood from '../../Template/restaurant/Restaurant-10/images/liveSeafood.jpg';
+import img_Restaurant10_menuPage1 from '../../Template/restaurant/Restaurant-10/images/menuPage1.jpg';
+import img_Restaurant10_menuPage2 from '../../Template/restaurant/Restaurant-10/images/menuPage2.jpg';
+import img_Restaurant10_space from '../../Template/restaurant/Restaurant-10/images/space.jpg';
+import img_Restaurant10_tanks from '../../Template/restaurant/Restaurant-10/images/tanks.jpg';
+import img_Restaurant11_card from '../../Template/restaurant/Restaurant-11/images/card.jpg';
+import img_Restaurant11_beerTower from '../../Template/restaurant/Restaurant-11/images/beerTower.jpg';
+import img_Restaurant11_cozyCorner from '../../Template/restaurant/Restaurant-11/images/cozyCorner.jpg';
+import img_Restaurant11_entrance from '../../Template/restaurant/Restaurant-11/images/entrance.jpg';
+import img_Restaurant11_gardenBar from '../../Template/restaurant/Restaurant-11/images/gardenBar.jpg';
+import img_Restaurant11_grill from '../../Template/restaurant/Restaurant-11/images/grill.jpg';
+import img_Restaurant11_heroBg from '../../Template/restaurant/Restaurant-11/images/heroBg.jpg';
+import img_Restaurant11_heroSide from '../../Template/restaurant/Restaurant-11/images/heroSide.jpg';
+import img_Restaurant11_longTable from '../../Template/restaurant/Restaurant-11/images/longTable.jpg';
+import img_Restaurant11_ribs from '../../Template/restaurant/Restaurant-11/images/ribs.jpg';
+import img_Restaurant12_card from '../../Template/restaurant/Restaurant-12/images/card.jpg';
+import img_Restaurant12_charcoalPlatter from '../../Template/restaurant/Restaurant-12/images/charcoalPlatter.jpg';
+import img_Restaurant12_courtyard from '../../Template/restaurant/Restaurant-12/images/courtyard.jpg';
+import img_Restaurant12_heroBg from '../../Template/restaurant/Restaurant-12/images/heroBg.jpg';
+import img_Restaurant12_lampCabinet from '../../Template/restaurant/Restaurant-12/images/lampCabinet.jpg';
+import img_Restaurant12_riceWineJar from '../../Template/restaurant/Restaurant-12/images/riceWineJar.jpg';
 
 export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
   {
@@ -98,8 +145,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Sizzling Hearth',
     description: 'Trải nghiệm hương vị lẩu truyền thống tinh tế trong không gian hiện đại và ấm cúng.',
     category: 'restaurant',
-    
-    
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá","Đặt Lịch"],
     imageUrl: img_Restaurant3_card,
     component: lazy(() => import('../../Template/restaurant/Restaurant-3/index')),
@@ -198,8 +243,6 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Golden Lotus Dining',
     description: 'Nơi nghệ thuật ẩm thực Thái Lan giao thoa với sự thanh tao của không gian hiện đại. Trải nghiệm hương vị tinh hoa được chế tác từ nguyên liệu thuần khiết nhất.',
     category: 'restaurant',
-    
-    
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá","Đặt Lịch"],
     imageUrl: img_Restaurant5_card,
     component: lazy(() => import('../../Template/restaurant/Restaurant-5/index')),
@@ -308,21 +351,19 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
     name: 'Crimson Sushi',
     description: 'Mỗi miếng sushi tại Crimson là một tác phẩm điêu khắc tinh vi, nơi sự tươi ngon của đại dương hòa quyện cùng kỹ thuật bậc thầy của các nghệ nhân.',
     category: 'restaurant',
-    
-    
     tags: ["RESTAURANT","Thực Đơn","Bản Đồ","Đánh Giá"],
-    imageUrl: 'https://lh3.googleusercontent.com/aida/AP1WRLvWGLzS4GDNPNs6dtEzfgiEs2NLzqNcAm2-St4v1GXWLoNVEfZFNi6kmeMxOy83S_jlLOdaqOkfkJOkEmu919gm3YQXfqv1Sgm1xv0IhA5Ke_Hx6M4Bi9Qm25HAuZ_34SnpQ6fU4hVUvMI3T36GoBL82qjMxYGoytkEYcKfFQjnK1pJOPJIwtOuKykL7d5EmHe4SV5PBnJHQIk5LPXxK4WzdWQXue0tia-vTPsbxG0qTzfddtdk0-wI_A',
+    imageUrl: img_Restaurant7_card,
     component: lazy(() => import('../../Template/restaurant/Restaurant-7/index')),
     imageSlots: [
         {
               "key": "hero",
               "label": "Ảnh Hero",
-              "defaultUrl": "https://lh3.googleusercontent.com/aida/AP1WRLvWGLzS4GDNPNs6dtEzfgiEs2NLzqNcAm2-St4v1GXWLoNVEfZFNi6kmeMxOy83S_jlLOdaqOkfkJOkEmu919gm3YQXfqv1Sgm1xv0IhA5Ke_Hx6M4Bi9Qm25HAuZ_34SnpQ6fU4hVUvMI3T36GoBL82qjMxYGoytkEYcKfFQjnK1pJOPJIwtOuKykL7d5EmHe4SV5PBnJHQIk5LPXxK4WzdWQXue0tia-vTPsbxG0qTzfddtdk0-wI_A"
+              "defaultUrl": img_Restaurant7_hero
         },
         {
               "key": "story",
               "label": "story",
-              "defaultUrl": "https://lh3.googleusercontent.com/aida/AP1WRLsk1-akQjPqvE_eK92bQiR4DflPO8rjkzLPWw2LcmOVhYtPDClh2rXkvhhk29X0aPMBoPuvsAxBbYdOjXSsTWXsJxwtxziK6bMiInWyS_cdjKohapRreKfRn2pqviKIDJUR_fB8l3N4By503vZsO3fPlwWIB_BqBNUgrK72F5tUP-1SlKOY6C-qW6JAqgV5-YYTaBZry16MSTcNzP7uGFf-JHG6GCMmlc1kKE-Wm7fWgsc3cobg2UyNVQI"
+              "defaultUrl": img_Restaurant7_story
         },
         {
               "key": "menuHighlight",
@@ -335,5 +376,104 @@ export const RESTAURANT_TEMPLATES: TemplateDefinition[] = [
               "defaultUrl": img_Restaurant7_mapFallback
         }
   ],
+  },
+  {
+    id: 'restaurant-8',
+    name: 'Bếp Lửa Phố Núi — Quán Nướng',
+    description: 'Quán nướng phố núi với gà đồi nướng lu, heo tộc nướng giòn, lẩu & rượu cần: món đinh so le ảnh/chữ, thực đơn bảng than 4 nhóm, combo nhóm, đêm lửa trại và đặt bàn qua Zalo.',
+    category: 'restaurant',
+    badge: 'MỚI',
+    tags: ['nhà hàng', 'quán nướng', 'Đà Lạt', 'combo nhóm', 'thực đơn'],
+    imageUrl: img_Restaurant8_card,
+    component: lazy(() => import('../../Template/restaurant/Restaurant-8/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Restaurant8_heroBg },
+      { key: 'signature1', label: 'Món đinh 1', defaultUrl: img_Restaurant8_chicken },
+      { key: 'signature2', label: 'Món đinh 2', defaultUrl: img_Restaurant8_pork },
+      { key: 'menuPhoto1', label: 'Ảnh thực đơn 1', defaultUrl: img_Restaurant8_grill },
+      { key: 'menuPhoto2', label: 'Ảnh thực đơn 2', defaultUrl: img_Restaurant8_interior },
+      { key: 'gallery1', label: 'Hình ảnh 1', defaultUrl: img_Restaurant8_terrace },
+      { key: 'gallery2', label: 'Hình ảnh 2', defaultUrl: img_Restaurant8_campfire },
+      { key: 'gallery3', label: 'Hình ảnh 3', defaultUrl: img_Restaurant8_riceWine },
+      { key: 'gallery4', label: 'Hình ảnh 4', defaultUrl: img_Restaurant8_hotpot },
+    ],
+  },
+  {
+    id: 'restaurant-9',
+    name: 'Chay Tịnh Tâm — Cơm Chay Cửa Thiền',
+    description: 'Quán cơm chay thanh tịnh bên sân chùa: bố cục đối xứng, 3 không gian khung vòm tam quan, thực đơn chay dạng cuộn thư, mâm chay ngày Rằm và đặt bàn qua Zalo.',
+    category: 'restaurant',
+    badge: 'MỚI',
+    tags: ['nhà hàng', 'quán chay', 'thiền', 'Đà Nẵng', 'thực đơn'],
+    imageUrl: img_Restaurant9_card,
+    component: lazy(() => import('../../Template/restaurant/Restaurant-9/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Restaurant9_heroBg },
+      { key: 'gate1', label: 'Tam quan 1', defaultUrl: img_Restaurant9_meditationHall },
+      { key: 'gate2', label: 'Tam quan 2', defaultUrl: img_Restaurant9_teaPorch },
+      { key: 'gate3', label: 'Tam quan 3', defaultUrl: img_Restaurant9_veganTray },
+      { key: 'fullMoon', label: 'Mâm chay ngày Rằm', defaultUrl: img_Restaurant9_mushroomHotpot },
+    ],
+  },
+  {
+    id: 'restaurant-10',
+    name: 'Hải Sản Bờ Kè — Quán Nhậu Tự Do',
+    description: 'Quán nhậu hải sản ven biển: hải sản tươi cân tại hồ, bảng menu niêm yết kèm ảnh menu thật, sân vườn 1.200m², đánh giá thực khách và đặt bàn nhóm qua Zalo.',
+    category: 'restaurant',
+    badge: 'MỚI',
+    tags: ['nhà hàng', 'hải sản', 'quán nhậu', 'Đà Nẵng', 'bảng menu'],
+    imageUrl: img_Restaurant10_card,
+    component: lazy(() => import('../../Template/restaurant/Restaurant-10/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Restaurant10_heroBg },
+      { key: 'highlight1', label: 'Nổi bật 1', defaultUrl: img_Restaurant10_liveSeafood },
+      { key: 'highlight2', label: 'Nổi bật 2', defaultUrl: img_Restaurant10_grilledSeafood },
+      { key: 'highlight3', label: 'Nổi bật 3', defaultUrl: img_Restaurant10_hotpotBeer },
+      { key: 'menuPhoto1', label: 'Ảnh menu trang 1', defaultUrl: img_Restaurant10_menuPage1 },
+      { key: 'menuPhoto2', label: 'Ảnh menu trang 2', defaultUrl: img_Restaurant10_menuPage2 },
+      { key: 'space', label: 'Không gian quán', defaultUrl: img_Restaurant10_space },
+      { key: 'gallery1', label: 'Hình ảnh 1', defaultUrl: img_Restaurant10_tanks },
+      { key: 'gallery2', label: 'Hình ảnh 2', defaultUrl: img_Restaurant10_grillStation },
+      { key: 'gallery3', label: 'Hình ảnh 3', defaultUrl: img_Restaurant10_cheers },
+      { key: 'gallery4', label: 'Hình ảnh 4', defaultUrl: img_Restaurant10_frontage },
+    ],
+  },
+  {
+    id: 'restaurant-11',
+    name: 'Quán Ơ Hay — Sân Vườn Đèn Vàng',
+    description: 'Quán nhậu sân vườn giăng đèn dây: hero ghép ảnh, bento góc vườn, thực đơn 3 nhóm, combo tiệc nhóm & sinh nhật, đêm acoustic, happy hour và bản đồ chỉ đường.',
+    category: 'restaurant',
+    badge: 'MỚI',
+    tags: ['nhà hàng', 'sân vườn', 'quán nhậu', 'combo tiệc', 'acoustic'],
+    imageUrl: img_Restaurant11_card,
+    component: lazy(() => import('../../Template/restaurant/Restaurant-11/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh Hero chính', defaultUrl: img_Restaurant11_heroBg },
+      { key: 'heroSide', label: 'Ảnh Hero phụ', defaultUrl: img_Restaurant11_heroSide },
+      { key: 'garden1', label: 'Góc vườn 1', defaultUrl: img_Restaurant11_entrance },
+      { key: 'garden2', label: 'Góc vườn 2', defaultUrl: img_Restaurant11_longTable },
+      { key: 'garden3', label: 'Góc vườn 3', defaultUrl: img_Restaurant11_gardenBar },
+      { key: 'garden4', label: 'Góc vườn 4', defaultUrl: img_Restaurant11_cozyCorner },
+      { key: 'menuPhoto1', label: 'Ảnh món 1', defaultUrl: img_Restaurant11_grill },
+      { key: 'menuPhoto2', label: 'Ảnh món 2', defaultUrl: img_Restaurant11_ribs },
+      { key: 'menuPhoto3', label: 'Ảnh món 3', defaultUrl: img_Restaurant11_beerTower },
+    ],
+  },
+  {
+    id: 'restaurant-12',
+    name: 'Quán Nhậu Đèn Dầu — Cổ Kính Thời Xưa',
+    description: 'Quán nhậu hoài niệm phố cũ: sân gạch tường vôi, bộ sưu tập đèn dầu, mồi lửa than & rượu chum, thực đơn niêm yết 2 cột và đặt bàn qua Zalo.',
+    category: 'restaurant',
+    badge: 'MỚI',
+    tags: ['nhà hàng', 'quán nhậu', 'hoài niệm', 'rượu chum', 'thực đơn'],
+    imageUrl: img_Restaurant12_card,
+    component: lazy(() => import('../../Template/restaurant/Restaurant-12/index')),
+    imageSlots: [
+      { key: 'heroBg', label: 'Ảnh nền Hero', defaultUrl: img_Restaurant12_heroBg },
+      { key: 'space1', label: 'Không gian 1', defaultUrl: img_Restaurant12_courtyard },
+      { key: 'space2', label: 'Không gian 2', defaultUrl: img_Restaurant12_lampCabinet },
+      { key: 'snack1', label: 'Mồi nhậu 1', defaultUrl: img_Restaurant12_charcoalPlatter },
+      { key: 'snack2', label: 'Mồi nhậu 2', defaultUrl: img_Restaurant12_riceWineJar },
+    ],
   },
 ];

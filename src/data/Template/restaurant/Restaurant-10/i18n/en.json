@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "brand": "Hải Sản Bờ Kè",
+    "linkSeafood": "Fresh seafood",
+    "linkSpace": "Our space",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book a table"
+  },
+  "hero": {
+    "badge": "Open 10 am – midnight · 1,200m² garden",
+    "title": "Bo Ke Seafood — Open-Air Beer Garden",
+    "subtitle": "Live seafood picked from our tanks and weighed honestly — a huge garden space with sea breeze so friends can sit, eat and drink late into the night.",
+    "btnZalo": "Book via Zalo",
+    "btnSeafood": "See the seafood tanks"
+  },
+  "highlights": {
+    "label": "Live from the tank · Cooked on the spot",
+    "title": "Fresh seafood & great drinking snacks",
+    "note": "Fair prices · No surcharges",
+    "items": [
+      {
+        "name": "Live Prawns, Crabs & Blue Crabs",
+        "meta": "Pick from the tank · Honest weight",
+        "price": "Market price",
+        "features": ["Tiger prawns grilled with chili salt / steamed in beer", "Meat crab & roe crab with tamarind / lemongrass"]
+      },
+      {
+        "name": "Grills & Sea Snails",
+        "meta": "Served sizzling at your table",
+        "price": "From VND 79,000",
+        "features": ["Scallops & oysters grilled with scallion oil / cheese", "Line-caught squid grilled with green pepper salt"]
+      },
+      {
+        "name": "Seafood Hot Pot & Cold Beer",
+        "meta": "Big hot pots · Beer on ice",
+        "price": "From VND 250,000",
+        "features": ["Draft and bottled beer in ice buckets at the table", "Spicy-sour seafood hot pot / cobia & bamboo shoot hot pot"]
+      }
+    ]
+  },
+  "menu": {
+    "label": "Clearly listed · No overcharging",
+    "title": "Price List & Menu Photos",
+    "note": "Updated daily",
+    "groups": [
+      {
+        "title": "Live seafood (weighed at the tank)",
+        "items": [
+          { "name": "Live tiger prawns (large)", "price": "VND 590,000 / kg" },
+          { "name": "Ca Mau roe crab, firm meat", "price": "VND 650,000 / kg" },
+          { "name": "Phu Quoc blue crab", "price": "VND 520,000 / kg" },
+          { "name": "Line-caught squid, grilled / ginger-steamed", "price": "VND 420,000 / kg" },
+          { "name": "Babylon snails roasted with chili salt", "price": "VND 390,000 / kg" }
+        ]
+      },
+      {
+        "title": "Drinking snacks, Hot pot & Cold beer",
+        "items": [
+          { "name": "Oysters / Scallops with scallion oil", "price": "VND 89,000 / plate" },
+          { "name": "Clams steamed with lemongrass & chili", "price": "VND 79,000 / bowl" },
+          { "name": "Spicy-sour seafood hot pot (4–6)", "price": "VND 290,000 / pot" },
+          { "name": "Seafood fried rice / Crispy noodles", "price": "VND 120,000 / plate" },
+          { "name": "Draft / bottled beer on ice", "price": "VND 22,000 / bottle" }
+        ]
+      }
+    ],
+    "photos": [
+      { "caption": "Menu photo · Live seafood", "page": "Page 1" },
+      { "caption": "Menu photo · Snacks & Hot pot", "page": "Page 2" }
+    ]
+  },
+  "space": {
+    "label": "Open space · Never stuffy",
+    "title": "1,200m² with a free-flowing sea breeze",
+    "desc": "Tables spaced generously, high roofs catching the sea breeze, no lingering smoke. We host parties, birthdays and year-end dinners for 10 to 250 guests.",
+    "stats": [
+      { "value": "250+ seats", "label": "Garden & covered area" },
+      { "value": "Big parking lot", "label": "Bikes & 45-seat coaches" }
+    ],
+    "gallery": [
+      { "caption": "Pick seafood straight from the tanks" },
+      { "caption": "Open charcoal grill" },
+      { "caption": "Lively tables in the evening" },
+      { "caption": "Wide frontage & parking" }
+    ]
+  },
+  "reviews": {
+    "label": "Regulars' ratings · 4.8 / 5 stars",
+    "title": "What our drinking crews say",
+    "count": "420+ real reviews",
+    "items": [
+      { "quote": "Huge and airy — never noisy or stuffy. Seafood comes straight from the tank and is weighed honestly; the grilled squid and tiger prawns were so fresh.", "name": "Hung · Da Nang", "stay": "Group of 10" },
+      { "quote": "Our company often books 30–40 people here on weekends. Fast service, clear prices, ice-cold beer and plenty of car parking.", "name": "Minh Tri · Hai Chau", "stay": "Company party" },
+      { "quote": "Came on a friend's recommendation during our Da Nang trip — meaty roe crab, a loaded seafood hot pot and very reasonable prices.", "name": "Thanh Mai · Hanoi", "stay": "Family of 6" }
+    ]
+  },
+  "map": {
+    "label": "Google Maps directions",
+    "title": "Find Bo Ke Seafood",
+    "desc": "Lot 12 Hoang Sa, Tho Quang, Son Tra, Da Nang — right on the breezy coastal road, easy to find. Tap the map for directions.",
+    "pinName": "Hải Sản Bờ Kè",
+    "barHint": "Tap for directions",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Hold a table & pre-order",
+    "address": "Lot 12 Hoang Sa, Tho Quang, Son Tra, Da Nang",
+    "phone": "0905 678 910",
+    "zalo": "0905 678 910",
+    "btnCall": "Call to book",
+    "btnZalo": "Message on Zalo"
+  },
+  "footer": {
+    "brand": "Hải Sản Bờ Kè — Open-Air Beer Garden",
+    "copy": "© 2026 Hải Sản Bờ Kè"
+  }
+}

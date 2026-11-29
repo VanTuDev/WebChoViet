@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "brand": "Hải Sản Bờ Kè",
+    "linkSeafood": "Hải sản tươi",
+    "linkSpace": "Không gian rộng",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt bàn nhậu"
+  },
+  "hero": {
+    "badge": "Mở cửa 10:00 – 00:00 · Sân vườn 1.200m²",
+    "title": "Hải Sản Bờ Kè — Quán Nhậu Tự Do",
+    "subtitle": "Chuyên hải sản tươi sống bắt tại hồ, cân ký minh bạch — không gian sân vườn cực rộng, gió biển lồng lộng để anh em ngồi lai rai tới khuya.",
+    "btnZalo": "Đặt bàn qua Zalo",
+    "btnSeafood": "Xem bể hải sản"
+  },
+  "highlights": {
+    "label": "Bắt sống tại bể · Chế biến tại chỗ",
+    "title": "Hải sản tươi & Mồi nhậu bén",
+    "note": "Giá bình dân · Không phụ thu",
+    "items": [
+      {
+        "name": "Tôm, Cua, Ghẹ Sống",
+        "meta": "Chọn tại bể · Cân đúng ký",
+        "price": "Theo thời giá",
+        "features": ["Tôm sú biển nướng muối ớt / hấp bia", "Cua thịt, cua gạch rang me / hấp sả"]
+      },
+      {
+        "name": "Đồ Nướng & Ốc",
+        "meta": "Lên món nóng tại bàn",
+        "price": "Từ 79.000đ",
+        "features": ["Sò điệp, hàu sữa nướng mỡ hành / phô mai", "Mực lá câu nướng mọi chấm muối tiêu xanh"]
+      },
+      {
+        "name": "Lẩu Hải Sản & Bia Lạnh",
+        "meta": "Nồi lẩu lớn · Bia ướp xô đá",
+        "price": "Từ 250.000đ",
+        "features": ["Bia tươi, bia chai ướp lạnh xô đá tại bàn", "Lẩu hải sản chua cay / lẩu cá bớp măng chua"]
+      }
+    ]
+  },
+  "menu": {
+    "label": "Niêm yết rõ ràng · Không chặt chém",
+    "title": "Bảng Menu & Ảnh Thực Đơn",
+    "note": "Cập nhật hằng ngày",
+    "groups": [
+      {
+        "title": "Hải sản tươi sống (Cân tại hồ)",
+        "items": [
+          { "name": "Tôm sú biển sống (size lớn)", "price": "590.000đ / kg" },
+          { "name": "Cua gạch Cà Mau chắc thịt", "price": "650.000đ / kg" },
+          { "name": "Ghẹ xanh Phú Quốc", "price": "520.000đ / kg" },
+          { "name": "Mực lá câu nướng mọi / hấp gừng", "price": "420.000đ / kg" },
+          { "name": "Ốc hương rang muối ớt", "price": "390.000đ / kg" }
+        ]
+      },
+      {
+        "title": "Món nhậu, Lẩu & Bia lạnh",
+        "items": [
+          { "name": "Hàu sữa / Sò điệp nướng mỡ hành", "price": "89.000đ / đĩa" },
+          { "name": "Chip chip hấp sả ớt", "price": "79.000đ / tô" },
+          { "name": "Lẩu hải sản chua cay (4–6 người)", "price": "290.000đ / nồi" },
+          { "name": "Cơm chiên hải sản / Mì xào giòn", "price": "120.000đ / đĩa" },
+          { "name": "Bia tươi / Bia chai ướp xô đá", "price": "22.000đ / chai" }
+        ]
+      }
+    ],
+    "photos": [
+      { "caption": "Ảnh Menu · Hải sản tươi sống", "page": "Trang 1" },
+      { "caption": "Ảnh Menu · Món nhậu & Lẩu", "page": "Trang 2" }
+    ]
+  },
+  "space": {
+    "label": "Không gian tự do · Không ngột ngạt",
+    "title": "Rộng 1.200m², gió biển lồng lộng",
+    "desc": "Bàn ghế kê cách nhau rộng rãi, trần cao đón gió biển tự nhiên, không bị ám mùi khói. Nhận đặt tiệc liên hoan, sinh nhật, tất niên từ 10 đến 250 khách.",
+    "stats": [
+      { "value": "250+ chỗ", "label": "Sân vườn & mái che" },
+      { "value": "Bãi xe lớn", "label": "Đậu xe máy & ô tô 45 chỗ" }
+    ],
+    "gallery": [
+      { "caption": "Hồ hải sản chọn trực tiếp" },
+      { "caption": "Bếp nướng than hoa mở" },
+      { "caption": "Bàn nhậu sôi động buổi tối" },
+      { "caption": "Mặt tiền & bãi xe rộng" }
+    ]
+  },
+  "reviews": {
+    "label": "Khách quen đánh giá · 4.8 / 5 sao",
+    "title": "Anh em ghé nhậu nói gì",
+    "count": "420+ đánh giá thực tế",
+    "items": [
+      { "quote": "Quán cực rộng và thoáng, ngồi nhậu không bị ồn hay bí. Hải sản bắt thẳng từ hồ lên cân đúng ký, mực nướng với tôm sú rất tươi.", "name": "Anh Hùng · Đà Nẵng", "stay": "Nhóm 10 người" },
+      { "quote": "Công ty mình hay đặt bàn 30–40 người cuối tuần ở đây. Lên món nhanh, giá rõ ràng, bia lạnh sâu và có chỗ đậu xe ô tô thoải mái.", "name": "Minh Trí · Hải Châu", "stay": "Tiệc công ty" },
+      { "quote": "Đi du lịch Đà Nẵng ghé ăn theo lời bạn giới thiệu, cua gạch chắc thịt, nồi lẩu hải sản đầy ắp mà giá rất hợp lý.", "name": "Thanh Mai · Hà Nội", "stay": "Gia đình 6 người" }
+    ]
+  },
+  "map": {
+    "label": "Chỉ đường Google Maps",
+    "title": "Bản đồ quán Bờ Kè",
+    "desc": "Lô 12 Hoàng Sa, Thọ Quang, Sơn Trà, Đà Nẵng — ngay trục đường ven biển thoáng mát, dễ tìm. Nhấn vào bản đồ để mở chỉ đường.",
+    "pinName": "Hải Sản Bờ Kè",
+    "barHint": "Nhấn để chỉ đường",
+    "mapUrl": ""
+  },
+  "contact": {
+    "title": "Giữ bàn & đặt mồi trước",
+    "address": "Lô 12 Hoàng Sa, Thọ Quang, Sơn Trà, Đà Nẵng",
+    "phone": "0905 678 910",
+    "zalo": "0905 678 910",
+    "btnCall": "Gọi giữ bàn",
+    "btnZalo": "Nhắn Zalo"
+  },
+  "footer": {
+    "brand": "Hải Sản Bờ Kè — Quán Nhậu Tự Do",
+    "copy": "© 2026 Hải Sản Bờ Kè"
+  }
+}

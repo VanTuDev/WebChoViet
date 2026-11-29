@@ -1,0 +1,120 @@
+{
+  "nav": {
+    "brand": "Quán Nhậu Đèn Dầu",
+    "tagline": "Cổ kính thời xưa",
+    "linkSpace": "Không gian",
+    "linkSnacks": "Mồi & Rượu",
+    "linkMenu": "Thực đơn",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt bàn Zalo"
+  },
+  "hero": {
+    "badge": "Quán nhậu cổ kính • Nếp xưa phố cũ",
+    "title": "Quán Nhậu Đèn Dầu",
+    "subtitle": "Giữa lòng phố thị hối hả, giữ lại một góc sân gạch cũ, tường vôi vàng rêu phong, bàn gỗ mộc và ánh đèn dầu leo lắt ấm tình bằng hữu. Nâng chén rượu chum men lá, nhâm nhi mồi lửa than thơm lừng như những buổi tối thập niên xưa.",
+    "btnMenu": "Xem thực đơn xưa",
+    "btnCall": "Gọi giữ bàn ngay"
+  },
+  "info": [
+    { "label": "Giờ lên đèn", "value": "16:00 – 23:30 mỗi ngày" },
+    { "label": "Đặc sản tại quán", "value": "Rượu chum & Mồi lửa than" },
+    { "label": "Địa chỉ phố cũ", "value": "112 Phan Châu Trinh, Đà Nẵng" }
+  ],
+  "space": {
+    "label": "Không gian hoài niệm",
+    "title": "Ánh đèn dầu & Nếp nhà xưa",
+    "desc": "Quán được dựng từ bộ khung gỗ lim cũ, tường gạch trần quét vôi vàng phai màu năm tháng. Mỗi bàn nhậu đặt một chiếc đèn dầu đồng thau thắp lửa thật, tỏa hương dầu hỏa thoang thoảng gợi nhớ những đêm quây quần thời ông bà.",
+    "features": [
+      { "title": "Hơn 40 chiếc đèn dầu cổ", "desc": "Sưu tầm từ đèn bão treo hiên đến đèn đồng chân cao đặt giữa bàn nhậu." },
+      { "title": "Sân gạch thoáng đãng", "desc": "Bàn ghế gỗ thấp kê rộng rãi dưới tán khế già, mát mẻ và thoải mái nâng ly." },
+      { "title": "Nhạc xưa & Đồ gốm cũ", "desc": "Bát men rạn, đĩa lá chuối, radio cassette phát nhạc trữ tình vừa đủ nghe chuyện." }
+    ],
+    "photos": [
+      { "caption": "Sân hiên gỗ mộc lên đèn lúc chiều tà" },
+      { "caption": "Tủ gỗ trưng bày đèn dầu cổ & đồ gốm xưa" }
+    ]
+  },
+  "snacks": {
+    "label": "Hương vị truyền thống",
+    "title": "Mồi lửa than & Rượu chum đất",
+    "desc": "Món nhậu làm theo lối cũ: ướp gia vị mộc mạc, nướng trên bếp than hoa đỏ hồng và dọn lên đĩa gốm lót lá chuối tươi.",
+    "items": [
+      {
+        "name": "Mâm mồi lửa than dân dã",
+        "desc": "Gà đồi nướng lu da giòn, chân giò nấu giả cầy nồi đất dậy mùi riềng mẻ và đậu hũ rơm chấm mắm tôm đánh sủi bọt.",
+        "note": "Phục vụ nóng tại bàn",
+        "price": "Từ 65.000đ / món"
+      },
+      {
+        "name": "Rượu chum ủ men lá",
+        "desc": "Rượu gạo nếp cái hoa vàng ủ chum sành hạ thổ, rót ra chén gốm nhỏ uống êm dịu cùng thịt ba chỉ nướng xiên than hoa.",
+        "note": "Rượu nếp, rượu chuối hột, bia hơi",
+        "price": "Từ 90.000đ / bình"
+      }
+    ]
+  },
+  "menu": {
+    "label": "Bảng giá niêm yết",
+    "title": "Thực đơn Quán Nhậu Đèn Dầu",
+    "desc": "Giá bình dân như quán nhậu xưa, lên món nhanh và luôn giữ độ nóng trên bếp than nhỏ tại bàn.",
+    "currency": "VNĐ",
+    "groups": [
+      {
+        "title": "Mồi nhậu lửa than & Nồi đất",
+        "items": [
+          { "name": "Gà đồi nướng lu lá chanh", "desc": "Nguyên con chặt miếng, chấm muối ớt xanh", "price": "245.000đ" },
+          { "name": "Chân giò nấu giả cầy nồi đất", "desc": "Thui rơm vàng, nấu cùng riềng mẻ mắm tôm", "price": "155.000đ" },
+          { "name": "Ba chỉ xiên nướng than hoa", "desc": "Ướp mật mía, ngũ vị hương, ăn kèm rau rừng", "price": "115.000đ" },
+          { "name": "Đậu hũ rơm chiên giòn", "desc": "Vỏ giòn ruột béo, chấm mắm tôm hoặc nước tương ớt", "price": "65.000đ" },
+          { "name": "Lòng non xào dưa cải chua", "desc": "Dưa muối hũ sành giòn rụm, rắc tiêu sọ đập dập", "price": "120.000đ" },
+          { "name": "Lẩu cua đồng bắp bò xưa", "desc": "Nước dùng gạch cua thơm ngậy, ăn kèm bún & rau mồng tơi", "price": "260.000đ" }
+        ]
+      },
+      {
+        "title": "Rượu chum cổ truyền & Bia hơi",
+        "items": [
+          { "name": "Rượu nếp cái hoa vàng (bình 500ml)", "desc": "Hạ thổ chum sành 18 tháng, êm cổ không gắt", "price": "110.000đ" },
+          { "name": "Rượu chuối hột rừng ngâm lâu", "desc": "Màu cánh gián đậm đà, thơm ngọt hậu vị", "price": "95.000đ" },
+          { "name": "Rượu táo mèo Tây Bắc (bình sành)", "desc": "Vị chua chát nhẹ, rất hợp ăn kèm đồ nướng than", "price": "105.000đ" },
+          { "name": "Bia hơi vại thủy tinh 500ml", "desc": "Ủ lạnh sâu, bọt mịn uống theo kiểu phố cũ", "price": "25.000đ" },
+          { "name": "Bia chai truyền thống ướp xô đá", "desc": "Larue, Huda, Tiger mát lạnh phục vụ theo két", "price": "24.000đ" },
+          { "name": "Nước mơ ngâm đường phèn / Trà đá", "desc": "Giải nhiệt dịu nhẹ cho khách không uống cồn", "price": "28.000đ" }
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Cảm nhận thực tế",
+    "title": "Khách quen nói về Đèn Dầu",
+    "items": [
+      { "quote": "Bước vô quán thấy ánh đèn dầu vàng ấm với tường vôi cũ là ưng liền. Nhậu lai rai chân giò giả cầy với bình rượu nếp chum sành rất đúng điệu.", "name": "Anh Hoàng Minh", "stay": "Khách địa phương" },
+      { "quote": "Nhóm tụi mình 8 người ngồi góc sân hiên rất thoáng, nhạc xưa mở vừa đủ để anh em tâm sự. Gà nướng lu da giòn, giá cả niêm yết rõ ràng.", "name": "Chị Thu Thảo", "stay": "Họp mặt bạn cũ" },
+      { "quote": "Hiếm có quán nhậu nào giữ được nét cổ kính thật sự chứ không bị sến. Bát đĩa gốm cũ, đèn dầu thắp thật, ngồi uống bia hơi rất có không khí.", "name": "Anh Quốc Bảo", "stay": "Du khách Sài Gòn" }
+    ]
+  },
+  "map": {
+    "label": "Tìm đường đến quán",
+    "title": "112 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+    "desc": "Nằm ngay khu phố cũ trung tâm, có chỗ gửi xe máy và ô tô thuận tiện cho nhóm đông người.",
+    "cardTitle": "Chỉ đường Google Maps",
+    "cardSub": "Quán Nhậu Đèn Dầu • Hải Châu",
+    "openLabel": "Mở bản đồ",
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Giữ bàn trước",
+    "title": "Gọi hoặc nhắn Zalo giữ chỗ",
+    "desc": "Cuối tuần bàn sân hiên thường kín sớm từ 18:30. Nhắn trước để quán thắp sẵn đèn dầu và chuẩn bị mồi nóng.",
+    "btnCall": "Gọi đặt bàn",
+    "btnZalo": "Nhắn Zalo giữ bàn"
+  },
+  "contact": {
+    "address": "112 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+    "phone": "0905 246 810",
+    "zalo": "0905 246 810"
+  },
+  "footer": {
+    "brand": "Quán Nhậu Đèn Dầu"
+  }
+}

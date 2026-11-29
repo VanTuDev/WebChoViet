@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "brand": "Chay Tịnh Tâm",
+    "tagline": "Temple-gate vegetarian kitchen",
+    "linkGates": "Three gates",
+    "linkMenu": "Menu",
+    "linkFullMoon": "Full moon",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book on Zalo"
+  },
+  "hero": {
+    "badge": "Simple • Peaceful • Temple gate",
+    "title": "Tinh Tam Vegetarian",
+    "subtitle": "Tucked beside a quiet temple courtyard with curved tile roofs, early-blooming lotus ponds and gentle incense. Tinh Tam puts calm into every pure vegetarian tray made from fresh vegetables and mushrooms each day.",
+    "btnMenu": "See the vegetarian menu"
+  },
+  "info": [
+    { "label": "Opening hours", "value": "9:30 am – 9:00 pm daily" },
+    { "label": "Fully vegetarian kitchen", "value": "No MSG, no pungent spices" },
+    { "label": "Address", "value": "18 Le Loi, Hai Chau, Da Nang" }
+  ],
+  "gates": {
+    "label": "Temple-gate architecture",
+    "title": "Three peaceful gates at Tinh Tam",
+    "items": [
+      { "name": "Meditation Hall", "desc": "Gently carved ironwood pillars, light filtered through bamboo blinds and a faint scent of lotus." },
+      { "name": "Tea Porch", "desc": "Low tea tables on the temple porch — sip lotus-scented tea after a light vegetarian meal." },
+      { "name": "Pure Meal Tray", "desc": "Lotus-leaf rice, clay-pot braised mushrooms and crisp net spring rolls on celadon ceramics." }
+    ]
+  },
+  "menu": {
+    "label": "A light, simple menu",
+    "title": "Tinh Tam vegetarian menu",
+    "desc": "Made entirely from organic vegetables, house-made silken tofu and seasonal fresh mushrooms.",
+    "currency": "VND",
+    "groups": [
+      {
+        "title": "Temple-Gate Dishes",
+        "items": [
+          { "name": "Steamed lotus-leaf rice with lotus seeds", "desc": "Shiitake, green peas, nutty lotus seeds", "price": "65,000" },
+          { "name": "Clay-pot king oyster mushrooms with green pepper", "desc": "Rich clay-pot braise, served with steamed rice", "price": "75,000" },
+          { "name": "Lotus stem & banana blossom salad", "desc": "Sweet-sour tamarind vegan dressing, toasted sesame", "price": "68,000" },
+          { "name": "Steamed silken tofu with ginger soy", "desc": "Soft, delicate house-made tofu", "price": "55,000" }
+        ]
+      },
+      {
+        "title": "Mushroom Hot Pot & Herbal Tea",
+        "items": [
+          { "name": "Herbal mushroom hot pot (2–4 people)", "desc": "Red date & goji broth, 5 kinds of fresh mushrooms", "price": "220,000" },
+          { "name": "Family vegetarian tray (4 guests)", "desc": "5 traditional dishes + sour soup + lotus rice", "price": "320,000" },
+          { "name": "Traditional lotus-stamen tea", "desc": "Pure lotus fragrance, with candied ginger", "price": "45,000" },
+          { "name": "Warm lotus seed & pumpkin milk", "desc": "Lightly sweetened with rock sugar, naturally creamy", "price": "32,000" }
+        ]
+      }
+    ]
+  },
+  "fullMoon": {
+    "label": "1st & 15th of every lunar month",
+    "title": "Full-moon family vegetarian trays",
+    "desc": "On the 1st and 15th of the lunar month, Tinh Tam's kitchen prepares extra traditional vegetarian dishes as family trays, with free hot lotus tea for every table.",
+    "cta": "Book a full-moon tray",
+    "note": "Book 1 day ahead"
+  },
+  "reviews": {
+    "label": "In their words",
+    "title": "What our guests feel",
+    "items": [
+      { "quote": "Step through the wooden gate and your heart settles right away. Quiet space, soft meditation music, and the lotus-leaf rice and mushroom hot pot are so delicately sweet.", "name": "Ms. Dieu Hanh — Regular from Hai Chau" },
+      { "quote": "My family comes every full moon for the family vegetarian tray. Fresh food, not oily, and a pot of lotus tea afterwards feels so light.", "name": "Mr. Minh Tri — Da Nang family" }
+    ]
+  },
+  "map": {
+    "openLabel": "Open map",
+    "pinName": "Chay Tịnh Tâm",
+    "note": "5 min from Phap Lam Pagoda • Start of Le Loi Street",
+    "landmarks": ["18 Le Loi, Thach Thang", "Hai Chau, Da Nang"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Book ahead",
+    "title": "Reserve a quiet meditation room",
+    "desc": "On full-moon and 1st-day lunches we are often busy. Message us on Zalo or call ahead to hold a quiet table.",
+    "btnCall": "Call to book",
+    "btnZalo": "Message on Zalo"
+  },
+  "contact": {
+    "address": "18 Le Loi, Hai Chau, Da Nang",
+    "phone": "0905 338 108",
+    "zalo": "0905 338 108"
+  },
+  "footer": {
+    "brand": "Chay Tịnh Tâm"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "brand": "Bếp Lửa Phố Núi",
+    "linkGrill": "Charcoal grill",
+    "linkMenu": "Menu",
+    "linkCombo": "Combos",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book on Zalo"
+  },
+  "hero": {
+    "eyebrow": "Highland grill house • Grilled chicken & pork",
+    "title": "Mountain Town Fire Kitchen",
+    "subtitle": "In the cool highland air, gather around a glowing charcoal grill, tear into clay-pot roasted hill chicken fragrant with lime leaves and crackling-skin black pork.",
+    "btnMenu": "See the grill menu"
+  },
+  "pillars": [
+    { "title": "Clay-pot roasted hill chicken", "desc": "Served with bamboo-tube rice" },
+    { "title": "Crispy grilled black pork", "desc": "Marinated with mac khen pepper & wild honey" },
+    { "title": "28 Dong Da, Highland Town", "desc": "Open 3:30 pm – 11:00 pm" }
+  ],
+  "signature": [
+    {
+      "label": "Signature dish 01",
+      "name": "Clay-Pot Roasted Hill Chicken",
+      "desc": "Free-range chicken marinated with lemongrass, chili, lime leaves and wild honey, roasted in a clay jar so the meat stays juicy and the skin turns golden and crisp.",
+      "note": "With 2 bamboo-tube rice",
+      "price": "VND 265,000"
+    },
+    {
+      "label": "Signature dish 02",
+      "name": "Crispy Grilled Black Pork",
+      "desc": "Lean pork belly from highland pigs, skin blistered crisp over charcoal, wrapped in wild leaves and dipped in numbing chẩm chéo chili salt.",
+      "note": "Large plate for 3–4",
+      "price": "VND 195,000"
+    }
+  ],
+  "menu": {
+    "label": "Highland charcoal grill",
+    "title": "Our menu",
+    "desc": "Grilled right in the pine garden, served piping hot in the cool mountain air.",
+    "groups": [
+      {
+        "title": "Grilled Chicken & Bamboo Rice",
+        "items": [
+          { "name": "Clay-pot roasted hill chicken", "price": "VND 265,000" },
+          { "name": "Green peppercorn grilled chicken", "price": "VND 145,000" },
+          { "name": "Bamboo-tube rice with sesame salt", "price": "VND 35,000" }
+        ]
+      },
+      {
+        "title": "Grilled Pork & Charcoal Skewers",
+        "items": [
+          { "name": "Crispy-skin grilled black pork", "price": "VND 195,000" },
+          { "name": "Lemongrass pork belly skewers", "price": "VND 135,000" },
+          { "name": "Wild-honey grilled rack of ribs", "price": "VND 210,000" }
+        ]
+      },
+      {
+        "title": "Highland Hot Pots",
+        "items": [
+          { "name": "Chicken hot pot with lá é basil", "price": "VND 270,000" },
+          { "name": "Beef & taro hot pot", "price": "VND 290,000" },
+          { "name": "Boiled wild greens with kho quẹt dip", "price": "VND 75,000" }
+        ]
+      },
+      {
+        "title": "Rice Wine & Drinks",
+        "items": [
+          { "name": "Central Highlands jar rice wine", "price": "VND 280,000" },
+          { "name": "Warm táo mèo apple wine (jug)", "price": "VND 110,000" },
+          { "name": "Iced beer / Hot artichoke tea", "price": "VND 28,000" }
+        ]
+      }
+    ]
+  },
+  "combo": {
+    "night": {
+      "label": "Every weekend night",
+      "title": "Bonfire & Acoustic Music",
+      "desc": "From 7 pm to 10 pm, Friday to Sunday, we light a big bonfire in the pine yard so guests can warm up and enjoy gentle acoustic music.",
+      "note": "Free reservations"
+    },
+    "items": [
+      {
+        "tag": "Combo for 4 – 6",
+        "price": "VND 780,000",
+        "name": "Highland Chicken & Black Pork Feast",
+        "desc": "1 Clay-pot chicken + 3 bamboo-tube rice + 1 Crispy black pork + 1 Lá é chicken hot pot + 1 Jug of apple wine.",
+        "cta": "Order this feast"
+      },
+      {
+        "tag": "Combo for 8 – 12",
+        "price": "VND 1,520,000",
+        "name": "Pine Forest Charcoal Banquet",
+        "desc": "2 Clay-pot chickens + 6 bamboo-tube rice + 2 Crispy black pork + 2 Beef & taro hot pots + 1 Jar of rice wine (4L).",
+        "cta": "Hold a group table"
+      }
+    ]
+  },
+  "gallery": {
+    "label": "At the restaurant",
+    "title": "Fire, pine hills & grill platters",
+    "desc": "From the wooden porch over misty pines to the bonfire, the lá é chicken hot pot and warm jars of rice wine.",
+    "items": [
+      { "caption": "Wooden porch over the pine hills at sunset" },
+      { "caption": "Gathering by the bonfire on a chilly evening" },
+      { "caption": "Jar rice wine served with grilled ribs" },
+      { "caption": "Lá é chicken hot pot simmering over charcoal" }
+    ]
+  },
+  "reviews": {
+    "label": "Guest reviews",
+    "score": "4.9",
+    "scoreSuffix": "/ 5.0 stars",
+    "desc": "Over 320 reviews from guests who came for dinner in the cool highland air.",
+    "items": [
+      {
+        "quote": "Sitting by the charcoal on a cold night, tearing clay-pot chicken by hand with sticky bamboo rice — perfect. The crispy black pork with chili salt is addictive.",
+        "name": "Duc Anh — Traveller from Hanoi"
+      },
+      {
+        "quote": "Spacious, with a bonfire to keep warm and acoustic music on weekends — so chill. Our group of 10 pre-ordered a combo and the food was hot the moment we arrived.",
+        "name": "Thanh Truc — Friends from Da Lat"
+      }
+    ]
+  },
+  "map": {
+    "openLabel": "Open map",
+    "pinName": "Bếp Lửa Phố Núi",
+    "landmarks": ["Dong Da pine hill", "5 min to Xuan Huong Lake"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Book ahead",
+    "title": "Save a seat by the fire",
+    "desc": "Clay-pot chicken and roast pork take 35 minutes to prepare. Message us on Zalo or call ahead so the fire is ready when you arrive.",
+    "btnCall": "Call now",
+    "btnZalo": "Message on Zalo"
+  },
+  "contact": {
+    "address": "28 Dong Da, Ward 3, Da Lat",
+    "phone": "0905 774 919",
+    "zalo": "0905 774 919"
+  },
+  "footer": {
+    "brand": "Bếp Lửa Phố Núi"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "brand": "Quán Ơ Hay",
+    "linkGarden": "Sân vườn",
+    "linkMenu": "Thực đơn",
+    "linkCombo": "Combo & Nhạc",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt bàn Zalo"
+  },
+  "hero": {
+    "badge": "Sân vườn đèn vàng",
+    "hours": "16:30 – 23:30",
+    "title": "Quán Ơ Hay",
+    "subtitle": "Khoảng vườn xanh mát giăng kín hàng trăm dây đèn vàng ấm áp giữa phố biển Đà Nẵng. Ngồi dưới tán cây nghe gió thổi, nâng ly bia lạnh cùng bạn bè bên bàn gỗ dài và bếp nướng than hồng.",
+    "btnZalo": "Nhắn Zalo giữ bàn",
+    "btnMenu": "Xem thực đơn",
+    "cardTitle": "Sân vườn mở",
+    "cardDesc": "Thoáng gió, nhiều đèn vàng, hợp tiệc nhóm"
+  },
+  "garden": {
+    "label": "Khám phá từng góc vườn",
+    "title": "Nhiều đèn vàng, nhiều khoảng xanh",
+    "desc": "Mỗi khu bàn được bố trí dưới một mảng cây riêng, kết nối bằng lối đi lát đá và hàng trăm bóng đèn dây ấm áp.",
+    "wide": [
+      { "caption": "Lối vào sân vườn lúc lên đèn", "tag": "Khu cổng chính" },
+      { "caption": "Bàn dài tụ họp cho hội bạn 10–30 khách", "tag": "Sân trung tâm" }
+    ],
+    "cards": [
+      { "title": "Giàn gỗ & Quầy bar vườn", "desc": "Rót bia tươi lạnh sâu và pha chế cocktail tại chỗ." },
+      { "title": "Góc bàn nhỏ bên gốc cây", "desc": "Ánh đèn dây quấn thân cây dịu nhẹ cho nhóm 2–4 người." }
+    ],
+    "rain": {
+      "title": "Thoáng mát cả 4 mùa",
+      "desc": "Hệ thống mái kéo di động giúp cuộc vui không bị gián đoạn nếu trời bất chợt đổ mưa, vẫn giữ trọn không khí sân vườn mở.",
+      "cta": "Đặt khu bàn đẹp"
+    }
+  },
+  "menu": {
+    "label": "Bếp vườn & Quầy bia",
+    "title": "Thực đơn Quán Ơ Hay",
+    "priceNote": "Giá niêm yết (VNĐ)",
+    "groups": [
+      {
+        "title": "Món nướng bếp than",
+        "items": [
+          { "name": "Sườn non nướng mật ong", "desc": "Kèm bánh mì nướng bơ", "price": "185.000đ" },
+          { "name": "Bò nướng tảng sốt tiêu đen", "desc": "Thăn bò mềm, rau mầm", "price": "210.000đ" }
+        ]
+      },
+      {
+        "title": "Hải sản & Lẩu lai rai",
+        "items": [
+          { "name": "Mực ống chiên giòn xóc tỏi ớt", "desc": "Chấm tương ớt xí muội", "price": "145.000đ" },
+          { "name": "Nghêu hai cồi hấp sả ớt", "desc": "Nước dùng thanh ngọt", "price": "85.000đ" },
+          { "name": "Gỏi xoài tôm khô cá sặc", "desc": "Chua ngọt giòn sần sật", "price": "95.000đ" },
+          { "name": "Lẩu thái hải sản chua cay", "desc": "Tôm, mực, nghêu & rau", "price": "275.000đ" }
+        ]
+      },
+      {
+        "title": "Tháp bia & Cocktail vườn",
+        "items": [
+          { "name": "Tháp bia tươi 3 lít ướp đá", "desc": "Giữ lạnh lâu cho nhóm", "price": "265.000đ" },
+          { "name": "Bia thủ công cam sả", "desc": "Ly 330ml thơm dịu", "price": "55.000đ" },
+          { "name": "Bình Cocktail Chanh Dây 1L", "desc": "Nhẹ độ, mát lạnh", "price": "195.000đ" },
+          { "name": "Bia chai phổ thông xô đá", "desc": "Tiger, Larue, Huda", "price": "28.000đ" }
+        ]
+      }
+    ]
+  },
+  "combos": {
+    "label": "Đặt bàn theo nhóm",
+    "title": "Combo tiệc vườn & Sinh nhật",
+    "desc": "Chọn sẵn mâm món nóng và tháp bia để quán chuẩn bị bàn dài dưới tán cây đèn vàng trước khi bạn đến.",
+    "items": [
+      {
+        "tag": "4 – 6 khách",
+        "price": "690.000đ",
+        "name": "Mâm Lai Rai Nhẹ Nhàng",
+        "includes": ["Sườn non nướng mật ong", "Mực ống chiên xóc tỏi", "Gỏi xoài tôm khô & Nghêu hấp", "1 Tháp bia tươi 3 lít ướp đá"],
+        "cta": "Giữ combo này"
+      },
+      {
+        "tag": "8 – 12 khách",
+        "price": "1.390.000đ",
+        "name": "Mâm Hội Bạn Dưới Đèn Vàng",
+        "includes": ["2 Phần sườn nướng & Bò sốt tiêu", "Mực chiên tỏi ớt & Gỏi xoài", "2 Nồi lẩu thái hải sản chua cay", "2 Tháp bia tươi 3 lít ướp đá"],
+        "cta": "Đặt bàn nhóm ngay"
+      },
+      {
+        "tag": "15 – 25 khách",
+        "price": "2.650.000đ",
+        "name": "Tiệc Sinh Nhật & Liên Hoan",
+        "includes": ["Set 6 món nướng & hải sản đầy bàn", "3 Nồi lẩu thái hải sản lớn", "4 Tháp bia tươi hoặc Cocktail 1L", "Tặng trang trí bàn đèn nến sinh nhật"],
+        "cta": "Tư vấn tiệc qua Zalo"
+      }
+    ]
+  },
+  "events": [
+    {
+      "label": "Thứ 6 • Thứ 7 • Chủ Nhật",
+      "title": "Đêm nhạc Acoustic dưới vườn đèn vàng",
+      "desc": "Từ 19:30 đến 21:30 mỗi cuối tuần, ban nhạc mộc chơi guitar và hát những bản nhạc nhẹ nhàng vừa đủ nghe, không lấn át tiếng trò chuyện của bàn nhậu.",
+      "note": "Không phụ thu tiền nhạc",
+      "time": "19:30 – 21:30"
+    },
+    {
+      "label": "Giờ vàng mỗi ngày",
+      "title": "Happy Hour ngắm vườn lên đèn",
+      "desc": "Ghé quán sớm từ 16:30 đến 18:30 để chọn chỗ ngồi đẹp nhất dưới tán cây và nhận ưu đãi tặng thêm đĩa gỏi xoài khai vị khi gọi tháp bia tươi 3 lít.",
+      "note": "Áp dụng Thứ 2 – Thứ 5",
+      "time": "16:30 – 18:30"
+    }
+  ],
+  "reviews": {
+    "label": "Khách ghé Ơ Hay",
+    "featured": {
+      "quote": "Sân vườn nhiều cây xanh với dây đèn vàng siêu đẹp. Tối ngồi ngoài trời gió mát rượi, kêu tháp bia với sườn nướng mật ong rất vừa miệng.",
+      "name": "Bạn Minh Khang — Nhóm bạn cuối tuần"
+    },
+    "items": [
+      { "quote": "Quán thoáng nên không bị ám mùi khói hay ồn như quán kín. Ánh đèn vàng dịu chụp ảnh nhóm sinh nhật lên màu rất ấm áp.", "name": "Chị Ngọc Hân • Tiệc sinh nhật" },
+      { "quote": "Bia thủ công cam sả dễ uống, nhân viên lên món nhanh và nhiệt tình. Địa điểm quen mỗi lần anh em đồng nghiệp tan làm ghé qua.", "name": "Anh Tuấn Kiệt • Khách quen Sơn Trà" }
+    ]
+  },
+  "map": {
+    "label": "Bản đồ đường đi",
+    "title": "Bản đồ Google Maps",
+    "desc": "Nằm trên trục đường Nguyễn Văn Thoại hướng ra biển Mỹ Khê, rất dễ tìm cho cả khách địa phương lẫn bạn bè từ xa ghé Đà Nẵng.",
+    "places": [
+      { "title": "75 Nguyễn Văn Thoại, Sơn Trà", "desc": "Cách bãi biển Mỹ Khê 400m, gần ngã tư Hồ Nghinh" },
+      { "title": "Sân để xe rộng rãi", "desc": "Có bảo vệ trông xe máy và chỗ đỗ ô tô ngay trước cổng vườn" }
+    ],
+    "btnDirections": "Chỉ đường Google Maps",
+    "openLabel": "Mở bản đồ lớn",
+    "pinName": "Quán Ơ Hay",
+    "pinSub": "75 Nguyễn Văn Thoại",
+    "landmarks": ["Đường Nguyễn Văn Thoại", "Ngã tư Hồ Nghinh", "Biển Mỹ Khê (400m)"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Đến & Giữ bàn ngay",
+    "title": "75 Nguyễn Văn Thoại, Sơn Trà, Đà Nẵng",
+    "desc": "Mở cửa 16:30 – 23:30 hằng ngày • Sân để xe rộng rãi gần biển Mỹ Khê.",
+    "btnMap": "Mở Google Maps",
+    "btnZalo": "Nhắn Zalo giữ bàn"
+  },
+  "contact": {
+    "address": "75 Nguyễn Văn Thoại, Sơn Trà, Đà Nẵng",
+    "phone": "0905 889 626",
+    "zalo": "0905 889 626"
+  },
+  "footer": {
+    "brand": "Quán Ơ Hay"
+  }
+}

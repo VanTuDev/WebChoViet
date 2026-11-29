@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "brand": "Bếp Lửa Phố Núi",
+    "linkGrill": "Bếp than",
+    "linkMenu": "Thực đơn",
+    "linkCombo": "Combo",
+    "linkReviews": "Đánh giá",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt bàn Zalo"
+  },
+  "hero": {
+    "eyebrow": "Quán nướng phố núi • Gà nướng & Heo nướng",
+    "title": "Bếp Lửa Phố Núi",
+    "subtitle": "Trong cái se lạnh phố núi, ngồi quây quần bên bếp than hoa đỏ rực, xé miếng gà đồi nướng lu thơm lá chanh và thịt heo tộc da giòn rụm.",
+    "btnMenu": "Xem thực đơn nướng"
+  },
+  "pillars": [
+    { "title": "Gà đồi nướng lu", "desc": "Ăn kèm cơm lam ống nứa" },
+    { "title": "Heo tộc nướng giòn", "desc": "Ướp mắc khén & mật rừng" },
+    { "title": "28 Đống Đa, Phố Núi", "desc": "Mở cửa 15:30 – 23:00" }
+  ],
+  "signature": [
+    {
+      "label": "Món đinh số 01",
+      "name": "Gà Đồi Nướng Lu",
+      "desc": "Gà thả vườn ướp sả ớt, lá chanh và mật ong rừng, quay trong lu đất giữ thịt ngọt mọng bên trong, lớp da vàng ruộm giòn tan bên ngoài.",
+      "note": "Kèm 2 ống cơm lam",
+      "price": "265.000đ"
+    },
+    {
+      "label": "Món đinh số 02",
+      "name": "Heo Tộc Nướng Giòn",
+      "desc": "Thịt ba rọi heo bản ít mỡ, da nổ giòn rụm trên vỉ than hoa, ăn cuốn lá mơ, rau rừng và chấm chẩm chéo cay tê đầu lưỡi.",
+      "note": "Đĩa lớn cho 3–4 người",
+      "price": "195.000đ"
+    }
+  ],
+  "menu": {
+    "label": "Bếp than phố núi",
+    "title": "Thực đơn quán",
+    "desc": "Nướng trực tiếp tại sân vườn thông, giữ trọn độ nóng hổi giữa tiết trời se lạnh.",
+    "groups": [
+      {
+        "title": "Gà Nướng & Cơm Lam",
+        "items": [
+          { "name": "Gà đồi nướng lu", "price": "265.000đ" },
+          { "name": "Gà nướng tiêu xanh", "price": "145.000đ" },
+          { "name": "Cơm lam ống nứa muối vừng", "price": "35.000đ" }
+        ]
+      },
+      {
+        "title": "Heo Nướng & Xiên Than",
+        "items": [
+          { "name": "Heo tộc nướng da giòn", "price": "195.000đ" },
+          { "name": "Ba chỉ rừng xiên nướng sả", "price": "135.000đ" },
+          { "name": "Sườn tảng nướng mật rừng", "price": "210.000đ" }
+        ]
+      },
+      {
+        "title": "Lẩu Nóng Phố Núi",
+        "items": [
+          { "name": "Lẩu gà lá é đặc sản", "price": "270.000đ" },
+          { "name": "Lẩu bò ba toa khoai môn", "price": "290.000đ" },
+          { "name": "Rau rừng luộc chấm kho quẹt", "price": "75.000đ" }
+        ]
+      },
+      {
+        "title": "Rượu Cần & Đồ Uống",
+        "items": [
+          { "name": "Rượu cần Tây Nguyên", "price": "280.000đ" },
+          { "name": "Rượu táo mèo ấm (bình)", "price": "110.000đ" },
+          { "name": "Bia ướp lạnh / Trà atiso nóng", "price": "28.000đ" }
+        ]
+      }
+    ]
+  },
+  "combo": {
+    "night": {
+      "label": "Mỗi tối cuối tuần",
+      "title": "Đốt lửa & Nhạc mộc",
+      "desc": "Từ 19:00 đến 22:00 Thứ 6 – Chủ Nhật, quán nhóm bếp lửa lớn ngoài sân thông để thực khách sưởi ấm và nghe acoustic nhẹ nhàng.",
+      "note": "Đặt chỗ trước miễn phí"
+    },
+    "items": [
+      {
+        "tag": "Combo 4 – 6 khách",
+        "price": "780.000đ",
+        "name": "Mâm Gà Nướng & Heo Tộc Phố Núi",
+        "desc": "1 Gà đồi nướng lu + 3 ống cơm lam + 1 Đĩa heo tộc da giòn + 1 Lẩu gà lá é + 1 Bình rượu táo mèo.",
+        "cta": "Đặt mâm này"
+      },
+      {
+        "tag": "Combo 8 – 12 khách",
+        "price": "1.520.000đ",
+        "name": "Đại Tiệc Bếp Than Rừng Thông",
+        "desc": "2 Gà đồi nướng lu + 6 ống cơm lam + 2 Đĩa heo tộc da giòn + 2 Nồi lẩu bò ba toa + 1 Chum rượu cần 4L.",
+        "cta": "Giữ bàn nhóm"
+      }
+    ]
+  },
+  "gallery": {
+    "label": "Hình ảnh tại quán",
+    "title": "Bếp lửa, đồi thông & Mâm nướng",
+    "desc": "Từ hiên gỗ nhìn ra rừng thông sương xuống đến bếp lửa trại, nồi lẩu gà lá é và chum rượu cần ấm nồng.",
+    "items": [
+      { "caption": "Hiên gỗ ngoài trời ngắm đồi thông lúc hoàng hôn" },
+      { "caption": "Quây quần bên bếp lửa trại giữa tiết trời se lạnh" },
+      { "caption": "Chum rượu cần ủ men lá dùng kèm sườn tảng nướng" },
+      { "caption": "Lẩu gà lá é sôi lăn tăn trên bếp than hồng" }
+    ]
+  },
+  "reviews": {
+    "label": "Đánh giá thực khách",
+    "score": "4.9",
+    "scoreSuffix": "/ 5.0 sao",
+    "desc": "Hơn 320 lượt đánh giá từ thực khách ghé ăn tối giữa không khí se lạnh phố núi.",
+    "items": [
+      {
+        "quote": "Trời lạnh mà ngồi cạnh bếp than ăn gà nướng lu xé tay với cơm lam dẻo thơm thì đúng bài. Da heo tộc giòn rụm chấm chẩm chéo rất cuốn.",
+        "name": "Anh Đức Anh — Du khách Hà Nội"
+      },
+      {
+        "quote": "Quán rộng, có bếp lửa sưởi ấm và nhạc acoustic cuối tuần rất chill. Nhóm mình 10 người đặt combo sẵn, tới nơi là có mồi nóng ngay.",
+        "name": "Chị Thanh Trúc — Nhóm bạn Đà Lạt"
+      }
+    ]
+  },
+  "map": {
+    "openLabel": "Mở bản đồ",
+    "pinName": "Bếp Lửa Phố Núi",
+    "landmarks": ["Đồi Thông Đống Đa", "Cách Hồ Xuân Hương 5 phút"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Đặt bàn trước",
+    "title": "Giữ chỗ bên bếp lửa",
+    "desc": "Gà nướng lu và heo tộc quay mất 35 phút chuẩn bị. Nhắn trước qua Zalo hoặc gọi điện để quán lên lửa sẵn khi bạn tới.",
+    "btnCall": "Gọi ngay",
+    "btnZalo": "Nhắn Zalo giữ bàn"
+  },
+  "contact": {
+    "address": "28 Đống Đa, Phường 3, Đà Lạt",
+    "phone": "0905 774 919",
+    "zalo": "0905 774 919"
+  },
+  "footer": {
+    "brand": "Bếp Lửa Phố Núi"
+  }
+}

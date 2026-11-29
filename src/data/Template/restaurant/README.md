@@ -14,15 +14,22 @@ quán ăn đặc sản vùng miền, fast food, food court.
 
 ## Templates hiện có
 
-| ID | Tên | Giá | Đặc điểm nổi bật |
-|----|-----|-----|-------------------|
-| `restaurant-1` | Phố Ẩm Thực | Miễn phí | Tông nâu gỗ ấm cúng, hero fullscreen overlay, menu 6 món dạng card |
-| `restaurant-2` | Bếp Việt Premium | 399,000đ | Corporate hiện đại, menu bento, đánh giá glassmorphism, 4 ngôn ngữ Việt/Anh/Trung/Hàn |
-| `restaurant-3` | Sizzling Hearth | Miễn phí | Quán lẩu cao cấp, tông đỏ ấm, menu lẩu signature, không gian riêng tư |
-| `restaurant-4` | Siam Street Food | 299,000đ | Ẩm thực đường phố Thái, không khí neon Bangkok, menu bento |
-| `restaurant-5` | Golden Lotus Dining | Miễn phí | Fine dining Thái Lan thanh lịch, menu bento, thanh toán Visa/MC |
-| `restaurant-6` | Siam Teak House | 299,000đ | Nội thất gỗ Teak chạm khắc, món signature, đội ngũ đầu bếp |
-| `restaurant-7` | Crimson Sushi | Miễn phí | Sushi Nhật Bản tối giản, tông crimson & charcoal, menu bento sashimi |
+Giá bán KHÔNG ghi ở đây — giá template nằm trên DB (Admin → Templates).
+
+| ID | Tên | Đặc điểm nổi bật |
+|----|-----|-------------------|
+| `restaurant-1` | Phố Ẩm Thực | Tông nâu gỗ ấm cúng, hero fullscreen overlay, menu 6 món dạng card |
+| `restaurant-2` | Bếp Việt Premium | Corporate hiện đại, menu bento, đánh giá glassmorphism |
+| `restaurant-3` | Sizzling Hearth | Quán lẩu cao cấp, tông đỏ ấm, menu lẩu signature, không gian riêng tư |
+| `restaurant-4` | Siam Street Food | Ẩm thực đường phố Thái, không khí neon Bangkok, menu bento |
+| `restaurant-5` | Golden Lotus Dining | Fine dining Thái Lan thanh lịch, menu bento |
+| `restaurant-6` | Siam Teak House | Nội thất gỗ Teak chạm khắc, món signature, đội ngũ đầu bếp |
+| `restaurant-7` | Crimson Sushi | Sushi Nhật Bản tối giản, tông crimson & charcoal, menu bento sashimi |
+| `restaurant-8` | Bếp Lửa Phố Núi | Quán nướng phố núi: món đinh so le ảnh/chữ, bảng menu than 4 nhóm, combo nhóm, đêm lửa trại |
+| `restaurant-9` | Chay Tịnh Tâm | Cơm chay cửa thiền: bố cục đối xứng, 3 ảnh khung vòm tam quan, menu cuộn thư, mâm ngày Rằm |
+| `restaurant-10` | Hải Sản Bờ Kè | Quán nhậu hải sản: 3 thẻ nổi bật, bảng menu niêm yết + ảnh menu thật, sân vườn 1.200m² |
+| `restaurant-11` | Quán Ơ Hay | Sân vườn đèn vàng: header viên thuốc, bento góc vườn, combo tiệc, acoustic & happy hour |
+| `restaurant-12` | Quán Nhậu Đèn Dầu | Quán nhậu cổ kính: sân gạch tường vôi, bộ sưu tập đèn dầu, mồi lửa than & rượu chum |
 
 ---
 

@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "brand": "Quán Ơ Hay",
+    "linkGarden": "Garden",
+    "linkMenu": "Menu",
+    "linkCombo": "Combos & Music",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book on Zalo"
+  },
+  "hero": {
+    "badge": "Fairy-light garden",
+    "hours": "4:30 pm – 11:30 pm",
+    "title": "O Hay Garden",
+    "subtitle": "A leafy garden strung with hundreds of warm fairy lights in seaside Da Nang. Sit under the trees in the breeze and raise a cold beer with friends at long wooden tables by the charcoal grill.",
+    "btnZalo": "Message on Zalo to book",
+    "btnMenu": "See the menu",
+    "cardTitle": "Open-air garden",
+    "cardDesc": "Breezy, lots of warm lights, great for groups"
+  },
+  "garden": {
+    "label": "Explore every corner",
+    "title": "Plenty of warm lights, plenty of green",
+    "desc": "Each table area sits beneath its own patch of trees, linked by stone paths and hundreds of glowing string lights.",
+    "wide": [
+      { "caption": "The garden entrance as the lights come on", "tag": "Main gate" },
+      { "caption": "Long tables for groups of 10–30", "tag": "Central yard" }
+    ],
+    "cards": [
+      { "title": "Wooden pergola & garden bar", "desc": "Ice-cold draft beer and cocktails mixed on the spot." },
+      { "title": "Small tables by the trees", "desc": "Soft lights wrapped around tree trunks for groups of 2–4." }
+    ],
+    "rain": {
+      "title": "Comfortable in every season",
+      "desc": "A retractable roof keeps the party going if a sudden shower comes, while keeping the open-garden feel.",
+      "cta": "Book a great table"
+    }
+  },
+  "menu": {
+    "label": "Garden kitchen & beer bar",
+    "title": "O Hay menu",
+    "priceNote": "Listed prices (VND)",
+    "groups": [
+      {
+        "title": "Charcoal grill",
+        "items": [
+          { "name": "Honey-glazed baby back ribs", "desc": "With buttered toast", "price": "185,000" },
+          { "name": "Black-pepper grilled beef", "desc": "Tender tenderloin, microgreens", "price": "210,000" }
+        ]
+      },
+      {
+        "title": "Seafood & sharing hot pots",
+        "items": [
+          { "name": "Crispy squid tossed in garlic & chili", "desc": "With plum chili sauce", "price": "145,000" },
+          { "name": "Clams steamed with lemongrass & chili", "desc": "Light, sweet broth", "price": "85,000" },
+          { "name": "Green mango salad with dried shrimp", "desc": "Sweet, sour and crunchy", "price": "95,000" },
+          { "name": "Spicy-sour Thai seafood hot pot", "desc": "Prawns, squid, clams & greens", "price": "275,000" }
+        ]
+      },
+      {
+        "title": "Beer towers & garden cocktails",
+        "items": [
+          { "name": "3-litre draft beer tower on ice", "desc": "Stays cold for the whole group", "price": "265,000" },
+          { "name": "Orange-lemongrass craft beer", "desc": "330ml, light and fragrant", "price": "55,000" },
+          { "name": "Passion fruit cocktail jug (1L)", "desc": "Light and refreshing", "price": "195,000" },
+          { "name": "Bottled beer on ice", "desc": "Tiger, Larue, Huda", "price": "28,000" }
+        ]
+      }
+    ]
+  },
+  "combos": {
+    "label": "Group bookings",
+    "title": "Garden party & birthday combos",
+    "desc": "Pick your hot dishes and beer towers in advance so we can set up a long table under the lights before you arrive.",
+    "items": [
+      {
+        "tag": "4 – 6 guests",
+        "price": "VND 690,000",
+        "name": "Easy Sharing Spread",
+        "includes": ["Honey-glazed ribs", "Crispy garlic squid", "Mango salad & steamed clams", "1 × 3-litre draft beer tower"],
+        "cta": "Hold this combo"
+      },
+      {
+        "tag": "8 – 12 guests",
+        "price": "VND 1,390,000",
+        "name": "Friends Under the Lights",
+        "includes": ["2 × ribs & black-pepper beef", "Garlic-chili squid & mango salad", "2 × spicy-sour Thai seafood hot pots", "2 × 3-litre draft beer towers"],
+        "cta": "Book a group table"
+      },
+      {
+        "tag": "15 – 25 guests",
+        "price": "VND 2,650,000",
+        "name": "Birthday & Party Feast",
+        "includes": ["6-dish grill & seafood spread", "3 large Thai seafood hot pots", "4 beer towers or 1L cocktail jugs", "Free birthday candle table decor"],
+        "cta": "Plan a party on Zalo"
+      }
+    ]
+  },
+  "events": [
+    {
+      "label": "Friday • Saturday • Sunday",
+      "title": "Acoustic nights under the lights",
+      "desc": "From 7:30 to 9:30 pm every weekend, an acoustic band plays gentle songs just loud enough to enjoy, without drowning out table chatter.",
+      "note": "No music surcharge",
+      "time": "7:30 – 9:30 pm"
+    },
+    {
+      "label": "Golden hour daily",
+      "title": "Happy hour as the garden lights up",
+      "desc": "Come early from 4:30 to 6:30 pm to grab the best seats under the trees, and get a free mango salad starter with any 3-litre beer tower.",
+      "note": "Monday – Thursday",
+      "time": "4:30 – 6:30 pm"
+    }
+  ],
+  "reviews": {
+    "label": "Guests at O Hay",
+    "featured": {
+      "quote": "The garden is full of greenery with gorgeous warm fairy lights. Sitting outside on a breezy night with a beer tower and honey ribs was just right.",
+      "name": "Minh Khang — Weekend friends"
+    },
+    "items": [
+      { "quote": "It's open-air so no smoky smell or noise like enclosed places. The soft warm lights made our birthday group photos look so cosy.", "name": "Ngoc Han • Birthday party" },
+      { "quote": "The orange-lemongrass craft beer is easy to drink, staff are quick and friendly. Our go-to spot after work with colleagues.", "name": "Tuan Kiet • Son Tra regular" }
+    ]
+  },
+  "map": {
+    "label": "Getting here",
+    "title": "Google Maps",
+    "desc": "On Nguyen Van Thoai Street heading to My Khe Beach — easy to find for locals and visiting friends alike.",
+    "places": [
+      { "title": "75 Nguyen Van Thoai, Son Tra", "desc": "400m from My Khe Beach, near the Ho Nghinh intersection" },
+      { "title": "Spacious parking", "desc": "Guarded bike parking and car spaces right at the garden gate" }
+    ],
+    "btnDirections": "Directions on Google Maps",
+    "openLabel": "Open full map",
+    "pinName": "Quán Ơ Hay",
+    "pinSub": "75 Nguyen Van Thoai",
+    "landmarks": ["Nguyen Van Thoai St.", "Ho Nghinh intersection", "My Khe Beach (400m)"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Come by & book now",
+    "title": "75 Nguyen Van Thoai, Son Tra, Da Nang",
+    "desc": "Open 4:30 – 11:30 pm daily • Spacious parking near My Khe Beach.",
+    "btnMap": "Open Google Maps",
+    "btnZalo": "Message on Zalo"
+  },
+  "contact": {
+    "address": "75 Nguyen Van Thoai, Son Tra, Da Nang",
+    "phone": "0905 889 626",
+    "zalo": "0905 889 626"
+  },
+  "footer": {
+    "brand": "Quán Ơ Hay"
+  }
+}

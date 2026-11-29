@@ -1,0 +1,120 @@
+{
+  "nav": {
+    "brand": "Quán Nhậu Đèn Dầu",
+    "tagline": "Old-time vintage",
+    "linkSpace": "The space",
+    "linkSnacks": "Snacks & Wine",
+    "linkMenu": "Menu",
+    "linkReviews": "Reviews",
+    "linkMap": "Map",
+    "cta": "Book on Zalo"
+  },
+  "hero": {
+    "badge": "Vintage drinking house • Old-town charm",
+    "title": "Oil Lamp Tavern",
+    "subtitle": "In the middle of the busy city, we've kept a corner of old brick courtyard, mossy yellow lime walls, rustic wooden tables and flickering oil lamps that warm a friendship. Raise a cup of jar-aged rice wine and savour charcoal-grilled snacks like evenings decades ago.",
+    "btnMenu": "See the old-time menu",
+    "btnCall": "Call to book now"
+  },
+  "info": [
+    { "label": "Lamps lit", "value": "4:00 – 11:30 pm daily" },
+    { "label": "House specialties", "value": "Jar rice wine & charcoal snacks" },
+    { "label": "Old-town address", "value": "112 Phan Chau Trinh, Da Nang" }
+  ],
+  "space": {
+    "label": "A nostalgic space",
+    "title": "Oil lamps & an old family home",
+    "desc": "Built on an old ironwood frame with bare brick walls washed in faded yellow lime. Every table has a real brass oil lamp, its faint kerosene scent recalling family gatherings of our grandparents' time.",
+    "features": [
+      { "title": "40+ antique oil lamps", "desc": "From storm lanterns hanging on the porch to tall brass lamps in the middle of the tables." },
+      { "title": "Breezy brick courtyard", "desc": "Low wooden tables spaced generously under an old starfruit tree — cool and relaxed." },
+      { "title": "Old songs & vintage ceramics", "desc": "Crackle-glaze bowls, banana-leaf plates and a cassette radio playing ballads just loud enough." }
+    ],
+    "photos": [
+      { "caption": "The rustic wooden porch lit up at dusk" },
+      { "caption": "Wooden cabinet of antique oil lamps & old ceramics" }
+    ]
+  },
+  "snacks": {
+    "label": "Traditional flavours",
+    "title": "Charcoal snacks & clay-jar rice wine",
+    "desc": "Drinking dishes made the old way: simple marinades, grilled over glowing charcoal and served on ceramic plates lined with fresh banana leaves.",
+    "items": [
+      {
+        "name": "Rustic charcoal snack platter",
+        "desc": "Crispy-skin clay-pot roasted chicken, clay-pot pork knuckle stew with galangal and fermented rice, and fried straw tofu with frothy shrimp paste.",
+        "note": "Served hot at your table",
+        "price": "From VND 65,000 / dish"
+      },
+      {
+        "name": "Leaf-yeast jar rice wine",
+        "desc": "Golden sticky-rice wine aged in buried clay jars, poured into small ceramic cups — smooth with charcoal-grilled pork belly skewers.",
+        "note": "Sticky rice wine, banana wine, draft beer",
+        "price": "From VND 90,000 / jug"
+      }
+    ]
+  },
+  "menu": {
+    "label": "Listed prices",
+    "title": "Oil Lamp Tavern menu",
+    "desc": "Everyday prices like the old taverns, fast service, and dishes kept hot on a little charcoal stove at your table.",
+    "currency": "VND",
+    "groups": [
+      {
+        "title": "Charcoal snacks & Clay pots",
+        "items": [
+          { "name": "Clay-pot roasted chicken with lime leaves", "desc": "Whole bird chopped, with green chili salt", "price": "245,000" },
+          { "name": "Clay-pot pork knuckle \"giả cầy\" stew", "desc": "Straw-singed skin, galangal, fermented rice & shrimp paste", "price": "155,000" },
+          { "name": "Charcoal-grilled pork belly skewers", "desc": "Molasses & five-spice, with wild greens", "price": "115,000" },
+          { "name": "Crispy fried straw tofu", "desc": "Crisp outside, creamy inside, shrimp paste or chili soy", "price": "65,000" },
+          { "name": "Stir-fried pork intestines with pickled greens", "desc": "Crunchy jar pickles, cracked black pepper", "price": "120,000" },
+          { "name": "Old-style field crab & beef shank hot pot", "desc": "Rich crab-roe broth with vermicelli & Malabar spinach", "price": "260,000" }
+        ]
+      },
+      {
+        "title": "Traditional jar wine & Draft beer",
+        "items": [
+          { "name": "Golden sticky-rice wine (500ml jug)", "desc": "Buried in clay jars 18 months, smooth, never harsh", "price": "110,000" },
+          { "name": "Aged wild seeded-banana wine", "desc": "Deep amber colour, sweet aroma finish", "price": "95,000" },
+          { "name": "Northwest táo mèo apple wine (clay jug)", "desc": "Lightly tart, great with charcoal grills", "price": "105,000" },
+          { "name": "Draft beer in a 500ml glass mug", "desc": "Ice-cold with fine foam, old-town style", "price": "25,000" },
+          { "name": "Classic bottled beer on ice", "desc": "Larue, Huda, Tiger served by the crate", "price": "24,000" },
+          { "name": "Rock-sugar apricot drink / Iced tea", "desc": "Gentle refreshment for non-drinkers", "price": "28,000" }
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Real impressions",
+    "title": "Regulars on Oil Lamp Tavern",
+    "items": [
+      { "quote": "The warm oil-lamp glow and old lime walls won me over the moment I walked in. Pork knuckle stew with a jug of clay-jar rice wine is spot on.", "name": "Hoang Minh", "stay": "Local guest" },
+      { "quote": "Our group of 8 sat in an airy corner of the porch, old songs at just the right volume to catch up. Crispy clay-pot chicken and clearly listed prices.", "name": "Thu Thao", "stay": "Old friends reunion" },
+      { "quote": "Rare to find a tavern that keeps a truly vintage feel without being cheesy. Old ceramics, real oil lamps, and draft beer with real atmosphere.", "name": "Quoc Bao", "stay": "Visitor from Saigon" }
+    ]
+  },
+  "map": {
+    "label": "Finding us",
+    "title": "112 Phan Chau Trinh, Hai Chau, Da Nang",
+    "desc": "Right in the central old quarter, with convenient bike and car parking for large groups.",
+    "cardTitle": "Directions on Google Maps",
+    "cardSub": "Quán Nhậu Đèn Dầu • Hai Chau",
+    "openLabel": "Open map",
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Book ahead",
+    "title": "Call or message on Zalo to hold a seat",
+    "desc": "Porch tables fill up early from 6:30 pm on weekends. Message us first so we can light your lamp and get the snacks ready.",
+    "btnCall": "Call to book",
+    "btnZalo": "Message on Zalo"
+  },
+  "contact": {
+    "address": "112 Phan Chau Trinh, Hai Chau, Da Nang",
+    "phone": "0905 246 810",
+    "zalo": "0905 246 810"
+  },
+  "footer": {
+    "brand": "Quán Nhậu Đèn Dầu"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "brand": "Chay Tịnh Tâm",
+    "tagline": "Cơm chay cửa thiền",
+    "linkGates": "Tam quan",
+    "linkMenu": "Thực đơn",
+    "linkFullMoon": "Ngày rằm",
+    "linkReviews": "Cảm nhận",
+    "linkMap": "Bản đồ",
+    "cta": "Đặt bàn Zalo"
+  },
+  "hero": {
+    "badge": "Thanh đạm • An yên • Cửa thiền",
+    "title": "Chay Tịnh Tâm",
+    "subtitle": "Nép mình bên sân chùa tĩnh lặng với mái ngói cong, hồ sen nở sớm và hương trầm dịu nhẹ. Tịnh Tâm gửi trọn sự bình an vào từng mâm cơm chay thuần khiết từ rau củ và nấm tươi mỗi ngày.",
+    "btnMenu": "Xem thực đơn chay"
+  },
+  "info": [
+    { "label": "Giờ đón khách", "value": "09:30 – 21:00 hằng ngày" },
+    { "label": "Bếp thuần chay", "value": "Không bột ngọt, không ngũ tân" },
+    { "label": "Địa chỉ", "value": "18 Lê Lợi, Hải Châu, Đà Nẵng" }
+  ],
+  "gates": {
+    "label": "Kiến trúc cửa thiền",
+    "title": "Tam quan an nhiên tại Tịnh Tâm",
+    "items": [
+      { "name": "Gian Thiền Đường", "desc": "Cột gỗ lim chạm khắc nhẹ nhàng, ánh sáng lọc qua mành tre và hương sen thoang thoảng." },
+      { "name": "Hiên Trà Đạo", "desc": "Bàn trà thấp bên hiên chùa, nhấp ngụm trà ướp nhị sen sau bữa cơm chay thanh đạm." },
+      { "name": "Mâm Cơm Tịnh", "desc": "Cơm gói lá sen, nấm kho tộ, chả giò rế giòn thanh trình bày trên gốm men ngọc." }
+    ]
+  },
+  "menu": {
+    "label": "Thực đơn thanh đạm",
+    "title": "Thực đơn Chay Tịnh Tâm",
+    "desc": "Chế biến hoàn toàn từ rau củ hữu cơ, đậu hũ non tự làm và nấm tươi theo mùa.",
+    "currency": "VNĐ",
+    "groups": [
+      {
+        "title": "Món Chay Cửa Thiền",
+        "items": [
+          { "name": "Cơm hấp lá sen hạt sen", "desc": "Nấm đông cô, đậu hà lan, hạt sen bùi", "price": "65.000đ" },
+          { "name": "Nấm đùi gà kho tộ tiêu xanh", "desc": "Kho niêu đất đậm đà ăn kèm cơm trắng", "price": "75.000đ" },
+          { "name": "Gỏi ngó sen hoa chuối", "desc": "Nước mắm chay me chua ngọt, mè rang", "price": "68.000đ" },
+          { "name": "Đậu hũ non hấp tương gừng", "desc": "Đậu hũ nhà làm mềm mịn thanh vị", "price": "55.000đ" }
+        ]
+      },
+      {
+        "title": "Lẩu Nấm & Trà Thảo Mộc",
+        "items": [
+          { "name": "Lẩu nấm thảo mộc (2–4 người)", "desc": "Nước dùng táo đỏ kỷ tử, 5 loại nấm tươi", "price": "220.000đ" },
+          { "name": "Mâm cơm chay gia đình (4 khách)", "desc": "5 món truyền thống + canh chua + cơm sen", "price": "320.000đ" },
+          { "name": "Ấm trà ướp nhị sen cổ truyền", "desc": "Hương sen thanh khiết, kèm mứt gừng", "price": "45.000đ" },
+          { "name": "Sữa hạt sen bí đỏ nấu ấm", "desc": "Ít đường phèn, béo nhẹ tự nhiên", "price": "32.000đ" }
+        ]
+      }
+    ]
+  },
+  "fullMoon": {
+    "label": "Mùng 1 & Ngày Rằm hằng tháng",
+    "title": "Mâm chay sum vầy ngày Rằm",
+    "desc": "Vào ngày Mùng 1 và Rằm Âm lịch, bếp Tịnh Tâm chuẩn bị thêm các món chay truyền thống theo mâm gia đình và tặng miễn phí trà sen nóng cho mọi bàn khách.",
+    "cta": "Đặt mâm ngày Rằm",
+    "note": "Nên đặt trước 1 ngày"
+  },
+  "reviews": {
+    "label": "Lời chia sẻ",
+    "title": "Cảm nhận của thực khách",
+    "items": [
+      { "quote": "Bước qua cổng gỗ là thấy lòng dịu lại ngay. Không gian yên tĩnh, nhạc thiền nhẹ nhàng, cơm hấp lá sen và lẩu nấm rất thanh ngọt.", "name": "Cô Diệu Hạnh — Khách quen Hải Châu" },
+      { "quote": "Cả nhà mình tháng nào ngày Rằm cũng ghé ăn mâm chay gia đình. Đồ ăn tươi, không dầu mỡ nhiều, uống thêm ấm trà sen rất nhẹ bụng.", "name": "Anh Minh Trí — Gia đình Đà Nẵng" }
+    ]
+  },
+  "map": {
+    "openLabel": "Mở bản đồ",
+    "pinName": "Chay Tịnh Tâm",
+    "note": "Cách Chùa Pháp Lâm 5 phút • Đầu đường Lê Lợi",
+    "landmarks": ["18 Lê Lợi, Thạch Thang", "Hải Châu, Đà Nẵng"],
+    "mapUrl": ""
+  },
+  "booking": {
+    "label": "Đặt bàn trước",
+    "title": "Giữ chỗ gian thiền yên tĩnh",
+    "desc": "Vào ngày Rằm và Mùng 1 quán thường đông khách dùng bữa trưa. Nhắn Zalo hoặc gọi trước để giữ bàn yên tĩnh.",
+    "btnCall": "Gọi đặt bàn",
+    "btnZalo": "Nhắn Zalo giữ bàn"
+  },
+  "contact": {
+    "address": "18 Lê Lợi, Hải Châu, Đà Nẵng",
+    "phone": "0905 338 108",
+    "zalo": "0905 338 108"
+  },
+  "footer": {
+    "brand": "Chay Tịnh Tâm"
+  }
+}

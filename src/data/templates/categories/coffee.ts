@@ -255,8 +255,6 @@ export const COFFEE_TEMPLATES: TemplateDefinition[] = [
     name: 'Garden Sanctuary',
     description: 'Trải nghiệm không gian sân vườn yên tĩnh ngay giữa lòng thành phố, nơi mỗi tách cà phê là một hành trình tìm về sự tĩnh lặng.',
     category: 'coffee',
-    
-    
     tags: ["COFFEE","Thực Đơn","Bản Đồ","Đánh Giá"],
     imageUrl: img_Coffe7_card,
     component: lazy(() => import('../../Template/coffee/Coffe-7/index')),
