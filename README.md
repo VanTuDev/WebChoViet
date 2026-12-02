@@ -2,7 +2,7 @@
 
 Frontend của **vngoweb** (vngoweb.com) — nền tảng SaaS giúp doanh nghiệp nhỏ tại Việt Nam và quốc tế tạo website chuyên nghiệp trong vài phút, không cần biết lập trình.
 
-Người phát triển: **Nguyễn Văn Tú** — Đại học FPT Đà Nẵng · SĐT 0347 868 656 · hotro@vngoweb.com
+Người phát triển: **Nguyễn Văn Tú** — Đại học FPT Đà Nẵng · SĐT 0347 868 656 · contact@vngoweb.com
 
 ---
 
