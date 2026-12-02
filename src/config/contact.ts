@@ -2,7 +2,12 @@
 
 export const CONTACT_PHONE = '0347 868 656';
 export const CONTACT_PHONE_RAW = '0347868656';
-export const CONTACT_EMAIL = 'Vantu.software@gmail.com';
+/** Email chính thức theo tên miền (hộp thư Hostinger) — cũng là địa chỉ gửi mail giao dịch của backend */
+export const CONTACT_EMAIL = 'contact@vngoweb.com';
+/** Email phụ (Gmail cá nhân người sáng lập) — hiển thị kèm email chính */
+export const CONTACT_EMAIL_SECONDARY = 'vantu.software@gmail.com';
+/** Cả 2 email theo thứ tự ưu tiên — dùng khi cần render danh sách liên hệ */
+export const CONTACT_EMAILS = [CONTACT_EMAIL, CONTACT_EMAIL_SECONDARY] as const;
 export const DOMAIN = 'vngoweb.com';
 export const BRAND_NAME = 'VNGOWEB';
 export const FOUNDER_NAME = 'Nguyễn Văn Tú';

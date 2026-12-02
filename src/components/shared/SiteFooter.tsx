@@ -3,7 +3,7 @@ import { Phone, Mail, Globe, MessageCircle, Facebook } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '../../config/routes';
 import {
-  CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAIL, DOMAIN, BRAND_NAME, FOUNDER_NAME,
+  CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAILS, DOMAIN, BRAND_NAME, FOUNDER_NAME,
   SOCIAL_FACEBOOK, SOCIAL_TIKTOK,
 } from '../../config/contact';
 import Wordmark from './Wordmark';
@@ -158,15 +158,18 @@ export default function SiteFooter({ variant = 'app' }: SiteFooterProps) {
                 </span>
               </a>
 
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="flex items-center gap-2.5 text-sm text-slate-700 hover:text-primary-container transition-colors group"
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container/8 text-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shrink-0">
-                  <Mail className="h-3.5 w-3.5" />
-                </span>
-                <span className="font-medium">{CONTACT_EMAIL}</span>
-              </a>
+              {CONTACT_EMAILS.map(email => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="flex items-center gap-2.5 text-sm text-slate-700 hover:text-primary-container transition-colors group"
+                >
+                  <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container/8 text-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shrink-0">
+                    <Mail className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="font-medium break-all">{email}</span>
+                </a>
+              ))}
             </address>
 
             <SocialLinks className="pt-1" />

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAIL, FOUNDER_NAME } from '../../../config/contact';
+import { CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAILS, FOUNDER_NAME } from '../../../config/contact';
 
 interface PolicyLayoutProps {
   title: string;
@@ -25,7 +25,15 @@ export default function PolicyLayout({ title, updatedAt, intro, children }: Poli
         <footer className="rounded-2xl border border-gray-100 bg-gray-50/60 p-6 text-xs text-gray-500 leading-relaxed space-y-1">
           <p className="font-bold text-gray-700 text-sm mb-2">{t('policy.contactHeading')}</p>
           <address className="not-italic space-y-1">
-            <p>{t('policy.email')}: <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-container hover:underline">{CONTACT_EMAIL}</a></p>
+            <p>
+              {t('policy.email')}:{' '}
+              {CONTACT_EMAILS.map((email, i) => (
+                <span key={email}>
+                  {i > 0 && ' · '}
+                  <a href={`mailto:${email}`} className="text-primary-container hover:underline">{email}</a>
+                </span>
+              ))}
+            </p>
             <p>{t('policy.hotline')}: <a href={`tel:${CONTACT_PHONE_RAW}`} className="text-primary-container hover:underline">{CONTACT_PHONE}</a></p>
             <p>{t('policy.operatedByLine', { name: FOUNDER_NAME })}</p>
           </address>

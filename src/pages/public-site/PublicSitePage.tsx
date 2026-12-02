@@ -12,7 +12,7 @@ import type { SiteConfig, SiteLang } from '../../types';
 import { extractSeoFacts, buildLocalBusinessJsonLd, ogLocaleForLang } from '../../utils/seo';
 import { cloudinarySquareIcon } from '../../utils/cloudinaryIcon';
 import { getPublicSiteUrl } from '../../utils/tenant';
-import { DOMAIN } from '../../config/contact';
+import { DOMAIN, CONTACT_EMAIL } from '../../config/contact';
 import FloatingContactBar from '../../components/shared/FloatingContactBar';
 
 import { COMPONENT_MAP, ALL_TEMPLATES } from '../../data/templates/registry';
@@ -295,7 +295,7 @@ export default function PublicSitePage({ slug: tenantSlug }: { slug?: string } =
             
             <div className="pt-2 flex flex-col gap-2">
               <a
-                href="mailto:vantu.software@gmail.com?subject=Yeu cau mo khoa website VNGOWEB"
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Yêu cầu mở khoá website ${slug}`)}`}
                 className="w-full flex items-center justify-center gap-2 py-3 bg-linear-to-r from-orange-600 to-orange-600 hover:opacity-90 active:scale-95 text-white rounded-xl text-sm font-semibold shadow-md transition-all cursor-pointer"
               >
                 <Mail className="h-4 w-4" />

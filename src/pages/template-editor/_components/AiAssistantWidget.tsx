@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { sendAiAssistantMessage } from '../../../services/aiAssistantService';
 import type { AiChatTurn } from '../../../services/aiAssistantService';
-import { BUTTON_SIZE, PANEL_WIDTH, PANEL_HEIGHT } from './ai-assistant/constants';
+import { BUTTON_SIZE, BUTTON_LABEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT } from './ai-assistant/constants';
 import type { ChatMessage } from './ai-assistant/types';
 import FloatingButton from './ai-assistant/FloatingButton';
 import ChatPanel from './ai-assistant/ChatPanel';
@@ -27,14 +27,15 @@ export default function AiAssistantWidget({ shopName, schema, currentData, onApp
   const nextId = useRef(1);
 
   const buttonLeft = pos?.left ?? window.innerWidth - BUTTON_SIZE - 24;
-  const buttonTop = pos?.top ?? window.innerHeight - BUTTON_SIZE - 24;
+  const buttonTop = pos?.top ?? window.innerHeight - BUTTON_SIZE - BUTTON_LABEL_HEIGHT - 24;
 
-  // Panel bám theo nút, tự lật lên/xuống để không tràn ra ngoài màn hình
+  // Panel bám theo nút, tự lật lên/xuống để không tràn ra ngoài màn hình (khi lật xuống
+  // phải tránh cả nhãn tên bot nằm dưới nút)
   const panelLeft = Math.max(8, Math.min(buttonLeft, window.innerWidth - PANEL_WIDTH - 8));
   const panelTop =
     buttonTop - PANEL_HEIGHT - 8 > 8
       ? buttonTop - PANEL_HEIGHT - 8
-      : Math.min(buttonTop + BUTTON_SIZE + 8, window.innerHeight - PANEL_HEIGHT - 8);
+      : Math.min(buttonTop + BUTTON_SIZE + BUTTON_LABEL_HEIGHT + 8, window.innerHeight - PANEL_HEIGHT - 8);
 
   const handleSend = async () => {
     const message = input.trim();

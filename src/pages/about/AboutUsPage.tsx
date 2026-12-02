@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { ROUTES } from '../../config/routes';
 import {
-  BRAND_NAME, DOMAIN, CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAIL,
+  BRAND_NAME, DOMAIN, CONTACT_PHONE, CONTACT_PHONE_RAW, CONTACT_EMAIL, CONTACT_EMAILS,
   FOUNDER_NAME, FOUNDER_SCHOOL, FOUNDER_FACEBOOK, FOUNDER_ZALO,
 } from '../../config/contact';
 import { TEAM_MEMBERS, FOUNDER_PHOTO_ID, teamPhoto } from '../../config/team';
@@ -244,14 +244,19 @@ export default function AboutUsPage() {
               <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{t('contact.phoneLabel')}</span>
               <span className="text-sm font-bold text-gray-900">{CONTACT_PHONE}</span>
             </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="flex flex-col items-center gap-2 bg-white border border-gray-100 rounded-2xl p-5 hover:border-primary/40 hover:shadow-md transition-all"
-            >
+            <span className="flex flex-col items-center gap-2 bg-white border border-gray-100 rounded-2xl p-5 hover:border-primary/40 hover:shadow-md transition-all">
               <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
               <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{t('contact.emailLabel')}</span>
-              <span className="text-sm font-bold text-gray-900 break-all">{CONTACT_EMAIL}</span>
-            </a>
+              {CONTACT_EMAILS.map(email => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="text-sm font-bold text-gray-900 break-all text-center hover:text-primary transition-colors"
+                >
+                  {email}
+                </a>
+              ))}
+            </span>
             <span className="flex flex-col items-center gap-2 bg-white border border-gray-100 rounded-2xl p-5">
               <Globe className="h-5 w-5 text-primary" aria-hidden="true" />
               <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{t('contact.domainLabel')}</span>

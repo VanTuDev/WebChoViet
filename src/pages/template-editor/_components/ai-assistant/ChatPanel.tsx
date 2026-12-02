@@ -1,5 +1,5 @@
-import { Loader2, Send, Sparkles, X } from 'lucide-react';
-import { PANEL_WIDTH, PANEL_HEIGHT } from './constants';
+import { Loader2, Send, X } from 'lucide-react';
+import { PANEL_WIDTH, PANEL_HEIGHT, BOT_NAME, BOT_LOGO_SRC } from './constants';
 import type { ChatMessage } from './types';
 import MessageBubble from './MessageBubble';
 
@@ -25,20 +25,27 @@ export default function ChatPanel({
       className="fixed z-9997 flex flex-col bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden"
       style={{ left, top, width: PANEL_WIDTH, height: PANEL_HEIGHT }}
     >
-      <div className="flex items-center justify-between gap-2 px-4 py-3 bg-violet-600 text-white shrink-0">
-        <span className="flex items-center gap-1.5 text-sm font-bold">
-          <Sparkles className="w-4 h-4" /> Trợ lý nội dung AI
+      <header className="flex items-center justify-between gap-2 px-4 py-2.5 bg-violet-600 text-white shrink-0">
+        <span className="flex items-center gap-2.5 min-w-0">
+          <span className="flex w-9 h-9 shrink-0 items-center justify-center rounded-full bg-white">
+            <img src={BOT_LOGO_SRC} alt="" width={24} height={17} className="w-6 h-auto object-contain" />
+          </span>
+          <span className="flex flex-col min-w-0 leading-tight">
+            <strong className="text-sm font-bold truncate">{BOT_NAME}</strong>
+            <span className="text-[11px] text-violet-100">Trợ lý nội dung AI</span>
+          </span>
         </span>
-        <button onClick={onClose} className="p-1 rounded hover:bg-white/20 transition-colors">
+        <button onClick={onClose} aria-label="Đóng trợ lý AI" className="p-1 rounded hover:bg-white/20 transition-colors">
           <X className="w-4 h-4" />
         </button>
-      </div>
+      </header>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {messages.length === 0 && (
           <p className="text-xs text-gray-400 leading-relaxed">
-            Mô tả điều bạn muốn thay đổi, ví dụ: "Viết lại slogan cho sang trọng hơn" hoặc
-            "Thêm 1 món cà phê muối vào menu". Trợ lý sẽ đề xuất, bạn xem trước và bấm Áp dụng.
+            Xin chào, mình là {BOT_NAME}! Mô tả điều bạn muốn thay đổi, ví dụ: "Viết lại slogan cho
+            sang trọng hơn" hoặc "Thêm 1 món cà phê muối vào menu". Mình sẽ đề xuất, bạn xem trước
+            và bấm Áp dụng.
           </p>
         )}
         {messages.map(m => (
@@ -59,7 +66,7 @@ export default function ChatPanel({
           onKeyDown={e => {
             if (e.key === 'Enter') onSend();
           }}
-          placeholder="Nhắn cho trợ lý AI..."
+          placeholder={`Nhắn cho ${BOT_NAME}...`}
           disabled={loading}
           className="flex-1 text-xs text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:border-violet-400 transition-all disabled:opacity-60"
         />

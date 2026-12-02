@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import { Bot } from 'lucide-react';
-import { BUTTON_SIZE, DRAG_THRESHOLD } from './constants';
+import {
+  BUTTON_SIZE, BUTTON_LABEL_HEIGHT, BUTTON_LABEL_OVERHANG, DRAG_THRESHOLD, BOT_NAME, BOT_LOGO_SRC,
+} from './constants';
 
 interface Props {
   left: number;
@@ -27,8 +28,12 @@ export default function FloatingButton({ left, top, onDrag, onClick }: Props) {
     const dy = e.clientY - drag.startY;
     if (!drag.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
     drag.moved = true;
-    const newLeft = Math.max(4, Math.min(drag.baseLeft + dx, window.innerWidth - BUTTON_SIZE - 4));
-    const newTop = Math.max(4, Math.min(drag.baseTop + dy, window.innerHeight - BUTTON_SIZE - 4));
+    // Chừa chỗ cho nhãn tên bot nằm dưới nút (rộng hơn nút) để nhãn không bị kéo ra ngoài màn hình
+    const newLeft = Math.max(
+      4 + BUTTON_LABEL_OVERHANG,
+      Math.min(drag.baseLeft + dx, window.innerWidth - BUTTON_SIZE - BUTTON_LABEL_OVERHANG - 4),
+    );
+    const newTop = Math.max(4, Math.min(drag.baseTop + dy, window.innerHeight - BUTTON_SIZE - BUTTON_LABEL_HEIGHT - 4));
     onDrag({ left: newLeft, top: newTop });
   };
 
@@ -45,11 +50,24 @@ export default function FloatingButton({ left, top, onDrag, onClick }: Props) {
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      title="Trợ lý AI"
-      className="fixed z-9998 flex items-center justify-center rounded-full bg-violet-600 hover:bg-violet-700 text-white shadow-2xl transition-colors touch-none"
+      title={`${BOT_NAME} — Trợ lý AI`}
+      aria-label={`${BOT_NAME} — Trợ lý AI`}
+      className="group fixed z-9998 touch-none"
       style={{ left, top, width: BUTTON_SIZE, height: BUTTON_SIZE }}
     >
-      <Bot className="w-6 h-6" />
+      <span className="flex w-full h-full items-center justify-center rounded-full bg-white ring-2 ring-violet-500 shadow-2xl transition-transform group-hover:scale-105">
+        <img
+          src={BOT_LOGO_SRC}
+          alt=""
+          width={36}
+          height={26}
+          draggable={false}
+          className="w-9 h-auto object-contain pointer-events-none select-none"
+        />
+      </span>
+      <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold leading-tight text-white shadow-md pointer-events-none">
+        {BOT_NAME}
+      </span>
     </button>
   );
 }
