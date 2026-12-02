@@ -72,10 +72,12 @@ echo "XONG: frontend vngoweb.com giờ gọi $ORIGIN/api/v1"
 echo
 echo "Việc PHẢI làm tay tiếp theo:"
 if [ "$target" = "render" ]; then
-  echo "  1. PayOS (my.payos.vn) → Webhook Url = $RENDER_ORIGIN/api/v1/billing/webhook"
-  echo "  2. Render → Environment → CRON_ENABLED=true (Render giờ là production)"
-  echo "  3. Khi VPS sống lại: chạy 'bash $0 vps' rồi đảo ngược 2 bước trên."
+  echo "  Render → Environment, đặt 2 biến rồi Save (Render tự deploy lại):"
+  echo "    CRON_ENABLED=true"
+  echo "    PAYOS_WEBHOOK_URL=$RENDER_ORIGIN/api/v1/billing/webhook   (Render tự đăng ký webhook PayOS khi khởi động)"
+  echo "  Khi VPS sống lại: chạy 'bash $0 vps'."
 else
-  echo "  1. PayOS (my.payos.vn) → Webhook Url = $VPS_ORIGIN/api/v1/billing/webhook"
-  echo "  2. Render → Environment → CRON_ENABLED=false (Render quay về standby)"
+  echo "  Render → Environment: CRON_ENABLED=false và XOÁ biến PAYOS_WEBHOOK_URL (Render quay về standby)."
+  echo "  Webhook PayOS: VPS tự đăng ký lại mỗi lần khởi động. Nếu VPS không restart, chạy:"
+  echo "    ssh -p 24700 deploy@103.57.220.28 pm2 restart vngoweb-api"
 fi
