@@ -1,7 +1,7 @@
-// Cloudflare Pages Function — proxy /sitemaps/* sang backend Render.
+// Cloudflare Pages Function — proxy /sitemaps/* sang backend (VPS, api.vngoweb.com).
 // Xem giải thích lý do cần Function (thay vì _redirects) ở
 // functions/sitemap_index.xml.js.
-const BACKEND_ORIGIN = 'https://webchoviet-server.onrender.com';
+const BACKEND_ORIGIN = 'https://api.vngoweb.com';
 
 export async function onRequestGet({ params }) {
   const segments = Array.isArray(params.path) ? params.path : [params.path].filter(Boolean);
