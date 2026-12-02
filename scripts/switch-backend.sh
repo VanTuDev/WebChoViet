@@ -32,6 +32,7 @@ fi
 [ -n "$TOKEN" ] || { echo "Thiếu Cloudflare token (CF_API_TOKEN hoặc ~/.cloudflare-token)"; exit 1; }
 
 PY="$(command -v python3 || command -v python)"
+export PYTHONIOENCODING=utf-8   # Python trên Windows mặc định cp1252 → lỗi khi in tiếng Việt
 API="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects/$PROJECT"
 auth=(-H "Authorization: Bearer $TOKEN")
 
