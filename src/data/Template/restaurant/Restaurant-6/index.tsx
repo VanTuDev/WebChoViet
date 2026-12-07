@@ -1,5 +1,6 @@
 import { UtensilsCrossed, Leaf, Star, MapPin, Phone, Mail, CalendarClock, Soup, Flame, Fish, IceCreamCone } from 'lucide-react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, hasText, pickDishIcon, sampleIndexOf } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -45,6 +46,7 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
   const CHEFS = [IMG.chef_0, IMG.chef_1, IMG.chef_2];
+  const menuGroups = Array.isArray(t.menuSection.categories) ? t.menuSection.categories : [];
 
   return (
     <div className="bg-[#fbf9f1] text-[#1b1c17] font-sans antialiased">
@@ -148,25 +150,49 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
             <p data-field="menuSection.subtitle" className="text-[#42493e] text-base max-w-2xl mx-auto">{t.menuSection.subtitle}</p>
           </div>
 
-          {t.menuSection.categories.map((cat, ci) => {
-            const CatIcon = MENU_ICONS[ci] ?? Soup;
+          {/* Mỗi nhóm món: tiêu đề + danh sách món chia trang riêng (nhóm dài không đẩy cả trang dài vô tận) */}
+          {menuGroups.map((cat, ci) => {
+            // Nhóm mẫu giữ icon thiết kế gốc; nhóm chủ quán thêm/nhập từ ảnh menu → icon đoán theo tên nhóm
+            const s = sampleIndexOf(cat, ci);
+            const CatIcon = (s >= 0 ? MENU_ICONS[s] : undefined) ?? pickDishIcon(cat.title, Soup);
+            const groupItems = Array.isArray(cat.items) ? cat.items : [];
+            const base = `menuSection.categories.${ci}.items`;
             return (
-              <div key={ci} className={ci < t.menuSection.categories.length - 1 ? 'mb-14' : ''}>
+              <div key={ci} className={ci < menuGroups.length - 1 ? 'mb-14' : ''}>
                 <h3 className="text-xl font-semibold text-[#154212] mb-6 flex items-center gap-3">
                   <CatIcon aria-hidden className="w-6 h-6 text-[#446900]" />
                   <span data-field={`menuSection.categories.${ci}.title`}>{cat.title}</span>
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {cat.items.map((item, i) => (
-                    <div key={i} className="p-6 rounded-xl bg-[#f6f4ec] border border-[#72796e]/10 hover:shadow-md transition-all">
-                      <div className="flex justify-between items-start gap-3 mb-2">
-                        <h4 data-field={`menuSection.categories.${ci}.items.${i}.name`} className="font-semibold text-[#1b1c17]">{item.name}</h4>
-                        <span data-field={`menuSection.categories.${ci}.items.${i}.price`} className="shrink-0 font-semibold text-[#8b5e3c]">{item.price}</span>
-                      </div>
-                      <p data-field={`menuSection.categories.${ci}.items.${i}.desc`} className="text-sm text-[#42493e] leading-relaxed">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
+                <MenuPager
+                  items={groupItems}
+                  pageSize={6}
+                  mobilePageSize={4}
+                  path={base}
+                  lang={activeLang}
+                  accent="#446900"
+                  renderPage={(page, start) => (
+                    <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      {page.map((item, n) => {
+                        const i = start + n;
+                        return (
+                          <li key={i}>
+                            <article className="h-full p-6 rounded-xl bg-[#f6f4ec] border border-[#72796e]/10 hover:shadow-md transition-all">
+                              <div className="flex justify-between items-start gap-3 mb-2">
+                                <h4 data-field={`${base}.${i}.name`} className="font-semibold text-[#1b1c17]">{item.name}</h4>
+                                {hasText(item.price) && (
+                                  <span data-field={`${base}.${i}.price`} className="shrink-0 font-semibold text-[#8b5e3c]">{item.price}</span>
+                                )}
+                              </div>
+                              {hasText(item.desc) && (
+                                <p data-field={`${base}.${i}.desc`} className="text-sm text-[#42493e] leading-relaxed">{item.desc}</p>
+                              )}
+                            </article>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                />
               </div>
             );
           })}

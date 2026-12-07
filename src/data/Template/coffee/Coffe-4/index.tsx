@@ -7,7 +7,11 @@ import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import { useTemplateLang } from '../../_shared/LanguageSwitcher';
+import { Coffee } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import {
+  MenuPager, MenuPhoto, createMenuImageResolver, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText,
+} from '../../_shared/menu';
 import imgHero from './images/hero.png';
 import imgMap from './images/map.png';
 import imgMenu1 from './images/menu1.png';
@@ -48,6 +52,9 @@ const IMGS = {
   map: imgMap,
 };
 
+/** Ảnh món — key ảnh theo vị trí "menuSection_items_<i>" là quy ước cũ của template */
+const MENU_IMAGES = { path: 'menuSection.items', defaults: IMGS.menu } as const;
+
 export default function Coffe4({ lang: propLang = 'vi' }: Props) {
   // Ngôn ngữ đổi qua LanguageSwitcher chung của PublicSitePage (truyền xuống bằng prop lang),
   // không có switcher riêng trong template này.
@@ -55,6 +62,15 @@ export default function Coffe4({ lang: propLang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[lang] as Record<string, unknown>, customData) as typeof viJson;
   const [activeTab, setActiveTab] = useState<TabKey>('signature');
+  const [catTab, setCatTab] = useState(0);
+  const resolveImg = createMenuImageResolver(images);
+  const menuLabels = getMenuLabels(lang);
+  const allItems = Array.isArray(t.menuSection.items) ? t.menuSection.items : [];
+  const categories = deriveCategories(allItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(allItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const visibleItems = visible;
+  const visibleIndexes = visible.map(v => v.index);
 
   return (
     <div className="text-[#191c1e] font-inter bg-[#f7f9fb]">
@@ -136,40 +152,77 @@ export default function Coffe4({ lang: propLang = 'vi' }: Props) {
             <h2 data-field="menuSection.sectionTitle" className="font-lexend text-[32px] leading-[1.3] font-semibold text-[#1B4332] mb-3">{t.menuSection.sectionTitle}</h2>
             <div className="w-24 h-1 bg-[#1B4332] mx-auto rounded-full" />
           </Reveal>
+          {/* Tab: mẫu gốc là tab trang trí (chỉ "Signature" có món). Khi món có nhóm thật (nhập từ ảnh
+              menu hoặc chủ quán điền "category") → tab lọc thật: Tất cả + từng nhóm. */}
           <Reveal variant="fade-up" delay={100} className="flex justify-center flex-wrap gap-6 mb-20">
-            {(Object.keys(t.menuSection.tabs) as TabKey[]).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-8 py-3 rounded-full text-sm font-medium transition-all shadow-sm ${activeTab === tab ? 'bg-[#1B4332] text-white' : 'bg-[#f7f9fb] text-[#424752]'}`}
-              >
-                {t.menuSection.tabs[tab]}
-              </button>
-            ))}
+            {realTabs
+              ? [menuLabels.all, ...categories].map((label, ti) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={catTab === ti}
+                  onClick={() => setCatTab(ti)}
+                  className={`px-8 py-3 rounded-full text-sm font-medium transition-all shadow-sm cursor-pointer ${catTab === ti ? 'bg-[#1B4332] text-white' : 'bg-[#f7f9fb] text-[#424752]'}`}
+                >
+                  {label}
+                </button>
+              ))
+              : (Object.keys(t.menuSection.tabs) as TabKey[]).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={activeTab === tab}
+                  onClick={() => setActiveTab(tab)}
+                  data-field={`menuSection.tabs.${tab}`}
+                  className={`px-8 py-3 rounded-full text-sm font-medium transition-all shadow-sm cursor-pointer ${activeTab === tab ? 'bg-[#1B4332] text-white' : 'bg-[#f7f9fb] text-[#424752]'}`}
+                >
+                  {t.menuSection.tabs[tab]}
+                </button>
+              ))}
           </Reveal>
 
-          {activeTab === 'signature' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {(Array.isArray(t.menuSection.items) ? t.menuSection.items : []).map((item, i) => (
-                <Reveal key={i} variant="fade-up" delay={i * 70}>
-                <div className="flex gap-6 p-2 hover:bg-[#f7f9fb] transition-colors rounded-2xl group">
-                  <div className="w-32 h-32 flex-shrink-0 rounded-2xl overflow-hidden">
-                    <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src={images[`menuSection_items_${i}`] ?? IMGS.menu[i]} alt={item.name} loading="lazy" />
-                  </div>
-                  <div className="flex flex-col justify-center border-b border-[#c2c6d4] flex-grow pb-3">
-                    <div className="flex justify-between items-baseline mb-1">
-                      <h4 data-field={`menuSection.items.${i}.name`} className="font-lexend text-2xl font-semibold text-[#1B4332]">{item.name}</h4>
-                      <span data-field={`menuSection.items.${i}.price`} className="text-sm font-medium text-primary font-bold">{item.price}</span>
-                    </div>
-                    <p data-field={`menuSection.items.${i}.desc`} className="text-base leading-[1.6] text-[#424752]">{item.desc}</p>
-                  </div>
-                </div>
-                </Reveal>
-              ))}
-            </div>
+          {realTabs || activeTab === 'signature' ? (
+            <MenuPager
+              items={visibleItems}
+              pageSize={6}
+              mobilePageSize={4}
+              resetKey={realTabs ? catTab : activeTab}
+              path="menuSection.items"
+              sourceIndexes={visibleIndexes}
+              lang={lang}
+              accent="#1B4332"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  {page.map(({ item, index: i }, n) => (
+                    <Reveal as="li" key={i} variant="fade-up" delay={n * 70}>
+                      <article className="flex gap-6 p-2 hover:bg-[#f7f9fb] transition-colors rounded-2xl group">
+                        <div className="w-32 h-32 flex-shrink-0 rounded-2xl overflow-hidden">
+                          <MenuPhoto
+                            src={resolveImg(MENU_IMAGES, i, item)}
+                            alt={item.name}
+                            accent="#1B4332"
+                            fallbackIcon={Coffee}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          />
+                        </div>
+                        <div className="flex flex-col justify-center border-b border-[#c2c6d4] flex-grow min-w-0 pb-3">
+                          <div className="flex justify-between items-baseline gap-3 mb-1">
+                            <h4 data-field={`menuSection.items.${i}.name`} className="font-lexend text-2xl font-semibold text-[#1B4332]">{item.name}</h4>
+                            <span data-field={`menuSection.items.${i}.price`} className="text-sm font-medium text-primary font-bold whitespace-nowrap">{item.price}</span>
+                          </div>
+                          {hasText(item.desc) && (
+                            <p data-field={`menuSection.items.${i}.desc`} className="text-base leading-[1.6] text-[#424752]">{item.desc}</p>
+                          )}
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+            />
           ) : (
             <div className="text-center py-20 bg-[#f7f9fb] rounded-2xl border-2 border-dashed border-[#c2c6d4]">
-              <p className="text-base leading-[1.6] text-[#424752] italic">{t.menuSection.placeholder}</p>
+              <p data-field="menuSection.placeholder" className="text-base leading-[1.6] text-[#424752] italic">{t.menuSection.placeholder}</p>
             </div>
           )}
         </div>

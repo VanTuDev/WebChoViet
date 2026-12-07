@@ -88,6 +88,7 @@
     },
     "menus": {
       "projects": "내 프로젝트",
+      "bookings": "Mini ERP",
       "analytics": "성과 분석",
       "qrcodes": "QR 코드 관리",
       "settings": "시스템 설정",

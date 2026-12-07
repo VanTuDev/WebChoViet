@@ -1,5 +1,7 @@
 import { PlusCircle, ArrowRight, Quote, MapPin, Clock, Phone, Facebook, Instagram, ShoppingCart } from 'lucide-react';
+import { useState } from 'react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -46,6 +48,32 @@ export default function Coffe8({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+
+  // ── Thực đơn co giãn: 4 món đầu giữ bố cục bento gốc, phần còn lại chia trang bên dưới ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const bentoItems = visible.slice(0, 4);
+  const restItems = visible.slice(4);
+  const restIndexes = restItems.map(v => v.index);
+
+  function renderItemCard(item: (typeof menuItems)[number], i: number) {
+    return (
+      <article className="bg-white p-6 rounded-xl shadow-[0_10px_40px_-10px_rgba(141,163,153,0.25)] flex flex-col justify-between border border-[#c2c8c4]/30 h-full">
+        <div>
+          <h4 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#4e635a] mb-1">{item.name}</h4>
+          {hasText(item.desc) && <p data-field={`menu.items.${i}.desc`} className="text-[#424845] text-sm font-light">{item.desc}</p>}
+        </div>
+        <div className="flex justify-between items-center gap-3 mt-6">
+          <span data-field={`menu.items.${i}.price`} className="font-medium text-[#4e635a]">{item.price}</span>
+          <PlusCircle aria-hidden className="w-6 h-6 text-[#8da399] cursor-pointer shrink-0" />
+        </div>
+      </article>
+    );
+  }
 
   return (
     <div className="bg-[#f7faf7] text-[#181c1b] font-sans antialiased overflow-x-hidden">
@@ -102,21 +130,37 @@ export default function Coffe8({ lang = 'vi' }: Props) {
             <div className="w-16 h-1 bg-[#8da399] mx-auto mt-6 rounded-full" />
           </Reveal>
 
-          {/* Category tabs (decorative) */}
+          {/* Tab: mẫu gốc là tab trang trí; món có nhóm thật (nhập từ ảnh menu / điền "category") → tab lọc thật */}
           <Reveal variant="fade-up" delay={100} className="flex flex-wrap justify-center gap-3 mb-16">
-            {t.menu.tabs.map((tab, i) => (
-              <span
-                key={i}
-                data-field={`menu.tabs.${i}`}
-                className={
-                  i === 0
-                    ? 'px-6 py-2 rounded-full bg-[#4e635a] text-white text-sm font-medium cursor-default'
-                    : 'px-6 py-2 rounded-full bg-[#f1f4f1] text-[#424845] text-sm font-medium hover:bg-[#d1e8dd] transition-colors cursor-default'
-                }
-              >
-                {tab}
-              </span>
-            ))}
+            {realTabs
+              ? [menuLabels.all, ...categories].map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={catTab === i}
+                  onClick={() => setCatTab(i)}
+                  className={
+                    catTab === i
+                      ? 'px-6 py-2 rounded-full bg-[#4e635a] text-white text-sm font-medium cursor-pointer'
+                      : 'px-6 py-2 rounded-full bg-[#f1f4f1] text-[#424845] text-sm font-medium hover:bg-[#d1e8dd] transition-colors cursor-pointer'
+                  }
+                >
+                  {label}
+                </button>
+              ))
+              : t.menu.tabs.map((tab, i) => (
+                <span
+                  key={i}
+                  data-field={`menu.tabs.${i}`}
+                  className={
+                    i === 0
+                      ? 'px-6 py-2 rounded-full bg-[#4e635a] text-white text-sm font-medium cursor-default'
+                      : 'px-6 py-2 rounded-full bg-[#f1f4f1] text-[#424845] text-sm font-medium cursor-default'
+                  }
+                >
+                  {tab}
+                </span>
+              ))}
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -128,28 +172,47 @@ export default function Coffe8({ lang = 'vi' }: Props) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white">
-                <span data-field="menu.featured.badge" className="bg-[#d5e7de] text-[#586861] px-3 py-1 rounded-full text-xs font-semibold mb-3 inline-block">
-                  {t.menu.featured.badge}
-                </span>
+                {hasText(t.menu.featured.badge) && (
+                  <span data-field="menu.featured.badge" className="bg-[#d5e7de] text-[#586861] px-3 py-1 rounded-full text-xs font-semibold mb-3 inline-block">
+                    {t.menu.featured.badge}
+                  </span>
+                )}
                 <h3 data-field="menu.featured.name" className="text-2xl font-medium">{t.menu.featured.name}</h3>
-                <p data-field="menu.featured.desc" className="font-light opacity-80 max-w-md">{t.menu.featured.desc}</p>
+                {hasText(t.menu.featured.desc) && <p data-field="menu.featured.desc" className="font-light opacity-80 max-w-md">{t.menu.featured.desc}</p>}
               </div>
             </Reveal>
 
-            {/* Standard items */}
-            {t.menu.items.map((item, i) => (
-              <Reveal key={i} variant="fade-up" delay={120 + i * 100} className="bg-white p-6 rounded-xl shadow-[0_10px_40px_-10px_rgba(141,163,153,0.25)] flex flex-col justify-between border border-[#c2c8c4]/30">
-                <div>
-                  <h4 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#4e635a] mb-1">{item.name}</h4>
-                  <p data-field={`menu.items.${i}.desc`} className="text-[#424845] text-sm font-light">{item.desc}</p>
-                </div>
-                <div className="flex justify-between items-center mt-6">
-                  <span data-field={`menu.items.${i}.price`} className="font-medium text-[#4e635a]">{item.price}</span>
-                  <PlusCircle aria-hidden className="w-6 h-6 text-[#8da399] cursor-pointer" />
-                </div>
+            {/* 4 món đầu giữ đúng bố cục bento gốc */}
+            {bentoItems.map(({ item, index: i }, n) => (
+              <Reveal key={i} variant="fade-up" delay={120 + n * 100} className="h-full">
+                {renderItemCard(item, i)}
               </Reveal>
             ))}
           </div>
+
+          {/* Món còn lại (thực đơn đầy đủ) — chia trang/xem thêm theo cài đặt của site */}
+          {restItems.length > 0 && (
+            <MenuPager
+              className="mt-6"
+              items={restItems}
+              pageSize={6}
+              mobilePageSize={4}
+              resetKey={catTab}
+              path="menu.items"
+              sourceIndexes={restIndexes}
+              lang={activeLang}
+              accent="#4e635a"
+              renderPage={(page) => (
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {page.map(({ item, index: i }, n) => (
+                    <Reveal as="li" key={i} variant="fade-up" delay={(n % 3) * 100}>
+                      {renderItemCard(item, i)}
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+            />
+          )}
         </section>
 
         {/* Space / Gallery */}

@@ -11,6 +11,7 @@ import { TEMPLATE_SCREEN_BY_ID } from '../../../../utils/templateScreens';
 import { ROUTES } from '../../../../config/routes';
 import { useAppContext } from '../../../../store/AppContext';
 import { getPublicSiteUrl } from '../../../../utils/tenant';
+import VerificationStatusChip from '../../../../components/verification/VerificationStatusChip';
 
 interface Props {
   site: SiteConfig;
@@ -20,13 +21,15 @@ interface Props {
   /** Đang có ít nhất 1 website khác được chọn — click thường cũng chọn/bỏ chọn thay vì mở editor */
   selectMode?: boolean;
   onToggleSelect?: () => void;
+  /** Mở hộp thoại xác thực kinh doanh của website này */
+  onVerify?: () => void;
 }
 
 const LANG_LABELS: Record<string, string> = {
   vi: 'VI', en: 'EN', zh: 'ZH', ko: 'KO',
 };
 
-export default function SiteConfigCard({ site, onDelete, selected = false, selectMode = false, onToggleSelect }: Props) {
+export default function SiteConfigCard({ site, onDelete, selected = false, selectMode = false, onToggleSelect, onVerify }: Props) {
   const navigate = useNavigate();
   const { showSnackbar } = useAppContext();
   const template = ALL_TEMPLATES.find(t => t.id === site.templateId); // kể cả template category tạm ẩn
@@ -206,6 +209,11 @@ export default function SiteConfigCard({ site, onDelete, selected = false, selec
             </button>
           </span>
         </div>
+        {onVerify && (
+          <div className="pt-0.5">
+            <VerificationStatusChip status={site.verificationStatus ?? 'none'} onClick={onVerify} />
+          </div>
+        )}
       </div>
     </article>
   );

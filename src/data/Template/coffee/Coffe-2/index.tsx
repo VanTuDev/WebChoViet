@@ -3,7 +3,9 @@ import viJson from './i18n/vi.json';
 import enJson from './i18n/en.json';
 import zhJson from './i18n/zh.json';
 import koJson from './i18n/ko.json';
+import { Coffee } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver, getMenuLabels, hasText, useMenuPager } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -51,6 +53,14 @@ const AVATAR_IMGS = [
 const MAP_IMG = imgMapImg;
 const SPACE_IMG = imgSpaceImg;
 
+/** Ảnh món bán chạy — key ảnh theo vị trí "bestsellers_items_<i>" chính là quy ước cũ của template */
+const BESTSELLER_IMAGES = { path: 'bestsellers.items', defaults: BESTSELLER_IMGS } as const;
+
+/** Giá mẫu viết dạng "55.000" (template tự thêm "đ") — chủ quán gõ sẵn "55.000đ"/"55K" thì giữ nguyên */
+function withDong(price: string): string {
+  return /^[\d.,\s]+$/.test(price) ? `${price}đ` : price;
+}
+
 export default function Coffe2({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[lang] as Record<string, unknown>, customData) as typeof viJson;
@@ -63,7 +73,12 @@ export default function Coffe2({ lang = 'vi' }: Props) {
     sliderRef.current.scrollBy({ left: dir === 'next' ? w : -w, behavior: 'smooth' });
   }
 
-  const menuItems = t.menuSection.items[activeTab];
+  const menuItems = Array.isArray(t.menuSection.items[activeTab]) ? t.menuSection.items[activeTab] : [];
+  const bestsellerItems = Array.isArray(t.bestsellers.items) ? t.bestsellers.items : [];
+  const resolveImg = createMenuImageResolver(images);
+  const menuLabels = getMenuLabels(lang);
+  // Pager dựng ở ngoài để gắn vào 2 nút mũi tên có sẵn cạnh tiêu đề "Món bán chạy"
+  const bestPager = useMenuPager({ itemCount: bestsellerItems.length, pageSize: 3, mobilePageSize: 1, path: 'bestsellers.items' });
 
   return (
     <div className="bg-[#f7f9fb] text-[#191c1e] font-inter overflow-x-hidden">
@@ -135,34 +150,58 @@ export default function Coffe2({ lang = 'vi' }: Props) {
               <span data-field="bestsellers.badge" className="text-secondary text-sm font-medium uppercase tracking-widest">{t.bestsellers.badge}</span>
               <h2 data-field="bestsellers.title" className="font-lexend text-[32px] leading-[1.3] font-semibold mt-1">{t.bestsellers.title}</h2>
             </div>
-            <div className="flex gap-3">
-              <button className="p-3 rounded-full border border-[#c2c6d4] hover:bg-[#eceef0] transition-all cursor-pointer">
-                <span className="material-symbols-outlined">chevron_left</span>
-              </button>
-              <button className="p-3 rounded-full border border-[#c2c6d4] hover:bg-[#eceef0] transition-all cursor-pointer">
-                <span className="material-symbols-outlined">chevron_right</span>
-              </button>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {(Array.isArray(t.bestsellers.items) ? t.bestsellers.items : []).map((item, i) => (
-              <Reveal key={i} variant="fade-up" delay={i * 110}>
-              <div className="group relative overflow-hidden rounded-2xl p-6 hover:shadow-xl transition-all duration-500 h-full" style={glassCard}>
-                <div className="aspect-square overflow-hidden rounded-xl mb-6">
-                  <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={images[`bestsellers_items_${i}`] ?? BESTSELLER_IMGS[i]} alt={item.name} loading="lazy" />
-                </div>
-                <h3 data-field={`bestsellers.items.${i}.name`} className="font-lexend text-2xl font-semibold">{item.name}</h3>
-                <p data-field={`bestsellers.items.${i}.desc`} className="text-[#424752] mb-6 text-base">{item.desc}</p>
-                <div className="flex justify-between items-center">
-                  <span data-field={`bestsellers.items.${i}.price`} className="text-primary font-bold text-2xl">{item.price}</span>
-                  <button className="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
-                    <span className="material-symbols-outlined">add</span>
-                  </button>
-                </div>
+            {/* Nút trượt có sẵn trong thiết kế — giờ điều khiển carousel thật, chỉ hiện khi có nhiều trang */}
+            {bestPager.paged && (
+              <div className="flex gap-3">
+                <button type="button" onClick={bestPager.prev} disabled={!bestPager.canPrev} aria-label={menuLabels.prev} className="p-3 rounded-full border border-[#c2c6d4] hover:bg-[#eceef0] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                  <span className="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button type="button" onClick={bestPager.next} disabled={!bestPager.canNext} aria-label={menuLabels.next} className="p-3 rounded-full border border-[#c2c6d4] hover:bg-[#eceef0] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                  <span className="material-symbols-outlined">chevron_right</span>
+                </button>
               </div>
-              </Reveal>
-            ))}
-          </div>
+            )}
+          </Reveal>
+          <MenuPager
+            items={bestsellerItems}
+            pager={bestPager}
+            pageSize={3}
+            mobilePageSize={1}
+            path="bestsellers.items"
+            lang={lang}
+            accent="#003f87"
+            controls="none"
+            renderPage={(page, start) => (
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {page.map((item, n) => {
+                  const i = start + n;
+                  return (
+                    <Reveal as="li" key={i} variant="fade-up" delay={n * 110}>
+                      <article className="group relative overflow-hidden rounded-2xl p-6 hover:shadow-xl transition-all duration-500 h-full flex flex-col" style={glassCard}>
+                        <div className="aspect-square overflow-hidden rounded-xl mb-6">
+                          <MenuPhoto
+                            src={resolveImg(BESTSELLER_IMAGES, i, item)}
+                            alt={item.name}
+                            accent="#003f87"
+                            fallbackIcon={Coffee}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                          />
+                        </div>
+                        <h3 data-field={`bestsellers.items.${i}.name`} className="font-lexend text-2xl font-semibold">{item.name}</h3>
+                        {hasText(item.desc) && <p data-field={`bestsellers.items.${i}.desc`} className="text-[#424752] mb-6 text-base">{item.desc}</p>}
+                        <div className="flex justify-between items-center mt-auto">
+                          <span data-field={`bestsellers.items.${i}.price`} className="text-primary font-bold text-2xl">{item.price}</span>
+                          <button aria-label={item.name} className="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+                            <span className="material-symbols-outlined">add</span>
+                          </button>
+                        </div>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            )}
+          />
         </section>
 
         {/* Menu Tabs */}
@@ -185,25 +224,42 @@ export default function Coffe2({ lang = 'vi' }: Props) {
                 ))}
               </div>
             </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-6">
-              {(menuItems ?? []).map((item, i) => (
-                <Reveal key={i} variant="fade-up" delay={i * 60}>
-                <div className="flex justify-between items-center p-6 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 group">
-                  <div className="flex-1">
-                    <h4 className="font-bold text-2xl group-hover:text-primary transition-colors">{item.name}</h4>
-                    <p className="text-[#424752] text-base">{item.desc}</p>
-                  </div>
-                  <div className="flex items-center gap-6">
-                    <span className="font-bold text-primary">{item.price}đ</span>
-                    <div className="w-px h-8 bg-[#c2c6d4]" />
-                    <button className="w-8 h-8 rounded-full border border-[#c2c6d4] flex items-center justify-center hover:bg-secondary hover:text-white transition-all cursor-pointer">
-                      <span className="material-symbols-outlined text-[18px]">add</span>
-                    </button>
-                  </div>
-                </div>
-                </Reveal>
-              ))}
-            </div>
+            <MenuPager
+              items={menuItems}
+              pageSize={8}
+              mobilePageSize={6}
+              resetKey={activeTab}
+              path={`menuSection.items.${activeTab}`}
+              lang={lang}
+              accent="#003f87"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-6">
+                  {page.map((item, n) => {
+                    const i = start + n;
+                    const field = `menuSection.items.${activeTab}.${i}`;
+                    return (
+                      <Reveal as="li" key={`${activeTab}-${i}`} variant="fade-up" delay={n * 60}>
+                        <div className="flex justify-between items-center gap-4 p-6 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 group">
+                          <div className="flex-1 min-w-0">
+                            <h4 data-field={`${field}.name`} className="font-bold text-2xl group-hover:text-primary transition-colors">{item.name}</h4>
+                            {hasText(item.desc) && <p data-field={`${field}.desc`} className="text-[#424752] text-base">{item.desc}</p>}
+                          </div>
+                          <div className="flex items-center gap-6 shrink-0">
+                            {hasText(item.price) && (
+                              <span data-field={`${field}.price`} className="font-bold text-primary whitespace-nowrap">{withDong(item.price)}</span>
+                            )}
+                            <div className="w-px h-8 bg-[#c2c6d4]" />
+                            <button aria-label={item.name} className="w-8 h-8 rounded-full border border-[#c2c6d4] flex items-center justify-center hover:bg-secondary hover:text-white transition-all cursor-pointer">
+                              <span className="material-symbols-outlined text-[18px]">add</span>
+                            </button>
+                          </div>
+                        </div>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

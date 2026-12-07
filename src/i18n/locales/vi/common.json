@@ -93,6 +93,7 @@
     },
     "menus": {
       "projects": "Dự án của tôi",
+      "bookings": "Mini ERP",
       "analytics": "Phân tích hiệu quả",
       "qrcodes": "Quản lý Mã QR",
       "settings": "Cài đặt hệ thống",

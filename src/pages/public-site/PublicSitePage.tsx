@@ -1,9 +1,9 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ShieldAlert, Mail, ArrowLeft, Coffee, SearchX, Globe as GlobeIcon, Download } from 'lucide-react';
+import { ShieldAlert, Mail, ArrowLeft, SearchX, Globe as GlobeIcon, Download } from 'lucide-react';
 import { getSiteConfigBySlug } from '../../services/siteConfigService';
-import { TemplateCustomProvider } from '../../context/TemplateCustomContext';
+import { TemplateCustomProvider, readSiteSettings } from '../../context/TemplateCustomContext';
 import { useAnalyticsTracker } from '../../hooks/useAnalyticsTracker';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 import { sendLog } from '../../services/analyticsService';
@@ -14,6 +14,7 @@ import { cloudinarySquareIcon } from '../../utils/cloudinaryIcon';
 import { getPublicSiteUrl } from '../../utils/tenant';
 import { DOMAIN, CONTACT_EMAIL } from '../../config/contact';
 import FloatingContactBar from '../../components/shared/FloatingContactBar';
+import SiteTrustBadge from '../../components/shared/SiteTrustBadge';
 
 import { COMPONENT_MAP, ALL_TEMPLATES } from '../../data/templates/registry';
 
@@ -103,6 +104,10 @@ function TemplateSite({ config, isTenantHost }: { config: SiteConfig; isTenantHo
   const contextValue = {
     customData: (config.customData[activeLang] as Record<string, unknown>) ?? config.customData,
     images: config.images,
+    // Cài đặt hiển thị cấp site (vd cách hiện thực đơn dài: trượt trang / xem thêm / hiện tất cả)
+    settings: readSiteSettings(config.customData),
+    // Form trong template (đặt phòng...) gửi thật về chủ site này
+    site: { slug: config.slug, name: config.name, live: true },
   };
 
   const ogImage = Object.values(config.images || {})[0];
@@ -218,15 +223,15 @@ function TemplateSite({ config, isTenantHost }: { config: SiteConfig; isTenantHo
         </button>
       )}
 
-      {/* "Made with VNGOWEB" badge — trên tenant subdomain, "/" là gốc site khách nên
-          phải trỏ tuyệt đối về domain chính, không dùng path tương đối */}
-      <a
-        href={isTenantHost ? `https://${DOMAIN}/` : '/'}
-        className="fixed bottom-5 right-5 flex items-center gap-2 bg-white/95 backdrop-blur-sm shadow-lg border border-black/5 rounded-full pl-3 pr-4 py-2 text-xs font-semibold text-gray-600 hover:shadow-xl hover:text-gray-900 transition-all z-50"
-      >
-        <Coffee className="w-4 h-4 text-primary" />
-        <span>Made with <span className="font-bold text-primary">VNGOWEB</span></span>
-      </a>
+      {/* Huy hiệu "Đã xác thực / Chưa xác thực kinh doanh" (kiêm "tạo bởi VNGOWEB") + nút báo cáo "!" */}
+      <SiteTrustBadge
+        slug={config.slug}
+        siteName={config.name}
+        verified={config.verificationStatus === 'verified'}
+        verifiedAt={config.verifiedAt}
+        lang={activeLang}
+        isTenantHost={isTenantHost}
+      />
     </div>
   );
 }

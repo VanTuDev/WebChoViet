@@ -50,13 +50,19 @@
   "menu": {
     "title": "Thực đơn Đặc sắc",
     "subtitle": "Sự kết hợp tinh tế giữa nguyên liệu truyền thống và phong cách trình bày hiện đại.",
-    "filters": ["Tất cả", "Signature Lotus", "Seafood Elegance", "Organic Greens"],
+    "filters": [
+      "Tất cả",
+      "Signature Lotus",
+      "Seafood Elegance",
+      "Organic Greens"
+    ],
     "items": [
       {
         "name": "Cà Ri Vịt Hoàng Gia",
         "price": "450.000đ",
         "desc": "Vịt quay thảo mộc hầm trong nước cốt dừa béo ngậy, dứa thơm và cà chua bi hữu cơ.",
         "tag": "Organic",
+        "category": "",
         "spiceLevel": 2
       },
       {
@@ -64,6 +70,7 @@
         "price": "890.000đ",
         "desc": "Tôm sông khổng lồ nướng than hoa, dùng kèm nước sốt hải sản chanh ớt đặc trưng.",
         "tag": "Bán chạy",
+        "category": "",
         "spiceLevel": 1
       },
       {
@@ -71,6 +78,7 @@
         "price": "220.000đ",
         "desc": "Ngó sen tươi giòn quyện cùng tôm thịt và nước mắm chua ngọt thanh tao.",
         "tag": "Vegan Option",
+        "category": "",
         "spiceLevel": 0
       }
     ]
@@ -87,10 +95,18 @@
     "dateLabel": "Ngày đến",
     "guestsLabel": "Số khách",
     "guestOptions": [
-      { "label": "2 người" },
-      { "label": "4 người" },
-      { "label": "6 người" },
-      { "label": "Khác" }
+      {
+        "label": "2 người"
+      },
+      {
+        "label": "4 người"
+      },
+      {
+        "label": "6 người"
+      },
+      {
+        "label": "Khác"
+      }
     ],
     "noteLabel": "Yêu cầu đặc biệt",
     "notePlaceholder": "Ghi chú về dị ứng hoặc yêu cầu không gian...",
@@ -135,9 +151,19 @@
     "brand": "Siam Flavors",
     "desc": "Kiến tạo không gian ẩm thực Thái Lan cao cấp với sự trân trọng tuyệt đối dành cho nguyên liệu bản địa.",
     "exploreTitle": "Khám phá",
-    "exploreLinks": ["Thực đơn đặc sắc", "Đặt bàn riêng", "Không gian nhà hàng", "Dịch vụ sự kiện"],
+    "exploreLinks": [
+      "Thực đơn đặc sắc",
+      "Đặt bàn riêng",
+      "Không gian nhà hàng",
+      "Dịch vụ sự kiện"
+    ],
     "infoTitle": "Thông tin",
-    "infoLinks": ["Chính sách bảo mật", "Điều khoản dịch vụ", "Tuyển dụng", "Báo chí"],
+    "infoLinks": [
+      "Chính sách bảo mật",
+      "Điều khoản dịch vụ",
+      "Tuyển dụng",
+      "Báo chí"
+    ],
     "contactTitle": "Liên hệ",
     "address": "123 Phố Huế, Hai Bà Trưng, Hà Nội",
     "hours": "Giờ mở cửa: 10:00 - 22:30",

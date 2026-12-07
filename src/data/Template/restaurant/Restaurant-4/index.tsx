@@ -3,7 +3,9 @@ import {
   Star, MapPin, Clock, Phone, Facebook, Instagram, MessageCircle,
   UtensilsCrossed, Armchair, ShoppingCart, Map as MapIcon,
 } from 'lucide-react';
+import { useState } from 'react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -43,6 +45,15 @@ export default function Restaurant4({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+
+  // ── Thực đơn đầy đủ: tab lọc theo nhóm món thật (field "category") + chia trang ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const menuItems = Array.isArray(t.menuSection.items) ? t.menuSection.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const visibleIndexes = visible.map(v => v.index);
 
   return (
     <div className="bg-[#fff8f4] text-[#231a11] font-lexend antialiased">
@@ -113,13 +124,15 @@ export default function Restaurant4({ lang = 'vi' }: Props) {
                 <h2 data-field="menuSection.title" className="font-lexend text-3xl font-semibold text-[#231a11] mb-2">{t.menuSection.title}</h2>
                 <div className="h-1 w-24 bg-[#a63b00] rounded-full" />
               </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 w-full md:w-auto">
-                {t.menuSection.tabs.map((tab, ti) => (
-                  <button key={ti} className={`px-6 py-2 rounded-full font-bold whitespace-nowrap transition-all ${ti === 0 ? 'bg-[#ff5e00] text-white' : 'border border-[#887361]/20 text-[#554434] hover:border-[#a63b00]'}`}>
-                    {tab}
-                  </button>
-                ))}
-              </div>
+              {!realTabs && (
+                <div className="flex gap-3 overflow-x-auto pb-2 w-full md:w-auto">
+                  {t.menuSection.tabs.map((tab, ti) => (
+                    <span key={ti} data-field={`menuSection.tabs.${ti}`} className={`px-6 py-2 rounded-full font-bold whitespace-nowrap ${ti === 0 ? 'bg-[#ff5e00] text-white' : 'border border-[#887361]/20 text-[#554434]'}`}>
+                      {tab}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Featured + side bento */}
@@ -174,20 +187,57 @@ export default function Restaurant4({ lang = 'vi' }: Props) {
               </div>
             </div>
 
-            {/* Full menu items */}
-            <h3 data-field="menuSection.itemsTitle" className="font-lexend text-2xl font-semibold text-[#8a5100] mb-8">{t.menuSection.itemsTitle}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {t.menuSection.items.map((item, i) => (
-                <div key={i} className="p-6 rounded-2xl border border-[#dbc2ad] bg-white/60 hover:-translate-y-1 hover:shadow-lg transition-all">
-                  <span className="inline-block mb-2 px-2 py-0.5 rounded-full bg-[#f1dfd1] text-[10px] font-bold tracking-wide text-[#554434]">{item.category}</span>
-                  <div className="flex justify-between gap-2 mb-1">
-                    <h4 data-field={`menuSection.items.${i}.name`} className="text-sm font-bold text-[#231a11]">{item.name}</h4>
-                    <span data-field={`menuSection.items.${i}.price`} className="text-[#a63b00] font-bold shrink-0">{item.price}</span>
-                  </div>
-                  <p data-field={`menuSection.items.${i}.desc`} className="text-xs leading-relaxed text-[#554434]">{item.desc}</p>
+            {/* Full menu items — tab lọc theo nhóm món ngay trên danh sách, chia trang/xem thêm theo cài đặt site */}
+            <div id="menu-full" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 scroll-mt-24">
+              <h3 data-field="menuSection.itemsTitle" className="font-lexend text-2xl font-semibold text-[#8a5100]">{t.menuSection.itemsTitle}</h3>
+              {realTabs && (
+                <div className="flex gap-3 overflow-x-auto pb-2 w-full md:w-auto">
+                  {[menuLabels.all, ...categories].map((label, ti) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={catTab === ti}
+                      onClick={() => setCatTab(ti)}
+                      className={`px-6 py-2 rounded-full font-bold whitespace-nowrap transition-all cursor-pointer ${catTab === ti ? 'bg-[#ff5e00] text-white' : 'border border-[#887361]/20 text-[#554434] hover:border-[#a63b00]'}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
+            <MenuPager
+              items={visible}
+              pageSize={9}
+              mobilePageSize={6}
+              resetKey={catTab}
+              path="menuSection.items"
+              sourceIndexes={visibleIndexes}
+              lang={activeLang}
+              accent="#a63b00"
+              renderPage={(page) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {page.map(({ item, index: i }) => (
+                    <li key={i}>
+                      <article className="h-full p-6 rounded-2xl border border-[#dbc2ad] bg-white/60 hover:-translate-y-1 hover:shadow-lg transition-all">
+                        {hasText(item.category) && (
+                          <span data-field={`menuSection.items.${i}.category`} className="inline-block mb-2 px-2 py-0.5 rounded-full bg-[#f1dfd1] text-[10px] font-bold tracking-wide text-[#554434]">{item.category}</span>
+                        )}
+                        <div className="flex justify-between gap-2 mb-1">
+                          <h4 data-field={`menuSection.items.${i}.name`} className="text-sm font-bold text-[#231a11]">{item.name}</h4>
+                          {hasText(item.price) && (
+                            <span data-field={`menuSection.items.${i}.price`} className="text-[#a63b00] font-bold shrink-0">{item.price}</span>
+                          )}
+                        </div>
+                        {hasText(item.desc) && (
+                          <p data-field={`menuSection.items.${i}.desc`} className="text-xs leading-relaxed text-[#554434]">{item.desc}</p>
+                        )}
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

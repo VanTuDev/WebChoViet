@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "brand": "AURA FITNESS",
+    "link1": "기술",
+    "link2": "서비스",
+    "link3": "멤버십",
+    "link4": "위치",
+    "cta": "멤버십 가입"
+  },
+  "hero": {
+    "badge": "Oxidized Iron Edition",
+    "title": "강철 같은",
+    "titleAccent": "의지를 단련하라",
+    "desc": "녹슨 철과 꺾이지 않는 정신으로 힘을 단련하는 5성급 인더스트리얼 트레이닝 공간을 경험하세요.",
+    "btnPrimary": "무료 체험 예약",
+    "btnSecondary": "멤버십 보기"
+  },
+  "tech": {
+    "title": "Aura-Sense 테크놀로지",
+    "tagline": "Advanced AI Biometrics",
+    "items": [
+      { "title": "생체 분석", "desc": "레이저 센서가 모든 근육 움직임을 추적해 운동 자세를 최적화합니다." },
+      { "title": "AI 무게 조절", "desc": "심박수와 실시간 피로 한계에 맞춰 기구가 자동으로 무게를 조절합니다." },
+      { "title": "Aura 히트맵", "desc": "구역별 운동 밀집도를 실시간으로 파악해 가장 효율적인 동선을 추천합니다." }
+    ]
+  },
+  "programs": {
+    "title": "프리미엄 서비스",
+    "items": [
+      { "title": "퍼스널 트레이닝", "tag": "Expert Coaching" },
+      { "title": "요가 & 명상", "tag": "Zen Discipline" },
+      { "title": "최고급 장비", "tag": "Technogym Elite" }
+    ]
+  },
+  "membership": {
+    "title": "멤버십",
+    "subtitle": "Iron tiers for true strength",
+    "popularLabel": "인기",
+    "perMonth": "/월",
+    "ctaLabel": "지금 가입",
+    "plans": [
+      {
+        "tier": "베이직",
+        "price": "1.2M",
+        "features": ["비혼잡 시간대 이용", "기본 개인 락커", "월간 InBody 측정"]
+      },
+      {
+        "tier": "스탠다드",
+        "price": "2.5M",
+        "features": ["24시간 이용", "사우나 & 자쿠지", "월 2회 PT", "프리미엄 타월 무료 제공"]
+      },
+      {
+        "tier": "인피니티",
+        "price": "5.0M",
+        "features": ["V.I.P 라운지 이용", "무제한 퍼스널 트레이닝", "DNA & 영양 분석", "우선 주차"]
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "회원 후기",
+    "items": [
+      {
+        "quote": "이곳의 공간은 정말 영감을 줍니다. Aura에 들어설 때마다 녹슨 철과 인더스트리얼 분위기 덕분에 에너지가 200% 충전되는 느낌이에요.",
+        "name": "Tran Quoc Bao",
+        "role": "인피니티 회원",
+        "rating": "5"
+      },
+      {
+        "quote": "AI 자세 추적이 매우 정확합니다. Aura-Sense 프로그램으로 3개월 만에 근육 변화를 확실히 느꼈어요.",
+        "name": "Le Minh Anh",
+        "role": "스탠다드 회원",
+        "rating": "4.5"
+      }
+    ]
+  },
+  "contact": {
+    "title": "문의하기",
+    "locationName": "Bitexco Financial Tower",
+    "address": "호치민시 1군 Bitexco 파이낸셜 타워 4-5-6층",
+    "phone": "+84 1900 8888",
+    "hours": "05:00 - 23:00 (매일)",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "AURA FITNESS",
+    "tagline": "Oxidized Iron Edition",
+    "copy": "© 2024 Aura Fitness - Oxidized Iron Edition. All rights reserved.",
+    "link1": "이용약관",
+    "link2": "개인정보처리방침",
+    "link3": "문의",
+    "link4": "지점 안내"
+  }
+}

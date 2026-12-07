@@ -93,6 +93,7 @@
     },
     "menus": {
       "projects": "My Projects",
+      "bookings": "Mini ERP",
       "analytics": "Performance Analytics",
       "qrcodes": "QR Code Manager",
       "settings": "System Settings",

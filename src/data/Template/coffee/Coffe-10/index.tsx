@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowDown, Phone, MapPin, Clock, Mountain, Navigation, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, Phone, MapPin, Clock, Mountain, Navigation, CheckCircle2, Coffee } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -50,12 +51,16 @@ const SPACE_ALTS = [
   'Old bookshelf and vinyl record corner',
 ];
 const MENU_KEYS = ['menu0', 'menu1', 'menu2', 'menu3', 'menu4', 'menu5'] as const;
+/** Ảnh món: slot cũ "Ảnh Món 1-6" theo thứ tự món mẫu; món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGES = { path: 'menu.items', defaults: MENU_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: MENU_KEYS } as const;
 
 export default function Coffe10({ lang = 'vi' }: Props) {
   const activeLang: Lang = (['vi', 'en', 'zh', 'ko'] as const).includes(lang as Lang) ? (lang as Lang) : 'vi';
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+  const resolveImg = createMenuImageResolver(images);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
 
   const [scrolled, setScrolled] = useState(false);
   const [booked, setBooked] = useState(false);
@@ -197,22 +202,36 @@ export default function Coffe10({ lang = 'vi' }: Props) {
               </div>
               <p data-field="menu.note" className="text-sm font-light text-[#52443d]">{t.menu.note}</p>
             </Reveal>
-            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
-              {t.menu.items.map((item, i) => (
-                <Reveal as="li" key={i} variant="fade-up" delay={i * 70} className="group flex flex-col">
-                  <div className="aspect-square rounded-xl overflow-hidden mb-3 bg-[#f1ede7]">
-                    <img
-                      src={IMG[MENU_KEYS[i]]}
-                      alt={item.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <h3 data-field={`menu.items.${i}.name`} className="text-base font-medium">{item.name}</h3>
-                  <p data-field={`menu.items.${i}.price`} className="text-sm text-[#703e20] font-medium">{item.price}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <MenuPager
+              items={menuItems}
+              pageSize={12}
+              mobilePageSize={6}
+              path="menu.items"
+              lang={activeLang}
+              accent="#703e20"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                  {page.map((item, n) => {
+                    const i = start + n;
+                    return (
+                      <Reveal as="li" key={i} variant="fade-up" delay={(n % 6) * 70} className="group flex flex-col">
+                        <div className="aspect-square rounded-xl overflow-hidden mb-3 bg-[#f1ede7]">
+                          <MenuPhoto
+                            src={resolveImg(MENU_IMAGES, i, item)}
+                            alt={item.name}
+                            accent="#703e20"
+                            fallbackIcon={Coffee}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                        <h3 data-field={`menu.items.${i}.name`} className="text-base font-medium">{item.name}</h3>
+                        <p data-field={`menu.items.${i}.price`} className="text-sm text-[#703e20] font-medium">{item.price}</p>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

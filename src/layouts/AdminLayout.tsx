@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Users, CreditCard, ArrowLeftRight,
   LogOut, ShieldCheck, Bell, ChevronRight, BarChart3, ArrowLeft,
-  Menu, X, LayoutTemplate,
+  Menu, X, LayoutTemplate, BadgeCheck,
 } from 'lucide-react';
 import { ROUTES } from '../config/routes';
 import { useAppContext } from '../store/AppContext';
+import {
+  VERIFICATION_SUMMARY_EVENT, fetchVerificationSummary, type AdminVerificationSummary,
+} from '../services/adminVerificationService';
 
 const NAV = [
   { path: ROUTES.ADMIN_DASHBOARD,    label: 'Tổng quan',        Icon: LayoutDashboard },
@@ -15,6 +18,7 @@ const NAV = [
   { path: ROUTES.ADMIN_PAYMENTS,     label: 'Thanh toán',       Icon: CreditCard },
   { path: ROUTES.ADMIN_TRANSACTIONS, label: 'Dòng tiền',        Icon: ArrowLeftRight },
   { path: ROUTES.ADMIN_TEMPLATES,    label: 'Template',         Icon: LayoutTemplate },
+  { path: ROUTES.ADMIN_VERIFICATIONS, label: 'Xác thực & Báo cáo', Icon: BadgeCheck },
 ];
 
 export default function AdminLayout() {
@@ -28,6 +32,20 @@ export default function AdminLayout() {
 
   // Đóng drawer khi chuyển trang (bấm 1 mục nav xong drawer phải tự đóng)
   useEffect(() => { setSidebarOpen(false); }, [location.pathname]);
+
+  // Số hồ sơ xác thực chờ duyệt + báo cáo chưa xử lý → badge ở mục "Xác thực & Báo cáo" và chuông thông báo.
+  // Tải lại khi chuyển trang và khi trang Xác thực & Báo cáo báo vừa xử lý xong 1 mục.
+  const [verifySummary, setVerifySummary] = useState<AdminVerificationSummary | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const load = () => {
+      fetchVerificationSummary().then(s => { if (alive) setVerifySummary(s); }).catch(() => undefined);
+    };
+    load();
+    window.addEventListener(VERIFICATION_SUMMARY_EVENT, load);
+    return () => { alive = false; window.removeEventListener(VERIFICATION_SUMMARY_EVENT, load); };
+  }, [location.pathname]);
+  const verifyAttention = (verifySummary?.pendingVerifications ?? 0) + (verifySummary?.openReports ?? 0);
 
   const handleLogout = async () => {
     await logout();
@@ -67,20 +85,30 @@ export default function AdminLayout() {
         </p>
         {NAV.map(({ path, label, Icon }) => {
           const active = isActive(path);
+          const badge = path === ROUTES.ADMIN_VERIFICATIONS ? verifyAttention : 0;
           return (
-            <button
+            <Link
               key={path}
-              onClick={() => navigate(path)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all outline-none cursor-pointer ${
+              to={path}
+              aria-current={active ? 'page' : undefined}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary-container ${
                 active
                   ? 'bg-primary-container text-white shadow-md shadow-primary-container/30'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span>{label}</span>
-              {active && <ChevronRight className="h-3.5 w-3.5 ml-auto opacity-60" />}
-            </button>
+              <span className="truncate">{label}</span>
+              {badge > 0 && (
+                <span
+                  className="ml-auto min-w-5 rounded-full bg-amber-400 px-1.5 text-center text-[10px] font-bold leading-5 text-slate-950"
+                  aria-label={`${badge} mục cần xử lý`}
+                >
+                  {badge > 99 ? '99+' : badge}
+                </span>
+              )}
+              {active && !badge && <ChevronRight className="h-3.5 w-3.5 ml-auto opacity-60" />}
+            </Link>
           );
         })}
       </nav>
@@ -96,13 +124,13 @@ export default function AdminLayout() {
             <p className="text-[10px] text-slate-400 truncate mt-0.5">{user?.email ?? ''}</p>
           </div>
         </div>
-        <button
-          onClick={() => navigate(ROUTES.MARKETPLACE)}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-orange-400 hover:bg-orange-500/10 transition-colors cursor-pointer"
+        <Link
+          to={ROUTES.MARKETPLACE}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-sky-300 hover:bg-sky-500/10 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Về trang người dùng</span>
-        </button>
+        </Link>
         <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
@@ -161,10 +189,16 @@ export default function AdminLayout() {
             )}
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button className="relative p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer">
+            {/* Chuông: chỉ báo đỏ khi thật sự có hồ sơ chờ duyệt / báo cáo chưa xử lý */}
+            <Link
+              to={verifySummary && !verifySummary.pendingVerifications && verifySummary.openReports ? `${ROUTES.ADMIN_VERIFICATIONS}?tab=reports` : ROUTES.ADMIN_VERIFICATIONS}
+              className="relative p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+              aria-label={verifyAttention ? `${verifyAttention} mục xác thực/báo cáo cần xử lý` : 'Không có mục nào cần xử lý'}
+              title={verifyAttention ? `${verifySummary?.pendingVerifications ?? 0} hồ sơ chờ duyệt · ${verifySummary?.openReports ?? 0} báo cáo chưa xử lý` : 'Không có mục nào cần xử lý'}
+            >
               <Bell className="h-4.5 w-4.5" />
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-rose-500 rounded-full" />
-            </button>
+              {verifyAttention > 0 && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-rose-500 rounded-full" />}
+            </Link>
             <div className="w-px h-5 bg-slate-700 hidden sm:block" />
             <span className="text-xs text-slate-400 font-medium hidden sm:inline">
               {new Date().toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}

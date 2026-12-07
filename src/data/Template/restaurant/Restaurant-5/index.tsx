@@ -4,6 +4,9 @@ import {
   Clock, Flame, Flower2, Award, ArrowRight,
 } from 'lucide-react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import {
+  MenuPager, MenuPhoto, createMenuImageResolver, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText,
+} from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -40,7 +43,13 @@ const CONTACT_ICONS = [MapPin, Phone, Clock];
 /** Icon menu mobile-nav theo thứ tự home/menu/space/reviews/contact */
 const MOBILE_NAV_ICONS = [Home, UtensilsCrossed, Armchair, Star, MapPin];
 
-function SpiceLevel({ level }: { level: number }) {
+/** Ảnh 3 món mẫu (slot "menu1-3" cũ) — món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGES = { path: 'menu.items', defaults: [imgMenu1, imgMenu2, imgMenu3], legacyKeys: ['menu1', 'menu2', 'menu3'] } as const;
+
+function SpiceLevel({ level: raw }: { level: number }) {
+  const level = Math.max(0, Math.min(3, Math.round(Number(raw) || 0)));
+  // Món không cay (0) → không vẽ 3 ngọn lửa mờ cho mọi món (đồ uống, tráng miệng...)
+  if (level === 0) return null;
   return (
     <div className="mt-4 flex items-center gap-1 text-[#a63b00]" aria-hidden>
       {[0, 1, 2].map(i => (
@@ -56,6 +65,16 @@ export default function Restaurant5({ lang = 'vi' }: Props) {
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // ── Thực đơn co giãn: tab lọc theo nhóm món thật + chia trang theo cài đặt site ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const resolveImg = createMenuImageResolver(images);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const visibleIndexes = visible.map(v => v.index);
 
   const mobileLinks = [
     { key: 'home', label: t.mobileNav.home, href: '#' },
@@ -215,40 +234,74 @@ export default function Restaurant5({ lang = 'vi' }: Props) {
                 <div className="w-24 h-1 bg-[#8a5100] mb-4" />
                 <p data-field="menu.subtitle" className="text-[#554434]">{t.menu.subtitle}</p>
               </div>
+              {/* Bộ lọc: mẫu gốc là nhãn trang trí; món có nhóm thật (nhập từ ảnh menu / điền "category") → lọc thật */}
               <div className="flex gap-3 overflow-x-auto pb-2 w-full md:w-auto">
-                {t.menu.filters.map((f, i) => (
-                  <button key={i} data-field={`menu.filters.${i}`}
-                    className={`px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-colors ${i === 0 ? 'bg-[#a63b00] text-white' : 'hover:bg-[#f1dfd1] text-[#554434]'}`}>
-                    {f}
-                  </button>
-                ))}
+                {realTabs
+                  ? [menuLabels.all, ...categories].map((label, i) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={catTab === i}
+                      onClick={() => setCatTab(i)}
+                      className={`px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-colors cursor-pointer ${catTab === i ? 'bg-[#a63b00] text-white' : 'hover:bg-[#f1dfd1] text-[#554434]'}`}
+                    >
+                      {label}
+                    </button>
+                  ))
+                  : t.menu.filters.map((f, i) => (
+                    <span key={i} data-field={`menu.filters.${i}`}
+                      className={`px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium ${i === 0 ? 'bg-[#a63b00] text-white' : 'text-[#554434]'}`}>
+                      {f}
+                    </span>
+                  ))}
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {t.menu.items.map((item, i) => {
-                const MENU_IMGS = [IMG.menu1, IMG.menu2, IMG.menu3];
-                return (
-                  <div key={i} className="group">
-                    <div className="relative aspect-square rounded-xl overflow-hidden mb-4">
-                      <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        src={MENU_IMGS[i]} alt={item.name} loading="lazy" />
-                      <div className="absolute top-4 right-4 flex gap-2">
-                        <span data-field={`menu.items.${i}.tag`}
-                          className="bg-[#3b6934] text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full">
-                          {item.tag}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex justify-between items-start mb-2">
-                      <h4 data-field={`menu.items.${i}.name`} className="font-lexend text-xl font-semibold group-hover:text-[#8a5100] transition-colors">{item.name}</h4>
-                      <span data-field={`menu.items.${i}.price`} className="text-[#a63b00] font-bold shrink-0">{item.price}</span>
-                    </div>
-                    <p data-field={`menu.items.${i}.desc`} className="text-[#554434] text-sm line-clamp-2">{item.desc}</p>
-                    <SpiceLevel level={item.spiceLevel} />
-                  </div>
-                );
-              })}
-            </div>
+            <MenuPager
+              items={visible}
+              pageSize={6}
+              mobilePageSize={4}
+              resetKey={catTab}
+              path="menu.items"
+              sourceIndexes={visibleIndexes}
+              lang={activeLang}
+              accent="#a63b00"
+              renderPage={(page) => (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {page.map(({ item, index: i }) => (
+                    <li key={i}>
+                      <article className="group">
+                        <div className="relative aspect-square rounded-xl overflow-hidden mb-4">
+                          <MenuPhoto
+                            src={resolveImg(MENU_IMAGES, i, item)}
+                            alt={item.name}
+                            accent="#a63b00"
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          />
+                          {hasText(item.tag) && (
+                            <div className="absolute top-4 right-4 flex gap-2">
+                              <span data-field={`menu.items.${i}.tag`}
+                                className="bg-[#3b6934] text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full">
+                                {item.tag}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex justify-between items-start gap-3 mb-2">
+                          <h3 data-field={`menu.items.${i}.name`} className="font-lexend text-xl font-semibold group-hover:text-[#8a5100] transition-colors">{item.name}</h3>
+                          {hasText(item.price) && (
+                            <span data-field={`menu.items.${i}.price`} className="text-[#a63b00] font-bold shrink-0">{item.price}</span>
+                          )}
+                        </div>
+                        {hasText(item.desc) && (
+                          <p data-field={`menu.items.${i}.desc`} className="text-[#554434] text-sm line-clamp-2">{item.desc}</p>
+                        )}
+                        <SpiceLevel level={item.spiceLevel} />
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

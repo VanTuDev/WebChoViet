@@ -113,6 +113,7 @@ export const router = tenantSlug
                 children: [
                   { path: ROUTES.DASHBOARD,           element: <Navigate to={ROUTES.DASHBOARD_PROJECTS} replace /> },
                   { path: ROUTES.DASHBOARD_PROJECTS,  lazy: lazyPage(() => import('./pages/dashboard/projects/ProjectsPage')) },
+                  { path: ROUTES.DASHBOARD_BOOKINGS,  lazy: lazyPage(() => import('./pages/dashboard/bookings/BookingsPage')) },
                   { path: ROUTES.DASHBOARD_ANALYTICS, lazy: lazyPage(() => import('./pages/dashboard/analytics/AnalyticsPage')) },
                   { path: ROUTES.DASHBOARD_QRCODES,   lazy: lazyPage(() => import('./pages/dashboard/qrcodes/QRCodesPage')) },
                   { path: ROUTES.DASHBOARD_SETTINGS,  lazy: lazyPage(() => import('./pages/dashboard/settings/SettingsPage')) },
@@ -180,6 +181,7 @@ export const router = tenantSlug
                   { path: ROUTES.ADMIN_PAYMENTS,     lazy: lazyPage(() => import('./pages/admin/payments/PaymentsPage')) },
                   { path: ROUTES.ADMIN_TRANSACTIONS, lazy: lazyPage(() => import('./pages/admin/transactions/TransactionsPage')) },
                   { path: ROUTES.ADMIN_TEMPLATES,    lazy: lazyPage(() => import('./pages/admin/templates/AdminTemplatesPage')) },
+                  { path: ROUTES.ADMIN_VERIFICATIONS, lazy: lazyPage(() => import('./pages/admin/verifications/AdminVerificationsPage')) },
                 ],
               },
             ],

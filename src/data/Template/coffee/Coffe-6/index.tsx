@@ -1,5 +1,6 @@
 import { Coffee, Bean, Leaf, CakeSlice, MapPin, Phone, Clock, Map as MapIcon } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, hasText } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -101,19 +102,33 @@ export default function Coffe6({ lang = 'vi' }: Props) {
                   <CatIcon aria-hidden className="w-6 h-6" />
                   <span data-field={`menuSection.categories.${ci}.title`}>{cat.title}</span>
                 </Reveal>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {cat.items.map((item, i) => (
-                    <Reveal key={i} variant="fade-up" delay={i * 80}>
-                    <div className="p-6 rounded-2xl border border-[#e0e3e5] hover:-translate-y-1 hover:shadow-lg transition-all h-full">
-                      <div className="flex justify-between gap-2 mb-1">
-                        <h4 data-field={`menuSection.categories.${ci}.items.${i}.name`} className="text-sm font-bold text-[#191c1e]">{item.name}</h4>
-                        <span data-field={`menuSection.categories.${ci}.items.${i}.price`} className="text-[#003f87] font-bold shrink-0">{item.price}</span>
-                      </div>
-                      <p data-field={`menuSection.categories.${ci}.items.${i}.desc`} className="text-xs leading-relaxed text-[#424752]">{item.desc}</p>
-                    </div>
-                    </Reveal>
-                  ))}
-                </div>
+                <MenuPager
+                  items={Array.isArray(cat.items) ? cat.items : []}
+                  pageSize={8}
+                  mobilePageSize={4}
+                  path={`menuSection.categories.${ci}.items`}
+                  lang={activeLang}
+                  accent="#003f87"
+                  renderPage={(page, start) => (
+                    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                      {page.map((item, n) => {
+                        const i = start + n;
+                        const field = `menuSection.categories.${ci}.items.${i}`;
+                        return (
+                          <Reveal as="li" key={i} variant="fade-up" delay={(n % 4) * 80}>
+                            <article className="p-6 rounded-2xl border border-[#e0e3e5] hover:-translate-y-1 hover:shadow-lg transition-all h-full">
+                              <div className="flex justify-between gap-2 mb-1">
+                                <h4 data-field={`${field}.name`} className="text-sm font-bold text-[#191c1e]">{item.name}</h4>
+                                <span data-field={`${field}.price`} className="text-[#003f87] font-bold shrink-0">{item.price}</span>
+                              </div>
+                              {hasText(item.desc) && <p data-field={`${field}.desc`} className="text-xs leading-relaxed text-[#424752]">{item.desc}</p>}
+                            </article>
+                          </Reveal>
+                        );
+                      })}
+                    </ul>
+                  )}
+                />
               </div>
               );
             })}

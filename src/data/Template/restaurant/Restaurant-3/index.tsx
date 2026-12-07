@@ -1,5 +1,9 @@
 import { Flame, Soup, ChefHat, Users, Trees, Star, Globe, Mail, Phone, Clock, MapPin, Navigation, CalendarCheck } from 'lucide-react';
+import { useState } from 'react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import {
+  MenuPager, MenuPhoto, createMenuImageResolver, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText,
+} from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -31,6 +35,9 @@ const DEFAULT_IMGS = {
   map:     imgMap,
 };
 
+/** Ảnh 2 món mẫu (slot "wagyu"/"seafood" cũ) — món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGES = { path: 'menuSection.items', defaults: [imgWagyu, imgSeafood], legacyKeys: ['wagyu', 'seafood'] } as const;
+
 /** Icon minh hoạ cho 2 feature "Không Gian Nhà Hàng" — không phải nội dung dịch */
 const SPACE_ICONS = [Users, Trees];
 /** Icon cho hàng thông tin liên hệ (địa chỉ / điện thoại / giờ mở cửa) */
@@ -41,6 +48,39 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+
+  // ── Thực đơn co giãn: 2 món đầu cạnh món nổi bật, phần còn lại chia trang bên dưới ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const resolveImg = createMenuImageResolver(images);
+  const menuItems = Array.isArray(t.menuSection.items) ? t.menuSection.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const sideItems = visible.slice(0, 2);
+  const restItems = visible.slice(2);
+  const restIndexes = restItems.map(v => v.index);
+  const spaceFeatures = Array.isArray(t.space.features) ? t.space.features : [];
+
+  function renderItemCard(item: (typeof menuItems)[number], i: number) {
+    return (
+      <article className="bg-white rounded-3xl p-4 shadow-sm border border-[#ebe8e1] flex gap-4 items-center group hover:border-[#8f000d] transition-all h-full">
+        <div className="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+          <MenuPhoto
+            src={resolveImg(MENU_IMAGES, i, item)}
+            alt={item.name}
+            accent="#8f000d"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+          />
+        </div>
+        <div className="min-w-0">
+          <h3 data-field={`menuSection.items.${i}.name`} className="font-semibold text-sm">{item.name}</h3>
+          {hasText(item.desc) && <p data-field={`menuSection.items.${i}.desc`} className="text-[#5a403e] text-xs">{item.desc}</p>}
+          {hasText(item.price) && <span data-field={`menuSection.items.${i}.price`} className="text-[#8f000d] font-bold mt-2 block">{item.price}</span>}
+        </div>
+      </article>
+    );
+  }
 
   return (
     <div className="bg-[#fcf9f2] text-[#1c1c18] font-lexend antialiased">
@@ -93,7 +133,7 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
           </div>
         </section>
 
-        {/* Menu bento */}
+        {/* Menu bento — món nổi bật + 2 món cạnh bên (bố cục gốc), thực đơn đầy đủ chia trang bên dưới */}
         <section data-section="menuSection" className="py-16 md:py-24 bg-[#fcf9f2]" id="menu">
           <div className="max-w-7xl mx-auto px-6">
             <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -101,60 +141,93 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
                 <span data-field="menuSection.eyebrow" className="text-[#8f000d] text-sm font-semibold tracking-widest uppercase">{t.menuSection.eyebrow}</span>
                 <h2 data-field="menuSection.title" className="text-3xl font-bold mt-1">{t.menuSection.title}</h2>
               </div>
+              {/* Chip: mẫu gốc là nhãn trang trí; món có nhóm thật (nhập từ ảnh menu / điền "category") → nút lọc thật */}
               <div className="flex gap-2 overflow-x-auto pb-1">
-                {t.menuSection.chips.map((chip, i) => (
-                  <span key={i} data-field={`menuSection.chips.${i}`}
-                    className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold ${i === 0 ? 'bg-[#8f000d] text-white' : 'bg-[#f0eee7] border border-[#8e706d] text-[#5a403e]'}`}>
-                    {chip}
-                  </span>
-                ))}
+                {realTabs
+                  ? [menuLabels.all, ...categories].map((label, i) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={catTab === i}
+                      onClick={() => setCatTab(i)}
+                      className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold cursor-pointer transition-colors ${catTab === i ? 'bg-[#8f000d] text-white' : 'bg-[#f0eee7] border border-[#8e706d] text-[#5a403e] hover:border-[#8f000d] hover:text-[#8f000d]'}`}
+                    >
+                      {label}
+                    </button>
+                  ))
+                  : t.menuSection.chips.map((chip, i) => (
+                    <span key={i} data-field={`menuSection.chips.${i}`}
+                      className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold ${i === 0 ? 'bg-[#8f000d] text-white' : 'bg-[#f0eee7] border border-[#8e706d] text-[#5a403e]'}`}>
+                      {chip}
+                    </span>
+                  ))}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               {/* Featured broth card */}
-              <div className="md:col-span-8 relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 min-h-100 group">
+              <article className="md:col-span-8 relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 min-h-100 group">
                 <img className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={IMG.broth} alt={t.menuSection.featured.name} loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6 w-full">
                   <div className="flex items-center gap-1 mb-1">
-                    {Array.from({ length: t.menuSection.featured.heatLevel }).map((_, i) => (
+                    {Array.from({ length: Math.max(0, Math.min(5, Number(t.menuSection.featured.heatLevel) || 0)) }).map((_, i) => (
                       <Flame key={i} aria-hidden className="w-5 h-5 text-[#ffbf00] fill-current" />
                     ))}
                   </div>
                   <h3 data-field="menuSection.featured.name" className="text-2xl font-bold text-white">{t.menuSection.featured.name}</h3>
-                  <p data-field="menuSection.featured.desc" className="text-[#e5e2db] max-w-md">{t.menuSection.featured.desc}</p>
+                  {hasText(t.menuSection.featured.desc) && (
+                    <p data-field="menuSection.featured.desc" className="text-[#e5e2db] max-w-md">{t.menuSection.featured.desc}</p>
+                  )}
                 </div>
-              </div>
+              </article>
 
-              {/* Side items */}
+              {/* 2 món đầu cạnh món nổi bật + thẻ "Xem toàn bộ thực đơn" */}
               <div className="md:col-span-4 flex flex-col gap-6">
-                {[{ img: IMG.wagyu, item: t.menuSection.items[0], field: 'menuSection.items.0' },
-                  { img: IMG.seafood, item: t.menuSection.items[1], field: 'menuSection.items.1' }].map((row) => (
-                  <div key={row.field} className="bg-white rounded-3xl p-4 shadow-sm border border-[#ebe8e1] flex gap-4 items-center group cursor-pointer hover:border-[#8f000d] transition-all">
-                    <div className="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
-                      <img className="w-full h-full object-cover group-hover:scale-110 transition-transform" src={row.img} alt={row.item.name} loading="lazy" />
-                    </div>
-                    <div>
-                      <h4 data-field={`${row.field}.name`} className="font-semibold text-sm">{row.item.name}</h4>
-                      <p data-field={`${row.field}.desc`} className="text-[#5a403e] text-xs">{row.item.desc}</p>
-                      <span data-field={`${row.field}.price`} className="text-[#8f000d] font-bold mt-2 block">{row.item.price}</span>
-                    </div>
-                  </div>
-                ))}
+                {sideItems.length > 0 && (
+                  <ul className="flex flex-col gap-6">
+                    {sideItems.map(({ item, index: i }) => (
+                      <li key={i}>{renderItemCard(item, i)}</li>
+                    ))}
+                  </ul>
+                )}
                 <div className="bg-[#b22222] rounded-3xl p-6 flex flex-col justify-center items-center text-center text-white flex-1">
                   <ChefHat aria-hidden className="w-9 h-9 mb-2" />
-                  <h4 data-field="menuSection.viewAll.title" className="text-lg font-semibold">{t.menuSection.viewAll.title}</h4>
-                  <p data-field="menuSection.viewAll.desc" className="text-[#ffdad6] text-xs mt-1">{t.menuSection.viewAll.desc}</p>
-                  <a data-field="menuSection.viewAll.cta" href="#menu" className="mt-4 bg-white text-[#8f000d] px-4 py-1.5 rounded-full text-sm font-semibold active:scale-95 transition-transform">
+                  <h3 data-field="menuSection.viewAll.title" className="text-lg font-semibold">{t.menuSection.viewAll.title}</h3>
+                  {hasText(t.menuSection.viewAll.desc) && (
+                    <p data-field="menuSection.viewAll.desc" className="text-[#ffdad6] text-xs mt-1">{t.menuSection.viewAll.desc}</p>
+                  )}
+                  <a data-field="menuSection.viewAll.cta" href={restItems.length > 0 ? '#menu-full' : '#menu'} className="mt-4 bg-white text-[#8f000d] px-4 py-1.5 rounded-full text-sm font-semibold active:scale-95 transition-transform">
                     {t.menuSection.viewAll.cta}
                   </a>
                 </div>
               </div>
             </div>
+
+            {/* Thực đơn đầy đủ — chia trang/xem thêm theo cài đặt của site */}
+            {restItems.length > 0 && (
+              <div id="menu-full" className="mt-6 scroll-mt-24">
+                <MenuPager
+                  items={restItems}
+                  pageSize={9}
+                  mobilePageSize={4}
+                  resetKey={catTab}
+                  path="menuSection.items"
+                  sourceIndexes={restIndexes}
+                  lang={activeLang}
+                  accent="#8f000d"
+                  renderPage={(page) => (
+                    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {page.map(({ item, index: i }) => (
+                        <li key={i}>{renderItemCard(item, i)}</li>
+                      ))}
+                    </ul>
+                  )}
+                />
+              </div>
+            )}
           </div>
         </section>
-
         {/* Cozy space */}
         <section data-section="space" className="py-16 md:py-24 bg-[#f6f3ec]" id="space">
           <div className="max-w-7xl mx-auto px-6">
@@ -162,7 +235,7 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
               <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="rounded-2xl overflow-hidden h-64 shadow-md">
-                    <img className="w-full h-full object-cover" src={IMG.private} alt={t.space.features[0].title} loading="lazy" />
+                    <img className="w-full h-full object-cover" src={IMG.private} alt={spaceFeatures[0]?.title || t.space.title} loading="lazy" />
                   </div>
                   <div className="rounded-2xl overflow-hidden h-48 shadow-md">
                     <img className="w-full h-full object-cover" src={IMG.group} alt={t.space.title} loading="lazy" />
@@ -170,7 +243,7 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
                 </div>
                 <div className="pt-6">
                   <div className="rounded-2xl overflow-hidden h-[450px] shadow-md">
-                    <img className="w-full h-full object-cover" src={IMG.terrace} alt={t.space.features[1].title} loading="lazy" />
+                    <img className="w-full h-full object-cover" src={IMG.terrace} alt={spaceFeatures[1]?.title || t.space.title} loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -179,7 +252,7 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
                 <h2 data-field="space.title" className="text-3xl md:text-4xl font-bold mt-1 mb-4">{t.space.title}</h2>
                 <p data-field="space.desc" className="text-lg text-[#5a403e] mb-8 leading-relaxed">{t.space.desc}</p>
                 <div className="space-y-4">
-                  {t.space.features.map((f, i) => {
+                  {spaceFeatures.map((f, i) => {
                     const FeatureIcon = SPACE_ICONS[i] ?? Users;
                     return (
                       <div key={i} className="flex items-start gap-4">

@@ -23,6 +23,7 @@ import {
   Star,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { BookingRequest } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -265,6 +266,15 @@ export default function Villa12({ lang = 'vi' }: Props) {
             </div>
           </div>
         </section>
+
+        {/* ── Mini ERP — form yêu cầu đặt villa (nguyên căn → không cần chọn phòng) ── */}
+        <BookingRequest
+          lang={activeLang}
+          accent="#022448"
+          hostPhone={t.contact.phone}
+          className="py-14 md:py-24 bg-white border-t border-[#C4C6CF]"
+          innerClassName="max-w-[1240px]"
+        />
 
         {/* ── 4. Đánh giá ── */}
         <section id="reviews" data-section="reviews" aria-labelledby="hrv-reviews-title" className="py-14 md:py-24 bg-[#EBEEF6] border-t border-[#C4C6CF] scroll-mt-16">

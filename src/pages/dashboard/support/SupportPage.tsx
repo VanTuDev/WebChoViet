@@ -1,4 +1,5 @@
 import { HelpCircle } from 'lucide-react';
+import { CONTACT_PHONE, CONTACT_PHONE_RAW } from '../../../config/contact';
 
 export default function SupportPage() {
   return (
@@ -9,7 +10,9 @@ export default function SupportPage() {
         Bộ phận kỹ sư của chúng tôi chuyên hỗ trợ chủ doanh nghiệp biên soạn nội dung, thiết kế hình ảnh thu hút nhất.
         Liên lạc trực tuyến hoàn toàn miễn phí qua Zalo hotline.
       </p>
-      <p className="font-mono text-base font-bold text-primary underline">Hotline 24/7 Zalo: 0987.654.321</p>
+      <a href={`tel:${CONTACT_PHONE_RAW}`} className="font-mono text-base font-bold text-primary underline">
+        Hotline 24/7 Zalo: {CONTACT_PHONE}
+      </a>
     </div>
   );
 }

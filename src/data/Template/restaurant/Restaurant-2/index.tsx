@@ -1,5 +1,6 @@
 import { UtensilsCrossed, Leaf, Star, Sparkles, MapPin, Phone, Clock } from 'lucide-react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import LanguageSwitcher, { useTemplateLang } from '../../_shared/LanguageSwitcher';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -45,6 +46,11 @@ const BENTO_LAYOUT = [
   { span: 'md:col-span-2', height: 'h-75',  showDesc: true },
 ];
 
+const BENTO_COUNT = BENTO_LAYOUT.length;
+/** Ảnh món: slot "menu_0-3" theo thứ tự món mẫu; món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGE_KEYS = ['menu_0', 'menu_1', 'menu_2', 'menu_3'] as const;
+const MENU_IMAGES = { path: 'menu.items', defaults: MENU_IMAGE_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: MENU_IMAGE_KEYS } as const;
+
 const FEATURE_ICONS = [Leaf, Star];
 const CONTACT_ICONS = [MapPin, Phone, Clock];
 
@@ -55,7 +61,43 @@ export default function Restaurant2({ lang = 'vi' }: Props) {
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
   const AVATARS = [IMG.avatar_0, IMG.avatar_1, IMG.avatar_2];
-  const MENU_IMGS = [IMG.menu_0, IMG.menu_1, IMG.menu_2, IMG.menu_3];
+
+  // ── Thực đơn co giãn: 4 món đầu theo bento gốc, phần còn lại chia trang bên dưới ──
+  const resolveImg = createMenuImageResolver(images);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
+  const bentoItems = menuItems.slice(0, BENTO_COUNT);
+  const restItems = menuItems.slice(BENTO_COUNT);
+  const restIndexes = restItems.map((_, n) => BENTO_COUNT + n);
+
+  function renderDishTile(item: (typeof menuItems)[number], i: number, showDesc: boolean) {
+    return (
+      <article className="relative h-full rounded-3xl overflow-hidden shadow-sm group">
+        <MenuPhoto
+          src={resolveImg(MENU_IMAGES, i, item)}
+          alt={item.name}
+          tone="dark"
+          style={{ backgroundColor: '#0b2e59' }}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full p-6">
+          <div className="flex justify-between items-end gap-3">
+            <div className="min-w-0">
+              <h3 data-field={`menu.items.${i}.name`} className="font-lexend text-2xl font-semibold text-white mb-1">{item.name}</h3>
+              {showDesc && hasText(item.desc) && (
+                <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#e0e3e5]">{item.desc}</p>
+              )}
+            </div>
+            {hasText(item.price) && (
+              <span data-field={`menu.items.${i}.price`} className="font-lexend font-semibold text-[#cce5ff] bg-white/20 backdrop-blur-sm px-3 py-1 rounded-2xl shrink-0">
+                {item.price}
+              </span>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <div className="bg-[#f7f9fb] text-[#191c1e] font-sans antialiased">
@@ -143,31 +185,42 @@ export default function Restaurant2({ lang = 'vi' }: Props) {
               <h2 data-field="menu.title" className="font-lexend text-3xl font-semibold text-[#003f87] mb-3">{t.menu.title}</h2>
               <p data-field="menu.subtitle" className="text-base text-[#424752] max-w-150 mx-auto">{t.menu.subtitle}</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {t.menu.items.map((item, i) => {
+            {/* 4 món đầu giữ đúng bố cục bento gốc (lớn/nhỏ xen kẽ) */}
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {bentoItems.map((item, i) => {
                 const layout = BENTO_LAYOUT[i] ?? BENTO_LAYOUT[1];
                 return (
-                  <div key={i} className={`${layout.span} relative rounded-3xl overflow-hidden shadow-sm group ${layout.height}`}>
-                    <div className="bg-cover bg-center w-full h-full transition-transform duration-500 group-hover:scale-105"
-                      style={{ backgroundImage: `url('${MENU_IMGS[i]}')` }} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 w-full p-6">
-                      <div className="flex justify-between items-end gap-3">
-                        <div className="min-w-0">
-                          <h3 data-field={`menu.items.${i}.name`} className="font-lexend text-2xl font-semibold text-white mb-1">{item.name}</h3>
-                          {layout.showDesc && (
-                            <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#e0e3e5]">{item.desc}</p>
-                          )}
-                        </div>
-                        <span data-field={`menu.items.${i}.price`} className="font-lexend font-semibold text-[#cce5ff] bg-white/20 backdrop-blur-sm px-3 py-1 rounded-2xl shrink-0">
-                          {item.price}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  <li key={i} className={`${layout.span} ${layout.height}`}>
+                    {renderDishTile(item, i, layout.showDesc)}
+                  </li>
                 );
               })}
-            </div>
+            </ul>
+            {/* Món còn lại (thực đơn đầy đủ) — ô đều nhau, chia trang/xem thêm theo cài đặt của site */}
+            {restItems.length > 0 && (
+              <MenuPager
+                className="mt-6"
+                items={restItems}
+                pageSize={6}
+                mobilePageSize={4}
+                path="menu.items"
+                sourceIndexes={restIndexes}
+                lang={activeLang}
+                accent="#003f87"
+                renderPage={(page, start) => (
+                  <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {page.map((item, n) => {
+                      const i = BENTO_COUNT + start + n;
+                      return (
+                        <li key={i} className="h-75">
+                          {renderDishTile(item, i, true)}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              />
+            )}
             <div className="text-center mt-10">
               <a data-field="menu.viewAll" href="#contact"
                 className="inline-block bg-[#f7f9fb] text-[#003f87] border border-[#003f87]/20 px-10 py-3 rounded-full text-sm font-medium shadow-sm hover:bg-[#e0e3e5] transition-colors">

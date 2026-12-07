@@ -26,8 +26,12 @@ import {
   KeyRound,
   Bike,
   ShowerHead,
+  CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, createMenuImageResolver } from '../../_shared/menu';
+import { RoomPhoto } from '../../_shared/rooms';
+import { BookingRequest, prefillBooking, getBookingLabels } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -79,6 +83,8 @@ const GALLERY_LAYOUT = [
 /** Ảnh có chú thích lớn (tiêu đề + dữ kiện bên phải) */
 const GALLERY_WIDE = [true, false, false, false, false, true];
 const ROOM_KEYS: ImgKey[] = ['room1', 'room2', 'room3'];
+/** Ảnh phòng theo vị trí (chủ site thêm/bớt phòng tuỳ ý) — phòng mới chưa có ảnh hiện ô minh hoạ */
+const ROOM_IMAGES = { path: 'rooms.items', defaults: ROOM_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: ROOM_KEYS };
 const AMENITY_ICONS = [Wifi, AirVent, Coffee, CookingPot, Sunset, KeyRound, Bike, ShowerHead];
 
 /** Chỉ nạp Noto Sans KR/SC làm fallback chữ Hàn/Trung — font chính Be Vietnam Pro kế thừa từ lớp bọc .tpl-font */
@@ -99,6 +105,8 @@ export default function Villa11({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const roomImage = createMenuImageResolver(images);
+  const bl = getBookingLabels(activeLang);
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -231,19 +239,46 @@ export default function Villa11({ lang = 'vi' }: Props) {
                 <ArrowRight aria-hidden className="w-4 h-4" />
               </a>
             </Reveal>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {t.rooms.items.map((room, i) => (
-                <Reveal as="li" key={i} variant="fade-up" delay={i * 120}>
-                  <figure className="m-0 bg-white border border-[#C4C6CF] rounded-md overflow-hidden h-full">
-                    <img src={IMG[ROOM_KEYS[i] ?? 'room1']} alt={room.name} loading="lazy" className="w-full aspect-[4/3] object-cover bg-[#EBEEF6]" />
-                    <figcaption className="p-4 flex items-center justify-between gap-3">
-                      <span data-field={`rooms.items.${i}.name`} className="text-base font-semibold leading-6">{room.name}</span>
-                      <span data-field={`rooms.items.${i}.meta`} className="text-xs font-medium text-[#43474E] text-right">{room.meta}</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </ul>
+            <MenuPager
+              items={t.rooms.items}
+              pageSize={3}
+              mobilePageSize={2}
+              path="rooms.items"
+              unit="room"
+              lang={activeLang}
+              accent="#022448"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {page.map((room, i) => {
+                    const idx = start + i;
+                    return (
+                      <Reveal as="li" key={idx} variant="fade-up" delay={i * 120}>
+                        <figure className="m-0 bg-white border border-[#C4C6CF] rounded-md overflow-hidden h-full flex flex-col">
+                          <div className="aspect-[4/3] overflow-hidden bg-[#EBEEF6]">
+                            <RoomPhoto src={roomImage(ROOM_IMAGES, idx, room)} alt={room.name} name={room.name} accent="#022448" className="w-full h-full object-cover" />
+                          </div>
+                          <figcaption className="p-4 flex flex-col gap-3 flex-1">
+                            <span className="flex items-center justify-between gap-3">
+                              <span data-field={`rooms.items.${idx}.name`} className="text-base font-semibold leading-6">{room.name}</span>
+                              <span data-field={`rooms.items.${idx}.meta`} className="text-xs font-medium text-[#43474E] text-right">{room.meta}</span>
+                            </span>
+                            <a
+                              href="#booking-request"
+                              onClick={() => prefillBooking(room.name)}
+                              data-track="room_book"
+                              className="mt-auto inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded border border-[#022448] text-[#022448] hover:bg-[#EBEEF6] transition-colors text-sm font-medium"
+                            >
+                              <CalendarCheck aria-hidden className="w-4 h-4" />
+                              {bl.bookThis}
+                            </a>
+                          </figcaption>
+                        </figure>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 
@@ -269,6 +304,16 @@ export default function Villa11({ lang = 'vi' }: Props) {
             </ul>
           </div>
         </section>
+
+        {/* ── Mini ERP — form yêu cầu đặt phòng (về Dashboard + email chủ site) ── */}
+        <BookingRequest
+          lang={activeLang}
+          rooms={t.rooms.items.map(r => r.name)}
+          accent="#022448"
+          hostPhone={t.contact.phone}
+          className="py-14 md:py-24 bg-[#F8F9FF] border-t border-[#C4C6CF]"
+          innerClassName="max-w-[1240px]"
+        />
 
         {/* ── 5. Đánh giá (nền tối) ── */}
         <section id="reviews" data-section="reviews" aria-labelledby="hgh-reviews-title" className="py-14 md:py-24 bg-[#101419] text-[#F8F9FF] scroll-mt-16">

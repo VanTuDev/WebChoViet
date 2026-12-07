@@ -4,6 +4,9 @@ import {
   Mountain, Waves, ArrowRight,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, createMenuImageResolver } from '../../_shared/menu';
+import { RoomPhoto } from '../../_shared/rooms';
+import { BookingRequest, prefillBooking, getBookingLabels, useBookingInView, FLOATING_HIDDEN } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -53,6 +56,8 @@ const AMENITY_ICONS = [Wifi, Car, Flame, Plane, ShieldCheck, Compass, Wind, Coff
 const CONTACT_ICONS = [MapPin, Plane, Phone];
 const REVIEW_AVATARS = ['avatar1', 'avatar2', 'avatar3'] as const;
 const ROOM_IMAGE_KEYS = ['room1', 'room2', 'room3', 'room4'] as const;
+/** Ảnh phòng theo vị trí (chủ site thêm/bớt phòng tuỳ ý) — phòng mới chưa có ảnh hiện ô minh hoạ, không mượn ảnh phòng mẫu */
+const ROOM_IMAGES = { path: 'rooms.items', defaults: ROOM_IMAGE_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: ROOM_IMAGE_KEYS };
 const GALLERY_KEYS = ['gallery1', 'gallery2', 'gallery3', 'gallery4'] as const;
 
 export default function Villa4({ lang = 'vi' }: Props) {
@@ -60,6 +65,9 @@ export default function Villa4({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+  const roomImage = createMenuImageResolver(images);
+  const bl = getBookingLabels(activeLang);
+  const bookingInView = useBookingInView();
 
   return (
     <div className="bg-[#faf9f6] text-[#1a1c1a] antialiased overflow-x-hidden">
@@ -77,7 +85,7 @@ export default function Villa4({ lang = 'vi' }: Props) {
           <a
             data-track="cta_nav_book"
             data-field="nav.cta"
-            href="#contact"
+            href="#booking-request"
             className="bg-[#56642b] text-white px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all duration-300 active:scale-95"
           >
             {t.nav.cta}
@@ -106,7 +114,7 @@ export default function Villa4({ lang = 'vi' }: Props) {
               <a
                 data-track="cta_hero_book"
                 data-field="hero.btnPrimary"
-                href="#contact"
+                href="#booking-request"
                 className="bg-[#56642b] text-white px-10 py-4 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all shadow-xl"
               >
                 {t.hero.btnPrimary}
@@ -204,37 +212,49 @@ export default function Villa4({ lang = 'vi' }: Props) {
             <h2 data-field="rooms.title" className="text-3xl md:text-4xl font-light mt-3">{t.rooms.title}</h2>
             <p data-field="rooms.subtitle" className="text-[#46483c] font-light mt-4 max-w-xl mx-auto">{t.rooms.subtitle}</p>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {t.rooms.items.map((room, i) => {
-              const imgKey = ROOM_IMAGE_KEYS[i] ?? 'room1';
-              return (
-                <Reveal key={i} variant="fade-up" delay={i * 100} className="bg-white rounded-[2rem] overflow-hidden shadow-[0_20px_40px_-10px_rgba(86,100,43,0.1)] flex flex-col">
-                  <div className="h-56 overflow-hidden">
-                    <img
-                      src={IMG[imgKey as keyof typeof IMG]}
-                      alt={room.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-8 flex flex-col flex-1">
-                    <h3 data-field={`rooms.items.${i}.name`} className="text-xl font-light text-[#56642b] mb-2">{room.name}</h3>
-                    <p data-field={`rooms.items.${i}.desc`} className="text-sm font-light text-[#46483c] leading-relaxed mb-6 flex-1">{room.desc}</p>
-                    <div className="flex items-center justify-between pt-4 border-t border-[#c6c8b8]/40">
-                      <div className="flex items-center gap-2 text-[#46483c] text-xs">
-                        <Users aria-hidden className="w-4 h-4" />
-                        <span data-field={`rooms.items.${i}.capacity`}>{room.capacity}</span>
-                      </div>
-                      <div className="flex items-baseline gap-1">
-                        <span data-field={`rooms.items.${i}.price`} className="text-lg font-medium text-[#56642b]">{room.price}</span>
-                        <span data-field={`rooms.items.${i}.unit`} className="text-xs text-[#46483c]">{room.unit}</span>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+          <MenuPager
+            items={t.rooms.items}
+            pageSize={4}
+            mobilePageSize={2}
+            path="rooms.items"
+            unit="room"
+            lang={activeLang}
+            accent="#56642b"
+            renderPage={(page, start) => (
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {page.map((room, i) => {
+                  const idx = start + i;
+                  return (
+                    <Reveal as="li" key={idx} variant="fade-up" delay={i * 100} className="bg-white rounded-[2rem] overflow-hidden shadow-[0_20px_40px_-10px_rgba(86,100,43,0.1)] flex flex-col">
+                      <article className="flex flex-col flex-1">
+                        <div className="h-56 overflow-hidden">
+                          <RoomPhoto src={roomImage(ROOM_IMAGES, idx, room)} alt={room.name} name={room.name} accent="#56642b" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        <div className="p-8 flex flex-col flex-1">
+                          <h3 data-field={`rooms.items.${idx}.name`} className="text-xl font-light text-[#56642b] mb-2">{room.name}</h3>
+                          <p data-field={`rooms.items.${idx}.desc`} className="text-sm font-light text-[#46483c] leading-relaxed mb-6 flex-1">{room.desc}</p>
+                          <div className="flex items-center justify-between pt-4 border-t border-[#c6c8b8]/40">
+                            <div className="flex items-center gap-2 text-[#46483c] text-xs">
+                              <Users aria-hidden className="w-4 h-4" />
+                              <span data-field={`rooms.items.${idx}.capacity`}>{room.capacity}</span>
+                            </div>
+                            <div className="flex items-baseline gap-1">
+                              <span data-field={`rooms.items.${idx}.price`} className="text-lg font-medium text-[#56642b]">{room.price}</span>
+                              <span data-field={`rooms.items.${idx}.unit`} className="text-xs text-[#46483c]">{room.unit}</span>
+                            </div>
+                          </div>
+                          <a href="#booking-request" onClick={() => prefillBooking(room.name)} data-track="room_book" className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#56642b]/30 px-4 py-2.5 text-sm font-medium text-[#56642b] hover:bg-[#56642b] hover:text-white transition-colors">
+                            {bl.bookThis}
+                            <CalendarCheck aria-hidden className="w-4 h-4" />
+                          </a>
+                        </div>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            )}
+          />
         </section>
 
         {/* Amenities */}
@@ -330,6 +350,16 @@ export default function Villa4({ lang = 'vi' }: Props) {
           </div>
         </section>
 
+        {/* Mini ERP — form yêu cầu đặt phòng (về Dashboard + email chủ site) */}
+        <BookingRequest
+          lang={activeLang}
+          rooms={t.rooms.items.map(r => r.name)}
+          accent="#56642b"
+          hostPhone={t.contact.phone}
+          className="py-20"
+          innerClassName="max-w-7xl"
+        />
+
         {/* Contact & Map */}
         <section data-section="contact" className="py-20 bg-[#f4f3f1]" id="contact">
           <div className="px-6 md:px-16 max-w-7xl mx-auto">
@@ -368,7 +398,7 @@ export default function Villa4({ lang = 'vi' }: Props) {
                   <a
                     data-track="cta_book"
                     data-field="contact.btnBook"
-                    href="#rooms"
+                    href="#booking-request"
                     className="inline-flex items-center gap-2 border border-[#56642b] text-[#56642b] text-sm font-medium px-8 py-3 rounded-full hover:bg-[#56642b]/5 transition-all"
                   >
                     <CalendarCheck aria-hidden className="w-4 h-4" />
@@ -423,9 +453,9 @@ export default function Villa4({ lang = 'vi' }: Props) {
       {/* Mobile booking FAB */}
       <a
         data-track="cta_fab_book"
-        href="#contact"
+        href="#booking-request"
         aria-label={t.nav.cta}
-        className="fixed bottom-6 right-6 bg-[#56642b] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-[0_20px_40px_-10px_rgba(86,100,43,0.4)] hover:scale-110 transition-transform z-40 md:hidden"
+        className={`fixed bottom-6 right-6 bg-[#56642b] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-[0_20px_40px_-10px_rgba(86,100,43,0.4)] hover:scale-110 transition-all duration-300 z-40 md:hidden ${bookingInView ? FLOATING_HIDDEN : ''}`}
       >
         <CalendarCheck aria-hidden className="w-7 h-7" />
       </a>

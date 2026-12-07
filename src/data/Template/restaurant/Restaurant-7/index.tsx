@@ -1,5 +1,7 @@
 import { MapPin, Phone, Mail, Quote, Facebook, Instagram, Youtube, Menu } from 'lucide-react';
+import { useState } from 'react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -25,6 +27,8 @@ const DEFAULT_IMGS = {
 
 /** Icon liên hệ & mạng xã hội — nằm ngoài i18n vì không phải nội dung dịch */
 const CONTACT_ICONS = [MapPin, Phone, Mail];
+/** Số món hiển thị cạnh ảnh nổi bật — đúng thiết kế gốc */
+const SIDE_COUNT = 4;
 const SOCIAL_ICONS = [Instagram, Facebook, Youtube];
 
 export default function Restaurant7({ lang = 'vi' }: Props) {
@@ -32,6 +36,38 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+
+  // ── Thực đơn co giãn: 4 món đầu cạnh ảnh nổi bật (bố cục gốc), phần còn lại chia trang bên dưới ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const menuItems = Array.isArray(t.menuSection.items) ? t.menuSection.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const sideItems = visible.slice(0, SIDE_COUNT);
+  const restItems = visible.slice(SIDE_COUNT);
+  const restIndexes = restItems.map(v => v.index);
+
+  function renderItemRow(item: (typeof menuItems)[number], i: number) {
+    return (
+      <article className="h-full pb-6 border-b border-[#2d2d2d] flex justify-between items-end gap-4 group">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <h4 data-field={`menuSection.items.${i}.name`} className="text-xl font-semibold group-hover:text-[#ffb3b4] transition-colors">{item.name}</h4>
+            {hasText(item.tag) && (
+              <span data-field={`menuSection.items.${i}.tag`} className="bg-[#5b4040] text-[10px] px-2 py-0.5 text-white tracking-tighter uppercase">
+                {item.tag}
+              </span>
+            )}
+          </div>
+          {hasText(item.desc) && <p data-field={`menuSection.items.${i}.desc`} className="text-[#c6c6c7] text-sm italic">{item.desc}</p>}
+        </div>
+        {hasText(item.price) && (
+          <span data-field={`menuSection.items.${i}.price`} className="text-[#ffb3b4] text-xl font-semibold shrink-0">{item.price}</span>
+        )}
+      </article>
+    );
+  }
 
   const contactRows = [
     { label: t.contact.addressLabel, value: t.contact.address, field: 'contact.address' },
@@ -110,16 +146,29 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
           <div className="max-w-[1200px] mx-auto px-6 md:px-16">
             <div className="text-center mb-16">
               <h2 data-field="menuSection.title" className="text-3xl md:text-5xl font-bold text-[#ffb3b4] mb-4">{t.menuSection.title}</h2>
-              <div className="flex justify-center gap-8 border-b border-[#5b4040] pb-2 overflow-x-auto">
-                {t.menuSection.tabs.map((tab, i) => (
-                  <button
-                    key={i}
-                    data-field={`menuSection.tabs.${i}`}
-                    className={`px-4 pb-2 whitespace-nowrap text-sm font-medium transition-colors ${i === 0 ? 'text-[#ffb3b4] border-b-2 border-[#ffb3b4]' : 'text-[#e5e2e1] hover:text-[#ffb3b4]'}`}
-                  >
-                    {tab}
-                  </button>
-                ))}
+              {/* Tab: mẫu gốc là nhãn trang trí; món có nhóm thật (nhập từ ảnh menu / điền "category") → lọc thật */}
+              <div className="flex md:justify-center gap-8 border-b border-[#5b4040] pb-2 overflow-x-auto">
+                {realTabs
+                  ? [menuLabels.all, ...categories].map((label, i) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={catTab === i}
+                      onClick={() => setCatTab(i)}
+                      className={`px-4 pb-2 whitespace-nowrap text-sm font-medium transition-colors cursor-pointer ${catTab === i ? 'text-[#ffb3b4] border-b-2 border-[#ffb3b4]' : 'text-[#e5e2e1] hover:text-[#ffb3b4]'}`}
+                    >
+                      {label}
+                    </button>
+                  ))
+                  : t.menuSection.tabs.map((tab, i) => (
+                    <span
+                      key={i}
+                      data-field={`menuSection.tabs.${i}`}
+                      className={`px-4 pb-2 whitespace-nowrap text-sm font-medium ${i === 0 ? 'text-[#ffb3b4] border-b-2 border-[#ffb3b4]' : 'text-[#e5e2e1]'}`}
+                    >
+                      {tab}
+                    </span>
+                  ))}
               </div>
             </div>
 
@@ -140,31 +189,46 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
 
               {/* Menu list */}
               <div className="lg:col-span-5 space-y-8">
-                {t.menuSection.items.map((item, i) => (
-                  <div key={i} className="pb-6 border-b border-[#2d2d2d] flex justify-between items-end group cursor-pointer">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 data-field={`menuSection.items.${i}.name`} className="text-xl font-semibold group-hover:text-[#ffb3b4] transition-colors">{item.name}</h4>
-                        {item.tag && (
-                          <span data-field={`menuSection.items.${i}.tag`} className="bg-[#5b4040] text-[10px] px-2 py-0.5 text-white tracking-tighter uppercase">
-                            {item.tag}
-                          </span>
-                        )}
-                      </div>
-                      <p data-field={`menuSection.items.${i}.desc`} className="text-[#c6c6c7] text-sm italic">{item.desc}</p>
-                    </div>
-                    <span data-field={`menuSection.items.${i}.price`} className="text-[#ffb3b4] text-xl font-semibold shrink-0 pl-4">{item.price}</span>
-                  </div>
-                ))}
+                {sideItems.length > 0 && (
+                  <ul className="space-y-8">
+                    {sideItems.map(({ item, index: i }) => (
+                      <li key={i}>{renderItemRow(item, i)}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="flex justify-center md:justify-end pt-4">
-                  <a data-track="viewMenu" data-field="menuSection.viewAllBtn" href="#location"
+                  <a data-track="viewMenu" data-field="menuSection.viewAllBtn" href={restItems.length > 0 ? '#menu-full' : '#location'}
                     className="border border-white px-10 py-4 text-sm font-semibold hover:bg-white hover:text-[#131313] transition-all duration-300 text-center">
                     {t.menuSection.viewAllBtn}
                   </a>
                 </div>
               </div>
             </div>
+
+            {/* Thực đơn đầy đủ — 2 cột cùng kiểu dòng món, chia trang/xem thêm theo cài đặt site */}
+            {restItems.length > 0 && (
+              <div id="menu-full" className="mt-16 scroll-mt-24">
+                <MenuPager
+                  items={restItems}
+                  pageSize={10}
+                  mobilePageSize={5}
+                  resetKey={catTab}
+                  path="menuSection.items"
+                  sourceIndexes={restIndexes}
+                  lang={activeLang}
+                  accent="#ffb3b4"
+                  tone="dark"
+                  renderPage={(page) => (
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
+                      {page.map(({ item, index: i }) => (
+                        <li key={i}>{renderItemRow(item, i)}</li>
+                      ))}
+                    </ul>
+                  )}
+                />
+              </div>
+            )}
           </div>
         </section>
 

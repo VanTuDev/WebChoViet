@@ -1,4 +1,6 @@
 import { Clock, Phone, MapPin, UtensilsCrossed } from 'lucide-react';
+import Reveal from '../../_shared/Reveal';
+import { MenuPager, hasText, pickDishIcon } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -17,6 +19,7 @@ export default function Restaurant1({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { hero: images.hero ?? imgHero };
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
 
   return (
     <div className="min-h-screen bg-[#FFFBF5] font-sans">
@@ -58,22 +61,39 @@ export default function Restaurant1({ lang = 'vi' }: Props) {
       </section>
 
       {/* Menu */}
-      <section id="menu" data-section="menu" className="py-20 px-6">
+      <section id="menu" data-section="menu" aria-labelledby="r1-menu-title" className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 data-field="menu.title" className="text-3xl font-bold text-center text-[#7C3A1A] mb-12">{t.menu.title}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.menu.items.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-amber-100 hover:shadow-md hover:border-amber-200 transition-all group cursor-pointer"
-              >
-                <div className="mb-3"><UtensilsCrossed className="w-8 h-8 text-[#7C3A1A]" /></div>
-                <div className="font-bold text-gray-900 mb-1 group-hover:text-[#7C3A1A] transition-colors">{item.name}</div>
-                <div className="text-sm text-gray-500 mb-3 leading-relaxed">{item.desc}</div>
-                <div className="font-bold text-[#7C3A1A] text-lg">{item.price}</div>
-              </div>
-            ))}
-          </div>
+          <Reveal as="h2" variant="fade-up" id="r1-menu-title" data-field="menu.title" className="text-3xl font-bold text-center text-[#7C3A1A] mb-12">{t.menu.title}</Reveal>
+          <MenuPager
+            items={menuItems}
+            pageSize={6}
+            mobilePageSize={4}
+            path="menu.items"
+            lang={activeLang}
+            accent="#7C3A1A"
+            renderPage={(page, start) => (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {page.map((item, n) => {
+                  const i = start + n;
+                  const Icon = pickDishIcon(item.name, UtensilsCrossed);
+                  return (
+                    <Reveal
+                      as="li"
+                      key={i}
+                      variant="fade-up"
+                      delay={(n % 3) * 90}
+                      className="bg-white rounded-2xl p-6 shadow-sm border border-amber-100 hover:shadow-md hover:border-amber-200 transition-all group"
+                    >
+                      <div className="mb-3"><Icon aria-hidden className="w-8 h-8 text-[#7C3A1A]" /></div>
+                      <h3 data-field={`menu.items.${i}.name`} className="font-bold text-gray-900 mb-1 group-hover:text-[#7C3A1A] transition-colors">{item.name}</h3>
+                      {hasText(item.desc) && <p data-field={`menu.items.${i}.desc`} className="text-sm text-gray-500 mb-3 leading-relaxed">{item.desc}</p>}
+                      <p data-field={`menu.items.${i}.price`} className="font-bold text-[#7C3A1A] text-lg">{item.price}</p>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            )}
+          />
         </div>
       </section>
 

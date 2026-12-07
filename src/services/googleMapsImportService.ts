@@ -29,6 +29,12 @@ export interface AutofillResult {
   customData: Record<string, unknown>;
   /** imageSlotKey → URL ảnh cào được — merge vào site.images */
   images: Record<string, string>;
+  /**
+   * Mục đánh giá: `slots` = số ô testimonial của template, `filled` = số ô đã điền review 5 sao
+   * THẬT (nguyên văn từ Google Maps, backend chèn bằng code — không qua AI). Optional để chạy
+   * được với backend bản cũ chưa trả field này.
+   */
+  reviewStats?: { slots: number; filled: number };
 }
 
 /** Backend chờ Apify cào (tối đa ~180s) + gọi Gemini — cho dư thời gian ở FE */
@@ -47,6 +53,8 @@ export async function autofillTemplateFromGoogleMaps(
   templateSchema: Record<string, unknown>,
   imageSlots: ImageSlot[],
   signal?: AbortSignal,
+  /** Số item bắt buộc cho từng mảng, vd { "rooms.items": 6 } — chủ villa muốn đúng 6 phòng */
+  listCounts?: Record<string, number>,
 ): Promise<AutofillResult> {
   const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   const combinedSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
@@ -59,6 +67,7 @@ export async function autofillTemplateFromGoogleMaps(
         googleMapsUrl,
         templateSchema,
         imageSlots: imageSlots.map(s => ({ key: s.key, label: s.label })),
+        ...(listCounts && Object.keys(listCounts).length ? { listCounts } : {}),
       },
       signal: combinedSignal,
     },

@@ -2,10 +2,11 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   Cloud, Thermometer, CheckCircle2, MapPin, Clock, Phone, Mail, Bike, Car, Navigation,
-  CloudFog, ArrowDown, Star,
+  CloudFog, ArrowDown, Star, Coffee,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -44,6 +45,8 @@ const DEFAULT_IMGS = {
 
 const GALLERY_KEYS = ['gallery0', 'gallery1', 'gallery2', 'gallery3'] as const;
 const MENU_KEYS = ['menu0', 'menu1', 'menu2', 'menu3', 'menu4', 'menu5'] as const;
+/** Ảnh món: slot cũ "menu0-5" theo thứ tự món mẫu; món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGES = { path: 'menu.items', defaults: MENU_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: MENU_KEYS } as const;
 const MOMENT_KEYS = ['moment0', 'moment1', 'moment2'] as const;
 const GALLERY_ALTS = [
   'Misty dawn porch above a sea of clouds',
@@ -68,6 +71,8 @@ export default function Coffe13({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+  const resolveImg = createMenuImageResolver(images);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
 
   const [booked, setBooked] = useState(false);
 
@@ -164,23 +169,44 @@ export default function Coffe13({ lang = 'vi' }: Props) {
               <h2 id="menu-title" data-field="menu.title" className="text-3xl md:text-4xl font-medium text-[#703e20] mb-2">{t.menu.title}</h2>
               <p data-field="menu.subtitle" className="text-[#52443d]">{t.menu.subtitle}</p>
             </Reveal>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {t.menu.items.map((m, i) => (
-                <Reveal as="li" key={i} delay={(i % 3) * 90} className="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col group">
-                  <figure className="m-0 relative h-48 overflow-hidden">
-                    <img src={IMG[MENU_KEYS[i]]} alt={m.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <figcaption data-field={`menu.items.${i}.tag`} className="absolute bottom-3 left-3 bg-[#fdf9f3]/90 text-[#4f6351] text-[11px] font-semibold px-2.5 py-1 rounded-full">{m.tag}</figcaption>
-                  </figure>
-                  <div className="p-5 flex flex-col gap-2 flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#1c1c18] leading-snug">{m.name}</h3>
-                      <span data-field={`menu.items.${i}.price`} className="font-semibold text-[#703e20] whitespace-nowrap">{m.price}</span>
-                    </div>
-                    <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#52443d] leading-relaxed">{m.desc}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
+            <MenuPager
+              items={menuItems}
+              pageSize={6}
+              mobilePageSize={3}
+              path="menu.items"
+              lang={activeLang}
+              accent="#703e20"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {page.map((m, n) => {
+                    const i = start + n;
+                    return (
+                      <Reveal as="li" key={i} delay={(n % 3) * 90} className="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col group">
+                        <figure className="m-0 relative h-48 overflow-hidden">
+                          <MenuPhoto
+                            src={resolveImg(MENU_IMAGES, i, m)}
+                            alt={m.name}
+                            accent="#703e20"
+                            fallbackIcon={Coffee}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          {hasText(m.tag) && (
+                            <figcaption data-field={`menu.items.${i}.tag`} className="absolute bottom-3 left-3 bg-[#fdf9f3]/90 text-[#4f6351] text-[11px] font-semibold px-2.5 py-1 rounded-full">{m.tag}</figcaption>
+                          )}
+                        </figure>
+                        <div className="p-5 flex flex-col gap-2 flex-1">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 data-field={`menu.items.${i}.name`} className="text-lg font-medium text-[#1c1c18] leading-snug">{m.name}</h3>
+                            <span data-field={`menu.items.${i}.price`} className="font-semibold text-[#703e20] whitespace-nowrap">{m.price}</span>
+                          </div>
+                          {hasText(m.desc) && <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#52443d] leading-relaxed">{m.desc}</p>}
+                        </div>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

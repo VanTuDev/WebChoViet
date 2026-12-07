@@ -21,8 +21,12 @@ import {
   Map as MapIcon,
   ExternalLink,
   Star,
+  CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, createMenuImageResolver, sampleIndexOf } from '../../_shared/menu';
+import { RoomPhoto } from '../../_shared/rooms';
+import { BookingRequest, prefillBooking, getBookingLabels } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -64,6 +68,8 @@ const SUMMARY_ICONS = [
 ];
 const FACILITY_KEYS: ImgKey[] = ['facility1', 'facility2'];
 const ZONE_KEYS: ImgKey[] = ['zone1', 'zone2', 'zone3'];
+/** Ảnh khu lều theo vị trí (chủ site thêm/bớt khu tuỳ ý) — khu mới chưa có ảnh hiện ô minh hoạ */
+const ZONE_IMAGES = { path: 'zones.items', defaults: ZONE_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: ZONE_KEYS };
 /** Khu cuối (Glamping) dùng nút đất nung nổi bật, còn lại nút xanh rêu */
 const ZONE_CTA_STRONG = [false, false, true];
 const PIN_ICONS = [Tent, Sprout];
@@ -85,6 +91,8 @@ export default function Villa10({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const roomImage = createMenuImageResolver(images);
+  const bl = getBookingLabels(activeLang);
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -255,42 +263,77 @@ export default function Villa10({ lang = 'vi' }: Props) {
               </div>
               <p data-field="zones.priceRange" className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#6E3219]">{t.zones.priceRange}</p>
             </Reveal>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {t.zones.items.map((zone, i) => {
-                const strong = ZONE_CTA_STRONG[i] ?? false;
-                return (
-                  <Reveal as="li" key={i} variant="fade-up" delay={(i % 3) * 120} className="h-full">
-                    <article className="bg-white rounded-lg border border-[#D5C6B8] p-5 md:p-6 flex flex-col justify-between gap-4 h-full">
-                      <div className="flex flex-col gap-4">
-                        <img src={IMG[ZONE_KEYS[i] ?? 'zone1']} alt={zone.name} loading="lazy" className="w-full aspect-[4/3] object-cover rounded-md" />
-                        <header className="flex items-start justify-between gap-2">
-                          <div>
-                            <h3 data-field={`zones.items.${i}.name`} className={H3}>{zone.name}</h3>
-                            <p data-field={`zones.items.${i}.meta`} className="text-sm leading-[22px] text-[#53433E]">{zone.meta}</p>
+            <MenuPager
+              items={t.zones.items}
+              pageSize={3}
+              mobilePageSize={2}
+              path="zones.items"
+              unit="room"
+              lang={activeLang}
+              accent="#394B3D"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                  {page.map((zone, i) => {
+                    const idx = start + i;
+                    const strong = ZONE_CTA_STRONG[sampleIndexOf(zone, idx)] ?? false;
+                    return (
+                      <Reveal as="li" key={idx} variant="fade-up" delay={(i % 3) * 120} className="h-full">
+                        <article className="bg-white rounded-lg border border-[#D5C6B8] p-5 md:p-6 flex flex-col justify-between gap-4 h-full">
+                          <div className="flex flex-col gap-4">
+                            <div className="aspect-[4/3] overflow-hidden rounded-md">
+                              <RoomPhoto src={roomImage(ZONE_IMAGES, idx, zone)} alt={zone.name} name={zone.name} accent="#394B3D" className="w-full h-full object-cover" />
+                            </div>
+                            <header className="flex items-start justify-between gap-2">
+                              <div>
+                                <h3 data-field={`zones.items.${idx}.name`} className={H3}>{zone.name}</h3>
+                                <p data-field={`zones.items.${idx}.meta`} className="text-sm leading-[22px] text-[#53433E]">{zone.meta}</p>
+                              </div>
+                              <p data-field={`zones.items.${idx}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#394B3D] shrink-0">{zone.price}</p>
+                            </header>
+                            <p data-field={`zones.items.${idx}.desc`} className="text-sm leading-[22px] text-[#53433E] text-pretty">{zone.desc}</p>
                           </div>
-                          <p data-field={`zones.items.${i}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#394B3D] shrink-0">{zone.price}</p>
-                        </header>
-                        <p data-field={`zones.items.${i}.desc`} className="text-sm leading-[22px] text-[#53433E] text-pretty">{zone.desc}</p>
-                      </div>
-                      <a
-                        href={zaloHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-track="cta_zalo_zone"
-                        className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-medium text-white transition-colors ${
-                          strong ? 'bg-[#6E3219] hover:bg-[#370D00]' : 'bg-[#394B3D] hover:bg-[#162419]'
-                        }`}
-                      >
-                        <MessageCircle aria-hidden className="w-4 h-4" />
-                        <span data-field={`zones.items.${i}.cta`}>{zone.cta}</span>
-                      </a>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </ul>
+                          <footer className="flex flex-col gap-2">
+                            <a
+                              href={zaloHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-track="cta_zalo_zone"
+                              className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-medium text-white transition-colors ${
+                                strong ? 'bg-[#6E3219] hover:bg-[#370D00]' : 'bg-[#394B3D] hover:bg-[#162419]'
+                              }`}
+                            >
+                              <MessageCircle aria-hidden className="w-4 h-4" />
+                              <span data-field={`zones.items.${idx}.cta`}>{zone.cta}</span>
+                            </a>
+                            <a
+                              href="#booking-request"
+                              onClick={() => prefillBooking(zone.name)}
+                              data-track="room_book"
+                              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-medium text-[#394B3D] border border-[#394B3D]/40 hover:bg-[#F6ECD1] transition-colors"
+                            >
+                              <CalendarCheck aria-hidden className="w-4 h-4" />
+                              {bl.bookThis}
+                            </a>
+                          </footer>
+                        </article>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
+
+        {/* ── Mini ERP — form yêu cầu đặt chỗ (về Dashboard + email chủ site) ── */}
+        <BookingRequest
+          lang={activeLang}
+          rooms={t.zones.items.map(z => z.name)}
+          accent="#394B3D"
+          hostPhone={t.contact.phone}
+          className="py-14 md:py-24 bg-[#F6ECD1] border-t border-[#D5C6B8]"
+          innerClassName="max-w-[1240px]"
+        />
 
         {/* ── 5. Đánh giá ── */}
         <section id="reviews" data-section="reviews" aria-labelledby="hbc-reviews-title" className="py-14 md:py-24 bg-[#F4EDE0] border-t border-[#D5C6B8] scroll-mt-4">

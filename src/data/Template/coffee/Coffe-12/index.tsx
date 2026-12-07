@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, hasText, pickDishIcon, sampleIndexOf } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -53,6 +54,9 @@ export default function Coffe12({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
+  // Ô địa chỉ dùng cho nút chỉ đường — an toàn khi chủ quán xoá bớt dòng liên hệ
+  const addressText = t.contact.items[0]?.text ?? '';
 
   const [registered, setRegistered] = useState(false);
   const [newsDone, setNewsDone] = useState(false);
@@ -227,23 +231,37 @@ export default function Coffe12({ lang = 'vi' }: Props) {
                 <h2 id="menu-title" data-field="menu.title" className="text-2xl md:text-3xl font-medium text-[#042217] mb-2">{t.menu.title}</h2>
                 <p data-field="menu.subtitle" className="text-[#424844] leading-relaxed">{t.menu.subtitle}</p>
               </Reveal>
-              <ul className="flex flex-col gap-3">
-                {t.menu.items.map((item, i) => {
-                  const Icon = MENU_ICONS[i] ?? Coffee;
-                  return (
-                    <Reveal as="li" key={i} delay={i * 70} className="bg-[#fff1ea] hover:bg-[#faebe3] transition-colors p-4 rounded-xl flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-4">
-                        <span className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${MENU_ICON_BG[i]}`}><Icon aria-hidden className="w-5 h-5" /></span>
-                        <div>
-                          <h3 data-field={`menu.items.${i}.name`} className="font-semibold text-[#042217]">{item.name}</h3>
-                          <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#424844]">{item.desc}</p>
-                        </div>
-                      </div>
-                      <span data-field={`menu.items.${i}.price`} className="font-semibold text-[#38684a] whitespace-nowrap">{item.price}</span>
-                    </Reveal>
-                  );
-                })}
-              </ul>
+              <MenuPager
+                items={menuItems}
+                pageSize={6}
+                mobilePageSize={5}
+                path="menu.items"
+                lang={activeLang}
+                accent="#38684a"
+                renderPage={(page, start) => (
+                  <ul className="flex flex-col gap-3">
+                    {page.map((item, n) => {
+                      const i = start + n;
+                      const s = sampleIndexOf(item, i);
+                      // Món mẫu giữ icon/màu thiết kế gốc; món chủ quán thêm → icon đoán theo tên, màu xoay vòng
+                      const Icon = MENU_ICONS[s] ?? pickDishIcon(item.name, Coffee);
+                      const iconBg = MENU_ICON_BG[s] ?? MENU_ICON_BG[i % MENU_ICON_BG.length];
+                      return (
+                        <Reveal as="li" key={i} delay={n * 70} className="bg-[#fff1ea] hover:bg-[#faebe3] transition-colors p-4 rounded-xl flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-4 min-w-0">
+                            <span className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}><Icon aria-hidden className="w-5 h-5" /></span>
+                            <div className="min-w-0">
+                              <h3 data-field={`menu.items.${i}.name`} className="font-semibold text-[#042217]">{item.name}</h3>
+                              {hasText(item.desc) && <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#424844]">{item.desc}</p>}
+                            </div>
+                          </div>
+                          <span data-field={`menu.items.${i}.price`} className="font-semibold text-[#38684a] whitespace-nowrap">{item.price}</span>
+                        </Reveal>
+                      );
+                    })}
+                  </ul>
+                )}
+              />
             </div>
           </div>
         </section>
@@ -372,10 +390,10 @@ export default function Coffe12({ lang = 'vi' }: Props) {
                     <span aria-hidden className="w-2.5 h-2.5 rounded-full bg-[#38684a] animate-pulse" /><span data-field="contact.mapBadge">{t.contact.mapBadge}</span>
                   </p>
                   <p className="absolute bottom-3 right-3 flex items-center gap-2">
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.contact.items[0].text)}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#fff8f5]/90 text-[#042217] backdrop-blur-md text-sm font-medium hover:bg-[#fff8f5] shadow flex items-center gap-1">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText)}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#fff8f5]/90 text-[#042217] backdrop-blur-md text-sm font-medium hover:bg-[#fff8f5] shadow flex items-center gap-1">
                       <MapIcon aria-hidden className="w-4 h-4" /><span data-field="contact.btnOpenMaps">{t.contact.btnOpenMaps}</span>
                     </a>
-                    <a data-track="cta_directions" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(t.contact.items[0].text)}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#042217] text-white text-sm font-medium hover:bg-[#38684a] shadow flex items-center gap-1">
+                    <a data-track="cta_directions" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addressText)}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#042217] text-white text-sm font-medium hover:bg-[#38684a] shadow flex items-center gap-1">
                       <Navigation aria-hidden className="w-4 h-4" /><span data-field="contact.btnDirections">{t.contact.btnDirections}</span>
                     </a>
                   </p>

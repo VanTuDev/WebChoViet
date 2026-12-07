@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText, pickDishIcon, sampleIndexOf } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -60,6 +61,8 @@ const FEATURE_ICONS = [Lamp, Trees, Radio];
 const SPACE_KEYS: ImgKey[] = ['space1', 'space2'];
 const SNACK_KEYS: ImgKey[] = ['snack1', 'snack2'];
 const MENU_ICONS = [Utensils, Wine];
+/** Ảnh món mồi theo thứ tự món mẫu (slot "snack1/2" cũ) — món thêm sau không mượn ảnh mẫu */
+const SNACK_IMAGES = { path: 'snacks.items', defaults: SNACK_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: SNACK_KEYS };
 
 /** Chỉ nạp Noto Sans KR/SC làm fallback chữ Hàn/Trung — font chính Be Vietnam Pro kế thừa từ lớp bọc .tpl-font */
 const CJK_FONT_URL =
@@ -80,6 +83,8 @@ export default function Restaurant12({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const resolveImg = createMenuImageResolver(images);
+  const menuGroups = Array.isArray(t.menu.groups) ? t.menu.groups : [];
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -221,14 +226,14 @@ export default function Restaurant12({ lang = 'vi' }: Props) {
               {t.snacks.items.map((s, i) => (
                 <Reveal as="li" key={i} variant="fade-up" delay={i * 120} className="h-full">
                   <article className="rounded-lg bg-[#2A1F19] border border-[#53433E] overflow-hidden flex flex-col h-full">
-                    <img src={IMG[SNACK_KEYS[i] ?? 'snack1']} alt={s.name} loading="lazy" className="w-full h-64 md:h-72 object-cover" />
+                    <MenuPhoto src={resolveImg(SNACK_IMAGES, i, s)} alt={s.name} tone="dark" className="w-full h-64 md:h-72 object-cover" />
                     <div className="p-6 flex flex-col gap-3 flex-1 justify-between">
                       <div className="flex flex-col gap-1">
                         <h3 data-field={`snacks.items.${i}.name`} className="font-bold text-[22px] leading-[30px]">{s.name}</h3>
                         <p data-field={`snacks.items.${i}.desc`} className="text-sm leading-[22px] text-[#D5C6B8] text-pretty">{s.desc}</p>
                       </div>
                       <footer className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#53433E]">
-                        <span data-field={`snacks.items.${i}.note`} className="text-xs font-semibold text-[#E5B869]">{s.note}</span>
+                        {hasText(s.note) ? <span data-field={`snacks.items.${i}.note`} className="text-xs font-semibold text-[#E5B869]">{s.note}</span> : <span />}
                         <span data-field={`snacks.items.${i}.price`} className="font-semibold tabular-nums">{s.price}</span>
                       </footer>
                     </div>
@@ -247,33 +252,65 @@ export default function Restaurant12({ lang = 'vi' }: Props) {
               <h2 id="r12-menu-title" data-field="menu.title" className={H2}>{t.menu.title}</h2>
               <p data-field="menu.desc" className="text-sm md:text-base leading-[24px] text-[#53433E] text-pretty">{t.menu.desc}</p>
             </Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-              {t.menu.groups.map((g, gi) => {
-                const Icon = MENU_ICONS[gi] ?? Utensils;
-                return (
-                  <Reveal as="section" key={gi} variant="fade-up" delay={gi * 120} aria-labelledby={`r12-menu-g${gi}`} className="p-5 md:p-6 rounded-lg bg-white border border-[#D5C6B8] flex flex-col gap-4">
-                    <header className="flex items-center justify-between gap-3 pb-3 border-b border-[#D5C6B8]">
-                      <h3 id={`r12-menu-g${gi}`} className="flex items-center gap-2 font-bold text-lg leading-7">
-                        <Icon aria-hidden className="w-5 h-5 text-[#6E3219] shrink-0" />
-                        <span data-field={`menu.groups.${gi}.title`}>{g.title}</span>
-                      </h3>
-                      <span data-field="menu.currency" className="text-xs font-semibold text-[#53433E] shrink-0">{t.menu.currency}</span>
-                    </header>
-                    <ul className="flex flex-col gap-4">
-                      {g.items.map((item, ii) => (
-                        <li key={ii} className={`flex items-baseline justify-between gap-4 ${ii < g.items.length - 1 ? 'pb-3 border-b border-[#D5C6B8]/60' : ''}`}>
-                          <p className="flex flex-col">
-                            <span data-field={`menu.groups.${gi}.items.${ii}.name`} className="text-base font-semibold">{item.name}</span>
-                            <span data-field={`menu.groups.${gi}.items.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>
-                          </p>
-                          <span data-field={`menu.groups.${gi}.items.${ii}.price`} className="font-semibold tabular-nums text-[#6E3219] shrink-0">{item.price}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                );
-              })}
-            </div>
+            {/* 2 nhóm/trang như thiết kế gốc, nhiều nhóm hơn → lật trang; nhóm dài → "Xem thêm" trong nhóm */}
+            <MenuPager
+              items={menuGroups}
+              pageSize={2}
+              mobilePageSize={1}
+              path="menu.groups"
+              unit="group"
+              lang={activeLang}
+              accent="#6E3219"
+              renderPage={(page, start) => (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                  {page.map((g, n) => {
+                    const gi = start + n;
+                    // Nhóm mẫu giữ icon thiết kế; nhóm chủ quán thêm → icon đoán theo tên nhóm
+                    const sample = sampleIndexOf(g, gi);
+                    const Icon = (sample >= 0 ? MENU_ICONS[sample] : undefined) ?? pickDishIcon(g.title, Utensils);
+                    const groupItems = Array.isArray(g.items) ? g.items : [];
+                    const base = `menu.groups.${gi}.items`;
+                    return (
+                      <Reveal as="section" key={gi} variant="fade-up" delay={n * 120} aria-labelledby={`r12-menu-g${gi}`} className="p-5 md:p-6 rounded-lg bg-white border border-[#D5C6B8] flex flex-col gap-4">
+                        <header className="flex items-center justify-between gap-3 pb-3 border-b border-[#D5C6B8]">
+                          <h3 id={`r12-menu-g${gi}`} className="flex items-center gap-2 font-bold text-lg leading-7">
+                            <Icon aria-hidden className="w-5 h-5 text-[#6E3219] shrink-0" />
+                            <span data-field={`menu.groups.${gi}.title`}>{g.title}</span>
+                          </h3>
+                          {hasText(t.menu.currency) && <span data-field="menu.currency" className="text-xs font-semibold text-[#53433E] shrink-0">{t.menu.currency}</span>}
+                        </header>
+                        <MenuPager
+                          nested
+                          items={groupItems}
+                          pageSize={8}
+                          path={base}
+                          lang={activeLang}
+                          accent="#6E3219"
+                          renderPage={(rows, rowStart) => (
+                            <ul className="flex flex-col gap-4">
+                              {rows.map((item, rn) => {
+                                const ii = rowStart + rn;
+                                return (
+                                  <li key={ii} className={`flex items-baseline justify-between gap-4 ${ii < groupItems.length - 1 ? 'pb-3 border-b border-[#D5C6B8]/60' : ''}`}>
+                                    <p className="flex flex-col">
+                                      <span data-field={`${base}.${ii}.name`} className="text-base font-semibold">{item.name}</span>
+                                      {hasText(item.desc) && <span data-field={`${base}.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>}
+                                    </p>
+                                    {hasText(item.price) && (
+                                      <span data-field={`${base}.${ii}.price`} className="font-semibold tabular-nums text-[#6E3219] shrink-0">{item.price}</span>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        />
+                      </Reveal>
+                    );
+                  })}
+                </div>
+              )}
+            />
           </div>
         </section>
 

@@ -17,7 +17,12 @@
   "menu": {
     "eyebrow": "Hương Vị Chọn Lọc",
     "title": "Thực Đơn Đặc Trưng",
-    "tabs": ["Cà Phê", "Nước Uống", "Đá Xay", "Thức Ăn"],
+    "tabs": [
+      "Cà Phê",
+      "Nước Uống",
+      "Đá Xay",
+      "Thức Ăn"
+    ],
     "featured": {
       "badge": "Bán Chạy Nhất",
       "name": "Cà Phê Trứng Đặc Sản",
@@ -28,12 +33,14 @@
       {
         "name": "Cà Phê Đen Đá",
         "desc": "Chiết xuất từ hạt Arabica thượng hạng, hậu vị ngọt kéo dài.",
-        "price": "45.000 VNĐ"
+        "price": "45.000 VNĐ",
+        "category": ""
       },
       {
         "name": "Bạc Xỉu Sương Sáo",
         "desc": "Sự kết hợp giữa sữa đặc, cà phê và thạch sương sáo mát lạnh.",
-        "price": "55.000 VNĐ"
+        "price": "55.000 VNĐ",
+        "category": ""
       }
     ]
   },

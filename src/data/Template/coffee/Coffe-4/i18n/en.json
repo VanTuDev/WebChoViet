@@ -43,10 +43,30 @@
     },
     "placeholder": "For the full menu, please see at the counter. We always update new seasonal items.",
     "items": [
-      { "name": "Garden Egg Coffee", "price": "55.000đ", "desc": "Silky egg cream foam blended with rich Robusta espresso." },
-      { "name": "Tropical Fruit Tea", "price": "49.000đ", "desc": "Cold-brewed jasmine tea combined with 5 types of seasonal fresh fruit." },
-      { "name": "Coconut Milk Coffee", "price": "45.000đ", "desc": "The rich aroma of fresh coconut cream and traditional drip coffee." },
-      { "name": "Matcha Koi Garden", "price": "52.000đ", "desc": "Premium Japanese green tea powder combined with full-cream fresh milk." }
+      {
+        "name": "Garden Egg Coffee",
+        "price": "55.000đ",
+        "desc": "Silky egg cream foam blended with rich Robusta espresso.",
+        "category": ""
+      },
+      {
+        "name": "Tropical Fruit Tea",
+        "price": "49.000đ",
+        "desc": "Cold-brewed jasmine tea combined with 5 types of seasonal fresh fruit.",
+        "category": ""
+      },
+      {
+        "name": "Coconut Milk Coffee",
+        "price": "45.000đ",
+        "desc": "The rich aroma of fresh coconut cream and traditional drip coffee.",
+        "category": ""
+      },
+      {
+        "name": "Matcha Koi Garden",
+        "price": "52.000đ",
+        "desc": "Premium Japanese green tea powder combined with full-cream fresh milk.",
+        "category": ""
+      }
     ]
   },
   "gallery": {
@@ -60,9 +80,21 @@
     "sectionTitle": "What Our Customers Say",
     "sectionSubtitle": "Authentic experiences from coffee and nature lovers.",
     "items": [
-      { "name": "Ms. Minh Anh", "role": "Regular Customer", "text": "The atmosphere here is absolutely wonderful. I can sit for hours just watching the Koi fish swim. The egg coffee is rich and exactly to my taste." },
-      { "name": "Mr. Hoàng Nam", "role": "Photographer", "text": "Thank you for creating such a wonderful relaxing space. The staff are very professional and attentive. This is the ideal weekend gathering spot for my family." },
-      { "name": "Lê Quốc Khánh", "role": "Designer", "text": "The Koi pond is well cared for, with large fish and beautiful colors. The fruit tea here is refreshing and not too sweet. A 10/10 spot for nature lovers." }
+      {
+        "name": "Ms. Minh Anh",
+        "role": "Regular Customer",
+        "text": "The atmosphere here is absolutely wonderful. I can sit for hours just watching the Koi fish swim. The egg coffee is rich and exactly to my taste."
+      },
+      {
+        "name": "Mr. Hoàng Nam",
+        "role": "Photographer",
+        "text": "Thank you for creating such a wonderful relaxing space. The staff are very professional and attentive. This is the ideal weekend gathering spot for my family."
+      },
+      {
+        "name": "Lê Quốc Khánh",
+        "role": "Designer",
+        "text": "The Koi pond is well cared for, with large fish and beautiful colors. The fruit tea here is refreshing and not too sweet. A 10/10 spot for nature lovers."
+      }
     ]
   },
   "contact": {

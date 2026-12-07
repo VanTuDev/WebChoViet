@@ -25,8 +25,12 @@ import {
   Map as MapIcon,
   ExternalLink,
   Star,
+  CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, createMenuImageResolver, sampleIndexOf } from '../../_shared/menu';
+import { RoomPhoto } from '../../_shared/rooms';
+import { BookingRequest, prefillBooking, getBookingLabels } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -57,6 +61,8 @@ type ImgKey = keyof typeof DEFAULT_IMGS;
 
 // ── Trang trí gán theo thứ tự item (không phải nội dung dịch → không nằm trong i18n) ──
 const STAY_KEYS: ImgKey[] = ['stay1', 'stay2'];
+/** Ảnh lều/nhà gỗ theo vị trí (chủ site thêm/bớt tuỳ ý) — chỗ ở mới chưa có ảnh hiện ô minh hoạ */
+const STAY_IMAGES = { path: 'stays.items', defaults: STAY_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: STAY_KEYS };
 const STAY_FEATURE_ICONS = [[Tent, Trees], [Mountain, Flame]];
 const EVENING_KEYS: ImgKey[] = ['evening1', 'evening2'];
 const AMENITY_ICONS = [Flame, ShowerHead, BedDouble, Coffee, Wifi, ParkingCircle, Drumstick, Footprints];
@@ -81,6 +87,8 @@ export default function Villa14({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const roomImage = createMenuImageResolver(images);
+  const bl = getBookingLabels(activeLang);
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -173,44 +181,69 @@ export default function Villa14({ lang = 'vi' }: Props) {
               </div>
               <p data-field="stays.priceRange" className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#394B3D]">{t.stays.priceRange}</p>
             </Reveal>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              {t.stays.items.map((stay, i) => {
-                const icons = STAY_FEATURE_ICONS[i] ?? STAY_FEATURE_ICONS[0];
-                return (
-                  <Reveal as="li" key={i} variant="fade-up" delay={i * 150} className="h-full">
-                    <article className="bg-white border border-[#D5C6B8] rounded-md overflow-hidden flex flex-col h-full">
-                      <img src={IMG[STAY_KEYS[i] ?? 'stay1']} alt={stay.name} loading="lazy" className="w-full aspect-[4/3] object-cover bg-[#EDE3D2]" />
-                      <div className="p-6 flex flex-col flex-1 gap-4">
-                        <header className="flex items-start justify-between gap-2">
-                          <div>
-                            <h3 data-field={`stays.items.${i}.name`} className={H3}>{stay.name}</h3>
-                            <p data-field={`stays.items.${i}.meta`} className="text-sm leading-[22px] text-[#53433E] mt-1">{stay.meta}</p>
+            <MenuPager
+              items={t.stays.items}
+              pageSize={2}
+              mobilePageSize={2}
+              path="stays.items"
+              unit="room"
+              lang={activeLang}
+              accent="#394B3D"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                  {page.map((stay, i) => {
+                    const idx = start + i;
+                    const icons = STAY_FEATURE_ICONS[sampleIndexOf(stay, idx)] ?? STAY_FEATURE_ICONS[0];
+                    return (
+                      <Reveal as="li" key={idx} variant="fade-up" delay={i * 150} className="h-full">
+                        <article className="bg-white border border-[#D5C6B8] rounded-md overflow-hidden flex flex-col h-full">
+                          <div className="aspect-[4/3] overflow-hidden bg-[#EDE3D2]">
+                            <RoomPhoto src={roomImage(STAY_IMAGES, idx, stay)} alt={stay.name} name={stay.name} accent="#394B3D" className="w-full h-full object-cover" />
                           </div>
-                          <p data-field={`stays.items.${i}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#394B3D] shrink-0">{stay.price}</p>
-                        </header>
-                        <ul className="flex flex-col gap-1 text-sm leading-[22px] text-[#53433E] border-t border-[#D5C6B8] pt-4">
-                          {stay.features.map((feature, fi) => {
-                            const Icon = icons[fi] ?? Trees;
-                            return (
-                              <li key={fi} className="flex items-center gap-2">
-                                <Icon aria-hidden className="w-4 h-4 text-[#394B3D] shrink-0" />
-                                <span data-field={`stays.items.${i}.features.${fi}`}>{feature}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        <footer className="mt-auto pt-2">
-                          <a href={zaloHref} target="_blank" rel="noopener noreferrer" data-track="cta_zalo_stay" className={`${BTN_FOREST} inline-flex w-full py-2.5 px-4`}>
-                            <MessageCircle aria-hidden className="w-4 h-4" />
-                            <span data-field={`stays.items.${i}.cta`}>{stay.cta}</span>
-                          </a>
-                        </footer>
-                      </div>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </ul>
+                          <div className="p-6 flex flex-col flex-1 gap-4">
+                            <header className="flex items-start justify-between gap-2">
+                              <div>
+                                <h3 data-field={`stays.items.${idx}.name`} className={H3}>{stay.name}</h3>
+                                <p data-field={`stays.items.${idx}.meta`} className="text-sm leading-[22px] text-[#53433E] mt-1">{stay.meta}</p>
+                              </div>
+                              <p data-field={`stays.items.${idx}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#394B3D] shrink-0">{stay.price}</p>
+                            </header>
+                            {(stay.features?.length ?? 0) > 0 && (
+                              <ul className="flex flex-col gap-1 text-sm leading-[22px] text-[#53433E] border-t border-[#D5C6B8] pt-4">
+                                {stay.features.map((feature, fi) => {
+                                  const Icon = icons[fi] ?? Trees;
+                                  return (
+                                    <li key={fi} className="flex items-center gap-2">
+                                      <Icon aria-hidden className="w-4 h-4 text-[#394B3D] shrink-0" />
+                                      <span data-field={`stays.items.${idx}.features.${fi}`}>{feature}</span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            )}
+                            <footer className="mt-auto pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <a href={zaloHref} target="_blank" rel="noopener noreferrer" data-track="cta_zalo_stay" className={`${BTN_FOREST} inline-flex w-full py-2.5 px-4`}>
+                                <MessageCircle aria-hidden className="w-4 h-4" />
+                                <span data-field={`stays.items.${idx}.cta`}>{stay.cta}</span>
+                              </a>
+                              <a
+                                href="#booking-request"
+                                onClick={() => prefillBooking(stay.name)}
+                                data-track="room_book"
+                                className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded border border-[#394B3D] text-[#394B3D] hover:bg-[#DCE6DD]/60 transition-colors text-sm font-medium"
+                              >
+                                <CalendarCheck aria-hidden className="w-4 h-4" />
+                                {bl.bookThis}
+                              </a>
+                            </footer>
+                          </div>
+                        </article>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 
@@ -265,6 +298,16 @@ export default function Villa14({ lang = 'vi' }: Props) {
             </ul>
           </div>
         </section>
+
+        {/* ── Mini ERP — form yêu cầu đặt chỗ (về Dashboard + email chủ site) ── */}
+        <BookingRequest
+          lang={activeLang}
+          rooms={t.stays.items.map(s => s.name)}
+          accent="#394B3D"
+          hostPhone={t.contact.phone}
+          className="py-14 md:py-24 bg-[#FAF6EE] border-t border-[#D5C6B8]"
+          innerClassName="max-w-[1240px]"
+        />
 
         {/* ── 5. Đánh giá ── */}
         <section id="reviews" data-section="reviews" aria-labelledby="trh-reviews-title" className="py-14 md:py-24 bg-[#FAF6EE] border-t border-[#D5C6B8] scroll-mt-16">

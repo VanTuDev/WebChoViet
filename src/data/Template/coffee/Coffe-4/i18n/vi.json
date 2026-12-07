@@ -43,10 +43,30 @@
     },
     "placeholder": "Menu đầy đủ vui lòng xem tại quầy. Chúng tôi luôn cập nhật các món mới theo mùa.",
     "items": [
-      { "name": "Cà Phê Trứng Sân Vườn", "price": "55.000đ", "desc": "Lớp kem trứng sánh mịn hòa quyện cùng cà phê Robusta đậm đặc." },
-      { "name": "Trà Trái Cây Nhiệt Đới", "price": "49.000đ", "desc": "Trà lài ủ lạnh kết hợp cùng 5 loại trái cây tươi mát theo mùa." },
-      { "name": "Bạc Xỉu Cốt Dừa", "price": "45.000đ", "desc": "Hương thơm béo ngậy từ cốt dừa tươi và cà phê phin truyền thống." },
-      { "name": "Matcha Koi Garden", "price": "52.000đ", "desc": "Bột trà xanh Nhật Bản cao cấp kết hợp sữa tươi nguyên kem." }
+      {
+        "name": "Cà Phê Trứng Sân Vườn",
+        "price": "55.000đ",
+        "desc": "Lớp kem trứng sánh mịn hòa quyện cùng cà phê Robusta đậm đặc.",
+        "category": ""
+      },
+      {
+        "name": "Trà Trái Cây Nhiệt Đới",
+        "price": "49.000đ",
+        "desc": "Trà lài ủ lạnh kết hợp cùng 5 loại trái cây tươi mát theo mùa.",
+        "category": ""
+      },
+      {
+        "name": "Bạc Xỉu Cốt Dừa",
+        "price": "45.000đ",
+        "desc": "Hương thơm béo ngậy từ cốt dừa tươi và cà phê phin truyền thống.",
+        "category": ""
+      },
+      {
+        "name": "Matcha Koi Garden",
+        "price": "52.000đ",
+        "desc": "Bột trà xanh Nhật Bản cao cấp kết hợp sữa tươi nguyên kem.",
+        "category": ""
+      }
     ]
   },
   "gallery": {
@@ -60,9 +80,21 @@
     "sectionTitle": "Khách Hàng Nói Gì Về Chúng Tôi",
     "sectionSubtitle": "Những trải nghiệm chân thực từ những người yêu cà phê và thiên nhiên.",
     "items": [
-      { "name": "Chị Minh Anh", "role": "Khách hàng thân thiết", "text": "Không gian ở đây thực sự quá tuyệt vời. Tôi có thể ngồi hàng giờ chỉ để ngắm đàn cá Koi bơi lội. Cà phê trứng rất đậm đà, đúng vị tôi thích." },
-      { "name": "Anh Hoàng Nam", "role": "Nhiếp ảnh gia", "text": "Cảm ơn quán đã tạo ra một không gian thư giãn tuyệt vời. Nhân viên phục vụ rất chuyên nghiệp và chu đáo. Đây là điểm hẹn cuối tuần lý tưởng cho gia đình tôi." },
-      { "name": "Lê Quốc Khánh", "role": "Designer", "text": "Hồ cá Koi được chăm sóc rất tốt, cá to và màu sắc rất đẹp. Trà trái cây ở đây thanh mát, không quá ngọt. Một địa điểm 10/10 cho những ai thích thiên nhiên." }
+      {
+        "name": "Chị Minh Anh",
+        "role": "Khách hàng thân thiết",
+        "text": "Không gian ở đây thực sự quá tuyệt vời. Tôi có thể ngồi hàng giờ chỉ để ngắm đàn cá Koi bơi lội. Cà phê trứng rất đậm đà, đúng vị tôi thích."
+      },
+      {
+        "name": "Anh Hoàng Nam",
+        "role": "Nhiếp ảnh gia",
+        "text": "Cảm ơn quán đã tạo ra một không gian thư giãn tuyệt vời. Nhân viên phục vụ rất chuyên nghiệp và chu đáo. Đây là điểm hẹn cuối tuần lý tưởng cho gia đình tôi."
+      },
+      {
+        "name": "Lê Quốc Khánh",
+        "role": "Designer",
+        "text": "Hồ cá Koi được chăm sóc rất tốt, cá to và màu sắc rất đẹp. Trà trái cây ở đây thanh mát, không quá ngọt. Một địa điểm 10/10 cho những ai thích thiên nhiên."
+      }
     ]
   },
   "contact": {

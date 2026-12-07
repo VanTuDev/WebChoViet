@@ -29,8 +29,12 @@ import {
   Navigation,
   ExternalLink,
   Star,
+  CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, createMenuImageResolver, sampleIndexOf } from '../../_shared/menu';
+import { RoomPhoto } from '../../_shared/rooms';
+import { BookingRequest, prefillBooking, getBookingLabels } from '../../_shared/booking';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -63,6 +67,8 @@ type ImgKey = keyof typeof DEFAULT_IMGS;
 
 // ── Trang trí gán theo thứ tự item (không phải nội dung dịch → không nằm trong i18n) ──
 const SPACE_IMAGE_KEYS: ImgKey[] = ['space1', 'space2', 'space3'];
+/** Ảnh phòng theo vị trí (chủ site thêm/bớt hạng phòng tuỳ ý) — phòng mới chưa có ảnh hiện ô minh hoạ */
+const SPACE_IMAGES = { path: 'spaces.items', defaults: SPACE_IMAGE_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: SPACE_IMAGE_KEYS };
 const SPACE_FEATURE_ICONS = [[Wifi, KeyRound], [Sparkles, Utensils], [Users, Car]];
 /** Nguyên căn (cuối) → gọi nhận giá đoàn; còn lại → hỏi phòng qua Zalo */
 const SPACE_CTA_CALL = [false, false, true];
@@ -90,6 +96,8 @@ export default function Villa9({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const roomImage = createMenuImageResolver(images);
+  const bl = getBookingLabels(activeLang);
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -177,50 +185,76 @@ export default function Villa9({ lang = 'vi' }: Props) {
               <p data-field="spaces.priceRange" className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#43474E]">{t.spaces.priceRange}</p>
             </Reveal>
 
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {t.spaces.items.map((space, i) => {
-                const icons = SPACE_FEATURE_ICONS[i] ?? SPACE_FEATURE_ICONS[0];
-                const isCall = SPACE_CTA_CALL[i] ?? false;
-                return (
-                  <Reveal as="li" key={i} variant="fade-up" delay={(i % 3) * 120} className="h-full">
-                    <article className="bg-white border border-[#C4C6CF] rounded-md overflow-hidden flex flex-col h-full">
-                      <img src={IMG[SPACE_IMAGE_KEYS[i] ?? 'space1']} alt={space.name} loading="lazy" className="w-full aspect-[4/3] object-cover bg-[#EBEEF6]" />
-                      <div className="p-6 flex flex-col flex-1 gap-4">
-                        <header className="flex items-start justify-between gap-2">
-                          <div>
-                            <h3 data-field={`spaces.items.${i}.name`} className={H3}>{space.name}</h3>
-                            <p data-field={`spaces.items.${i}.meta`} className="text-sm leading-[22px] text-[#43474E] mt-1">{space.meta}</p>
+            <MenuPager
+              items={t.spaces.items}
+              pageSize={3}
+              mobilePageSize={2}
+              path="spaces.items"
+              unit="room"
+              lang={activeLang}
+              accent="#022448"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                  {page.map((space, i) => {
+                    const idx = start + i;
+                    const s = sampleIndexOf(space, idx);
+                    const icons = SPACE_FEATURE_ICONS[s] ?? SPACE_FEATURE_ICONS[0];
+                    const isCall = SPACE_CTA_CALL[s] ?? false;
+                    return (
+                      <Reveal as="li" key={idx} variant="fade-up" delay={(i % 3) * 120} className="h-full">
+                        <article className="bg-white border border-[#C4C6CF] rounded-md overflow-hidden flex flex-col h-full">
+                          <div className="aspect-[4/3] overflow-hidden bg-[#EBEEF6]">
+                            <RoomPhoto src={roomImage(SPACE_IMAGES, idx, space)} alt={space.name} name={space.name} accent="#022448" className="w-full h-full object-cover" />
                           </div>
-                          <p data-field={`spaces.items.${i}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#022448] shrink-0">{space.price}</p>
-                        </header>
-                        <ul className="flex flex-col gap-1 text-sm leading-[22px] text-[#43474E] border-t border-[#C4C6CF] pt-4">
-                          {space.features.map((feature, fi) => {
-                            const Icon = icons[fi] ?? Wifi;
-                            return (
-                              <li key={fi} className="flex items-center gap-2">
-                                <Icon aria-hidden className="w-4 h-4 text-[#003A6A] shrink-0" />
-                                <span data-field={`spaces.items.${i}.features.${fi}`}>{feature}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        <footer className="mt-auto pt-2">
-                          <a
-                            href={isCall ? telHref : zaloHref}
-                            {...(isCall ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                            data-track={isCall ? 'cta_call_room' : 'cta_zalo_room'}
-                            className={`${BTN_PRIMARY} inline-flex w-full py-2.5 px-4`}
-                          >
-                            {isCall ? <Phone aria-hidden className="w-4 h-4" /> : <MessageCircle aria-hidden className="w-4 h-4" />}
-                            <span data-field={`spaces.items.${i}.cta`}>{space.cta}</span>
-                          </a>
-                        </footer>
-                      </div>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </ul>
+                          <div className="p-6 flex flex-col flex-1 gap-4">
+                            <header className="flex items-start justify-between gap-2">
+                              <div>
+                                <h3 data-field={`spaces.items.${idx}.name`} className={H3}>{space.name}</h3>
+                                <p data-field={`spaces.items.${idx}.meta`} className="text-sm leading-[22px] text-[#43474E] mt-1">{space.meta}</p>
+                              </div>
+                              <p data-field={`spaces.items.${idx}.price`} className="font-semibold tabular-nums text-[13px] leading-[18px] text-[#022448] shrink-0">{space.price}</p>
+                            </header>
+                            {(space.features?.length ?? 0) > 0 && (
+                              <ul className="flex flex-col gap-1 text-sm leading-[22px] text-[#43474E] border-t border-[#C4C6CF] pt-4">
+                                {space.features.map((feature, fi) => {
+                                  const Icon = icons[fi] ?? Wifi;
+                                  return (
+                                    <li key={fi} className="flex items-center gap-2">
+                                      <Icon aria-hidden className="w-4 h-4 text-[#003A6A] shrink-0" />
+                                      <span data-field={`spaces.items.${idx}.features.${fi}`}>{feature}</span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            )}
+                            <footer className="mt-auto pt-2 flex flex-col gap-2">
+                              <a
+                                href={isCall ? telHref : zaloHref}
+                                {...(isCall ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                                data-track={isCall ? 'cta_call_room' : 'cta_zalo_room'}
+                                className={`${BTN_PRIMARY} inline-flex w-full py-2.5 px-4`}
+                              >
+                                {isCall ? <Phone aria-hidden className="w-4 h-4" /> : <MessageCircle aria-hidden className="w-4 h-4" />}
+                                <span data-field={`spaces.items.${idx}.cta`}>{space.cta}</span>
+                              </a>
+                              <a
+                                href="#booking-request"
+                                onClick={() => prefillBooking(space.name)}
+                                data-track="room_book"
+                                className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded border border-[#022448] text-[#022448] bg-white hover:bg-[#EBEEF6] transition-colors text-sm font-medium"
+                              >
+                                <CalendarCheck aria-hidden className="w-4 h-4" />
+                                {bl.bookThis}
+                              </a>
+                            </footer>
+                          </div>
+                        </article>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 
@@ -331,6 +365,16 @@ export default function Villa9({ lang = 'vi' }: Props) {
             </Reveal>
           </div>
         </div>
+
+        {/* ── Mini ERP — form yêu cầu đặt phòng (về Dashboard + email chủ site) ── */}
+        <BookingRequest
+          lang={activeLang}
+          rooms={t.spaces.items.map(s => s.name)}
+          accent="#022448"
+          hostPhone={t.contact.phone}
+          className="py-14 md:py-24 bg-[#EBEEF6]"
+          innerClassName="max-w-[1240px]"
+        />
 
         {/* ── 6. Đánh giá (nền tối) ── */}
         <section id="reviews" data-section="reviews" aria-labelledby="atv-reviews-title" className="py-14 md:py-24 bg-[#101419] text-[#F8F9FF]">

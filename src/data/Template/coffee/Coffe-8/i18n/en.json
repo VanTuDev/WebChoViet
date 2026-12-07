@@ -17,7 +17,12 @@
   "menu": {
     "label": "Curated Flavors",
     "title": "Signature Menu",
-    "tabs": ["Coffee", "Drinks", "Frappe", "Food"],
+    "tabs": [
+      "Coffee",
+      "Drinks",
+      "Frappe",
+      "Food"
+    ],
     "featured": {
       "badge": "Best Seller",
       "name": "Signature Latte",
@@ -27,22 +32,26 @@
       {
         "name": "Salted Coffee",
         "desc": "The creamy richness of cream and a hint of sea salt blend with deep, bold bitterness.",
-        "price": "55.000đ"
+        "price": "55.000đ",
+        "category": ""
       },
       {
         "name": "Orange Lemongrass Cold Brew",
         "desc": "Cool and refreshing, perfect for a sweltering afternoon.",
-        "price": "65.000đ"
+        "price": "65.000đ",
+        "category": ""
       },
       {
         "name": "Peach Orange Lemongrass Tea",
         "desc": "A traditional favorite with crisp, sweet peach pieces and fragrant lemongrass.",
-        "price": "50.000đ"
+        "price": "50.000đ",
+        "category": ""
       },
       {
         "name": "Butter Croissant",
         "desc": "Rich with buttery aroma, flaky and light, baked fresh daily.",
-        "price": "45.000đ"
+        "price": "45.000đ",
+        "category": ""
       }
     ]
   },

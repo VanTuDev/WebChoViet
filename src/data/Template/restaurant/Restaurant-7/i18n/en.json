@@ -19,31 +19,41 @@
   },
   "menuSection": {
     "title": "A Diverse Menu",
-    "tabs": ["All", "Sashimi", "Nigiri", "Special Rolls", "Sets"],
+    "tabs": [
+      "All",
+      "Sashimi",
+      "Nigiri",
+      "Special Rolls",
+      "Sets"
+    ],
     "highlightBadge": "Best Seller",
     "highlightName": "Omakase Signature Set",
     "items": [
       {
         "name": "Bluefin Tuna Nigiri",
         "tag": "Premium",
+        "category": "",
         "desc": "Premium bluefin tuna over Koshihikari rice",
         "price": "280,000₫"
       },
       {
         "name": "Uni Roll",
         "tag": "",
+        "category": "",
         "desc": "Fresh Hokkaido sea urchin, premium nori seaweed",
         "price": "450,000₫"
       },
       {
         "name": "Dragon Roll",
         "tag": "",
+        "category": "",
         "desc": "Grilled unagi eel, avocado, signature teriyaki sauce",
         "price": "320,000₫"
       },
       {
         "name": "Wagyu Beef Tataki",
         "tag": "",
+        "category": "",
         "desc": "Lightly seared A5 wagyu beef with ponzu sauce",
         "price": "680,000₫"
       }
@@ -91,7 +101,11 @@
     "brand": "Crimson Sushi",
     "description": "Where the essence of Japanese gastronomy meets the heart of Saigon. We are committed to delivering an authentic, world-class sushi experience.",
     "linksTitle": "Links",
-    "links": ["General Terms", "Privacy Policy", "Careers"],
+    "links": [
+      "General Terms",
+      "Privacy Policy",
+      "Careers"
+    ],
     "socialTitle": "Social",
     "copy": "© 2026 Crimson Sushi. Built with VNGOWEB."
   }

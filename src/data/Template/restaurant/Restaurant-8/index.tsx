@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -67,6 +68,8 @@ const SIGNATURE_STYLE = [
   { img: 'signature1' as ImgKey, card: 'bg-[#EFE0B9] text-[#29170D]', accent: 'text-[#6E3219]', photoFirst: true },
   { img: 'signature2' as ImgKey, card: 'bg-[#DCE6DD] text-[#162419]', accent: 'text-[#394B3D]', photoFirst: false },
 ];
+/** Ảnh món đinh theo thứ tự món mẫu (slot "signature1/2" cũ) — món thêm sau không mượn ảnh mẫu */
+const SIGNATURE_IMAGES = { path: 'signature', defaults: [imgChicken, imgPork], legacyKeys: ['signature1', 'signature2'] } as const;
 const GALLERY_KEYS: ImgKey[] = ['gallery1', 'gallery2', 'gallery3', 'gallery4'];
 /** Gallery so le 7/5 — 5/7 (desktop) */
 const GALLERY_SPAN = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
@@ -90,6 +93,8 @@ export default function Restaurant8({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const resolveImg = createMenuImageResolver(images);
+  const menuGroups = Array.isArray(t.menu.groups) ? t.menu.groups : [];
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -184,7 +189,7 @@ export default function Restaurant8({ lang = 'vi' }: Props) {
               return (
                 <li key={i} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
                   <Reveal variant="zoom-in" className={`lg:col-span-7 ${s.photoFirst ? '' : 'lg:order-2'}`}>
-                    <img src={IMG[s.img]} alt={dish.name} loading="lazy" className="w-full h-64 md:h-96 object-cover rounded-lg border border-[#D5C6B8]" />
+                    <MenuPhoto src={resolveImg(SIGNATURE_IMAGES, i, dish)} alt={dish.name} accent="#6E3219" className="w-full h-64 md:h-96 object-cover rounded-lg border border-[#D5C6B8]" />
                   </Reveal>
                   <Reveal as="article" variant="fade-up" delay={120} className={`lg:col-span-5 p-6 md:p-8 rounded-lg border border-[#D5C6B8] flex flex-col justify-between gap-4 ${s.card}`}>
                     <div className="flex flex-col gap-2">
@@ -217,21 +222,56 @@ export default function Restaurant8({ lang = 'vi' }: Props) {
                 <img src={IMG.menuPhoto2} alt={t.menu.title} loading="lazy" className="w-full h-40 md:h-56 object-cover rounded-lg border border-[#53433E]" />
               </div>
             </Reveal>
-            <ul className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch">
-              {t.menu.groups.map((g, gi) => (
-                <Reveal as="li" key={gi} variant="fade-up" delay={(gi % 2) * 120} className="p-5 md:p-6 rounded-lg bg-[#2A1F19] border border-[#53433E] flex flex-col gap-4">
-                  <h3 data-field={`menu.groups.${gi}.title`} className={`${H3} text-[#E5B869] pb-2 border-b border-[#53433E]`}>{g.title}</h3>
-                  <ul className="flex flex-col gap-3">
-                    {g.items.map((item, ii) => (
-                      <li key={ii} className="flex items-baseline justify-between gap-3">
-                        <span data-field={`menu.groups.${gi}.items.${ii}.name`} className="text-base font-medium">{item.name}</span>
-                        <span data-field={`menu.groups.${gi}.items.${ii}.price`} className={`${PRICE} text-[#E5B869] shrink-0`}>{item.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-            </ul>
+            {/* Lật theo NHÓM món (4 nhóm/trang như thiết kế gốc); nhóm dài tự gọn bằng "Xem thêm" trong thẻ */}
+            <MenuPager
+              className="lg:col-span-8"
+              items={menuGroups}
+              pageSize={4}
+              mobilePageSize={2}
+              path="menu.groups"
+              unit="group"
+              lang={activeLang}
+              accent="#E5B869"
+              tone="dark"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch">
+                  {page.map((g, n) => {
+                    const gi = start + n;
+                    const groupItems = Array.isArray(g.items) ? g.items : [];
+                    const base = `menu.groups.${gi}.items`;
+                    return (
+                      <Reveal as="li" key={gi} variant="fade-up" delay={(n % 2) * 120} className="p-5 md:p-6 rounded-lg bg-[#2A1F19] border border-[#53433E] flex flex-col gap-4">
+                        <h3 data-field={`menu.groups.${gi}.title`} className={`${H3} text-[#E5B869] pb-2 border-b border-[#53433E]`}>{g.title}</h3>
+                        <MenuPager
+                          nested
+                          items={groupItems}
+                          pageSize={8}
+                          path={base}
+                          lang={activeLang}
+                          accent="#E5B869"
+                          tone="dark"
+                          renderPage={(rows, rowStart) => (
+                            <ul className="flex flex-col gap-3">
+                              {rows.map((item, rn) => {
+                                const ii = rowStart + rn;
+                                return (
+                                  <li key={ii} className="flex items-baseline justify-between gap-3">
+                                    <span data-field={`${base}.${ii}.name`} className="text-base font-medium">{item.name}</span>
+                                    {hasText(item.price) && (
+                                      <span data-field={`${base}.${ii}.price`} className={`${PRICE} text-[#E5B869] shrink-0`}>{item.price}</span>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        />
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "brand": "AURA FITNESS",
+    "link1": "科技",
+    "link2": "服务",
+    "link3": "会员",
+    "link4": "位置",
+    "cta": "立即入会"
+  },
+  "hero": {
+    "badge": "Oxidized Iron Edition",
+    "title": "锻造",
+    "titleAccent": "钢铁意志",
+    "desc": "体验五星级工业风训练空间，在锈铁与不屈精神中淬炼真正的力量。",
+    "btnPrimary": "预约免费体验",
+    "btnSecondary": "查看会员方案"
+  },
+  "tech": {
+    "title": "Aura-Sense 科技",
+    "tagline": "Advanced AI Biometrics",
+    "items": [
+      { "title": "生物特征分析", "desc": "激光传感系统追踪每一个肌肉动作，帮助优化训练姿势。" },
+      { "title": "AI 智能调重", "desc": "器械根据您的心率与实时疲劳阈值自动调整负重。" },
+      { "title": "Aura 热力图", "desc": "实时监测各区域训练密度，为您推荐最高效的训练路线。" }
+    ]
+  },
+  "programs": {
+    "title": "尊享服务",
+    "items": [
+      { "title": "私人教练", "tag": "Expert Coaching" },
+      { "title": "瑜伽与冥想", "tag": "Zen Discipline" },
+      { "title": "顶级器械", "tag": "Technogym Elite" }
+    ]
+  },
+  "membership": {
+    "title": "会员方案",
+    "subtitle": "Iron tiers for true strength",
+    "popularLabel": "热门",
+    "perMonth": "/月",
+    "ctaLabel": "立即报名",
+    "plans": [
+      {
+        "tier": "基础版",
+        "price": "1.2M",
+        "features": ["非高峰时段使用", "标准个人储物柜", "每月 InBody 体测"]
+      },
+      {
+        "tier": "标准版",
+        "price": "2.5M",
+        "features": ["全天候使用", "桑拿与按摩浴池", "每月 2 节私教课", "免费高级毛巾"]
+      },
+      {
+        "tier": "无限版",
+        "price": "5.0M",
+        "features": ["V.I.P 贵宾休息室", "无限次私人教练", "DNA 与营养分析", "优先停车"]
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "会员心声",
+    "items": [
+      {
+        "quote": "这里的空间真的很有感染力。每次走进 Aura，锈铁与工业风格都让我能量倍增 200%。",
+        "name": "Tran Quoc Bao",
+        "role": "无限版会员",
+        "rating": "5"
+      },
+      {
+        "quote": "AI 动作追踪非常精准。按照 Aura-Sense 训练计划仅 3 个月，我就明显感受到肌肉的变化。",
+        "name": "Le Minh Anh",
+        "role": "标准版会员",
+        "rating": "4.5"
+      }
+    ]
+  },
+  "contact": {
+    "title": "联系我们",
+    "locationName": "Bitexco Financial Tower",
+    "address": "胡志明市第一郡 Bitexco 金融塔 4-5-6 层",
+    "phone": "+84 1900 8888",
+    "hours": "05:00 - 23:00（每天）",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "AURA FITNESS",
+    "tagline": "Oxidized Iron Edition",
+    "copy": "© 2024 Aura Fitness - Oxidized Iron Edition. 版权所有。",
+    "link1": "条款",
+    "link2": "隐私政策",
+    "link3": "联系",
+    "link4": "门店网络"
+  }
+}

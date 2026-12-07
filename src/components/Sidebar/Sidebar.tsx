@@ -3,18 +3,19 @@
 // rail icon (trạng thái nhớ qua localStorage); mobile (<md) ẩn sidebar,
 // thay bằng thanh chip cuộn ngang MobileSidebarNav (render bên trong <main> ở AppLayout).
 import React, { useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '../../store/AppContext';
 import {
   LayoutGrid, Coffee, Sparkles, Utensils,
   Dumbbell, Heart, Home, Smile,
   TrendingUp, QrCode, Settings, HelpCircle,
-  FolderSymlink, PanelLeftClose, PanelLeftOpen, Crown,
+  FolderSymlink, PanelLeftClose, PanelLeftOpen, Crown, CalendarCheck,
 } from 'lucide-react';
 import { ROUTES } from '../../config/routes';
 import { HIDDEN_CATEGORIES } from '../../data/templates/registry';
 import SidebarPlanCard from './SidebarPlanCard';
+import { useInquirySummary } from '../../hooks/useInquirySummary';
 
 // ── Config constants ───────────────────────────────────────────────────────────
 // Label là key trong namespace common (sidebar.*) — dịch qua useTranslation bên dưới,
@@ -31,8 +32,10 @@ const MARKETPLACE_CATEGORIES: { id: string; labelKey: string; icon: React.ReactN
   { id: 'dentalClinic', labelKey: 'sidebar.categories.dental',   icon: <Smile     className="h-4 w-4 shrink-0" /> },
 ].filter(cat => !HIDDEN_CATEGORIES.has(cat.id)); // category tạm ẩn (vd thiệp cưới) — xem registry
 
-const DASHBOARD_MENUS = [
+const DASHBOARD_MENUS: { path: string; labelKey: string; icon: React.ReactNode; badge?: 'inquiries' }[] = [
   { path: ROUTES.DASHBOARD_PROJECTS,  labelKey: 'sidebar.menus.projects',  icon: <FolderSymlink className="h-4 w-4 shrink-0" /> },
+  // Mini ERP — yêu cầu đặt phòng khách gửi từ website; badge = số yêu cầu MỚI chưa xử lý
+  { path: ROUTES.DASHBOARD_BOOKINGS,  labelKey: 'sidebar.menus.bookings',  icon: <CalendarCheck className="h-4 w-4 shrink-0" />, badge: 'inquiries' },
   { path: ROUTES.DASHBOARD_ANALYTICS, labelKey: 'sidebar.menus.analytics', icon: <TrendingUp className="h-4 w-4 shrink-0" /> },
   { path: ROUTES.DASHBOARD_QRCODES,   labelKey: 'sidebar.menus.qrcodes',   icon: <QrCode className="h-4 w-4 shrink-0" /> },
   { path: ROUTES.DASHBOARD_SETTINGS,  labelKey: 'sidebar.menus.settings',  icon: <Settings className="h-4 w-4 shrink-0" /> },
@@ -117,33 +120,72 @@ function SidebarShell({
   );
 }
 
+/** Số đếm nhỏ cạnh mục menu (vd yêu cầu đặt phòng mới) — ẩn khi 0 */
+function CountBadge({ count, active, dot }: { count?: number; active: boolean; dot?: boolean }) {
+  if (!count) return null;
+  const text = count > 99 ? '99+' : String(count);
+  if (dot) {
+    return (
+      <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold leading-4 text-center ring-2 ring-white">
+        {text}
+      </span>
+    );
+  }
+  return (
+    <span className={`ml-auto shrink-0 min-w-5 h-5 px-1.5 rounded-full text-[11px] font-bold leading-5 text-center ${
+      active ? 'bg-white/25 text-white' : 'bg-amber-100 text-amber-800'
+    }`}>
+      {text}
+    </span>
+  );
+}
+
+const sidebarItemClass = (active: boolean, collapsed: boolean) =>
+  `relative w-full flex items-center rounded-xl text-sm font-medium transition-all duration-200 outline-none cursor-pointer group ${
+    collapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2.5'
+  } ${
+    active
+      ? 'bg-gradient-to-r from-fnb-red to-fnb-orange text-white shadow-md shadow-fnb-red/25 font-semibold'
+      : 'text-gray-600 hover:bg-fnb-cream hover:text-primary hover:translate-x-0.5'
+  }`;
+
+/**
+ * Mục sidebar: có `to` → `<Link>` (điều hướng trang — crawl được, mở tab mới được);
+ * không có `to` → `<button>` (hành động lọc tại chỗ, vd danh mục Marketplace).
+ */
 function SidebarItem({
-  icon, label, active, collapsed, onSelect,
+  icon, label, active, collapsed, onSelect, to, badge,
 }: {
   icon: React.ReactNode;
   label: string;
   active: boolean;
   collapsed: boolean;
-  onSelect: () => void;
+  onSelect?: () => void;
+  to?: string;
+  badge?: number;
 }) {
-  return (
-    <button
-      onClick={onSelect}
-      title={collapsed ? label : undefined}
-      className={`relative w-full flex items-center rounded-xl text-sm font-medium transition-all duration-200 outline-none cursor-pointer group ${
-        collapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2.5'
-      } ${
-        active
-          ? 'bg-gradient-to-r from-fnb-red to-fnb-orange text-white shadow-md shadow-fnb-red/25 font-semibold'
-          : 'text-gray-600 hover:bg-fnb-cream hover:text-primary hover:translate-x-0.5'
-      }`}
-    >
+  const content = (
+    <>
       {/* Vạch chỉ báo active khi thu gọn */}
       {active && collapsed && (
         <span className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-5 rounded-full bg-fnb-red" />
       )}
       {icon}
       {!collapsed && <span className="truncate">{label}</span>}
+      <CountBadge count={badge} active={active} dot={collapsed} />
+    </>
+  );
+  const title = collapsed ? (badge ? `${label} (${badge})` : label) : undefined;
+  if (to) {
+    return (
+      <Link to={to} title={title} aria-current={active ? 'page' : undefined} className={sidebarItemClass(active, collapsed)}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={onSelect} title={title} className={sidebarItemClass(active, collapsed)}>
+      {content}
     </button>
   );
 }
@@ -202,12 +244,12 @@ function MarketplaceSidebar() {
 function DashboardSidebar() {
   const { t } = useTranslation('common');
   const location = useLocation();
-  const navigate = useNavigate();
   const { collapsed, toggle } = useCollapsed();
+  const inquirySummary = useInquirySummary();
 
   return (
     <SidebarShell collapsed={collapsed} onToggle={toggle} title={t('sidebar.dashboardTitle')} tourId="dashboard-sidebar">
-      <nav className="space-y-1">
+      <nav className="space-y-1" aria-label={t('sidebar.dashboardTitle')}>
         {DASHBOARD_MENUS.map(menu => (
           <SidebarItem
             key={menu.path}
@@ -215,7 +257,8 @@ function DashboardSidebar() {
             label={t(menu.labelKey)}
             active={location.pathname === menu.path}
             collapsed={collapsed}
-            onSelect={() => navigate(menu.path)}
+            to={menu.path}
+            badge={menu.badge === 'inquiries' ? inquirySummary?.newCount : undefined}
           />
         ))}
       </nav>
@@ -229,7 +272,7 @@ function DashboardSidebar() {
 // ── Mobile: thanh chip cuộn ngang thay cho sidebar (chỉ hiện < md) ─────────────
 
 function MobileChipBar({ items, tourId }: {
-  items: { key: string; label: string; icon: React.ReactNode; active: boolean; onSelect: () => void }[];
+  items: { key: string; label: string; icon: React.ReactNode; active: boolean; onSelect?: () => void; to?: string; badge?: number }[];
   /** Móc cho hướng dẫn sử dụng lần đầu — cùng giá trị với SidebarShell để tour tìm được dù ở mobile hay desktop */
   tourId?: string;
 }) {
@@ -240,20 +283,29 @@ function MobileChipBar({ items, tourId }: {
       className="md:hidden sticky top-0 z-30 shrink-0 flex items-center gap-2 overflow-x-auto bg-surface/95 backdrop-blur-sm border-b border-outline-variant/40 px-4 py-2.5 scrollbar-none"
       aria-label={t('sidebar.quickNav')}
     >
-      {items.map(item => (
-        <button
-          key={item.key}
-          onClick={item.onSelect}
-          className={`flex items-center gap-1.5 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-            item.active
-              ? 'bg-gradient-to-r from-fnb-red to-fnb-orange text-white shadow-sm shadow-fnb-red/30'
-              : 'bg-white text-gray-600 border border-outline-variant hover:border-fnb-orange hover:text-primary'
-          }`}
-        >
-          {item.icon}
-          <span>{item.label}</span>
-        </button>
-      ))}
+      {items.map(item => {
+        const cls = `flex items-center gap-1.5 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+          item.active
+            ? 'bg-gradient-to-r from-fnb-red to-fnb-orange text-white shadow-sm shadow-fnb-red/30'
+            : 'bg-white text-gray-600 border border-outline-variant hover:border-fnb-orange hover:text-primary'
+        }`;
+        const content = (
+          <>
+            {item.icon}
+            <span>{item.label}</span>
+            {!!item.badge && (
+              <span className={`min-w-4 h-4 px-1 rounded-full text-[10px] font-bold leading-4 text-center ${item.active ? 'bg-white/25 text-white' : 'bg-amber-100 text-amber-800'}`}>
+                {item.badge > 99 ? '99+' : item.badge}
+              </span>
+            )}
+          </>
+        );
+        return item.to ? (
+          <Link key={item.key} to={item.to} aria-current={item.active ? 'page' : undefined} className={cls}>{content}</Link>
+        ) : (
+          <button key={item.key} type="button" onClick={item.onSelect} className={cls}>{content}</button>
+        );
+      })}
     </nav>
   );
 }
@@ -278,7 +330,7 @@ function MobileMarketplaceNav() {
 function MobileDashboardNav() {
   const { t } = useTranslation('common');
   const location = useLocation();
-  const navigate = useNavigate();
+  const inquirySummary = useInquirySummary();
   return (
     <MobileChipBar
       items={DASHBOARD_MENUS.map(menu => ({
@@ -286,7 +338,8 @@ function MobileDashboardNav() {
         label: t(menu.labelKey),
         icon: menu.icon,
         active: location.pathname === menu.path,
-        onSelect: () => navigate(menu.path),
+        to: menu.path,
+        badge: menu.badge === 'inquiries' ? inquirySummary?.newCount : undefined,
       }))}
       tourId="dashboard-sidebar"
     />

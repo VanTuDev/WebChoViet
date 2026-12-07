@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -63,6 +64,8 @@ type ImgKey = keyof typeof DEFAULT_IMGS;
 const HIGHLIGHT_KEYS: ImgKey[] = ['highlight1', 'highlight2', 'highlight3'];
 const HIGHLIGHT_ICONS = [[Check, Check], [Flame, Flame], [Beer, Utensils]];
 const MENU_PHOTO_KEYS: ImgKey[] = ['menuPhoto1', 'menuPhoto2'];
+/** Ảnh trang menu giấy theo thứ tự mẫu — ảnh thứ 3 trở đi chủ quán tự tải, không lặp ảnh mẫu */
+const MENU_PHOTO_IMAGES = { path: 'menu.photos', defaults: MENU_PHOTO_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: MENU_PHOTO_KEYS };
 const GALLERY_KEYS: ImgKey[] = ['gallery1', 'gallery2', 'gallery3', 'gallery4'];
 
 /** Chỉ nạp Noto Sans KR/SC làm fallback chữ Hàn/Trung — font chính Be Vietnam Pro kế thừa từ lớp bọc .tpl-font */
@@ -86,6 +89,9 @@ export default function Restaurant10({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const resolveImg = createMenuImageResolver(images);
+  const menuGroups = Array.isArray(t.menu.groups) ? t.menu.groups : [];
+  const menuPhotos = Array.isArray(t.menu.photos) ? t.menu.photos : [];
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -204,26 +210,59 @@ export default function Restaurant10({ lang = 'vi' }: Props) {
               </div>
               <p data-field="menu.note" className="text-[13px] font-semibold text-[#022448]">{t.menu.note}</p>
             </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-8">
-              {t.menu.groups.map((g, gi) => (
-                <Reveal as="section" key={gi} variant="fade-up" delay={gi * 120} aria-labelledby={`r10-menu-g${gi}`} className="bg-[#F8F9FF] border border-[#C4C6CF] rounded-md p-5 md:p-6">
-                  <h3 id={`r10-menu-g${gi}`} data-field={`menu.groups.${gi}.title`} className={`${H3} text-[#022448] pb-3 border-b border-[#C4C6CF]`}>{g.title}</h3>
-                  <ul className="divide-y divide-[#C4C6CF]">
-                    {g.items.map((item, ii) => (
-                      <li key={ii} className="py-3 flex items-center justify-between gap-3">
-                        <span data-field={`menu.groups.${gi}.items.${ii}.name`} className="text-base font-medium">{item.name}</span>
-                        <span data-field={`menu.groups.${gi}.items.${ii}.price`} className={`${PRICE} text-sm shrink-0`}>{item.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-            </div>
+            {/* Bảng niêm yết: 2 nhóm/trang như thiết kế gốc, nhiều nhóm hơn → lật trang; nhóm dài → "Xem thêm" trong nhóm */}
+            <MenuPager
+              className="mb-8"
+              items={menuGroups}
+              pageSize={2}
+              mobilePageSize={1}
+              path="menu.groups"
+              unit="group"
+              lang={activeLang}
+              accent="#022448"
+              renderPage={(page, start) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                  {page.map((g, n) => {
+                    const gi = start + n;
+                    const groupItems = Array.isArray(g.items) ? g.items : [];
+                    const base = `menu.groups.${gi}.items`;
+                    return (
+                      <Reveal as="section" key={gi} variant="fade-up" delay={n * 120} aria-labelledby={`r10-menu-g${gi}`} className="bg-[#F8F9FF] border border-[#C4C6CF] rounded-md p-5 md:p-6">
+                        <h3 id={`r10-menu-g${gi}`} data-field={`menu.groups.${gi}.title`} className={`${H3} text-[#022448] pb-3 border-b border-[#C4C6CF]`}>{g.title}</h3>
+                        <MenuPager
+                          nested
+                          items={groupItems}
+                          pageSize={8}
+                          path={base}
+                          lang={activeLang}
+                          accent="#022448"
+                          renderPage={(rows, rowStart) => (
+                            <ul className="divide-y divide-[#C4C6CF]">
+                              {rows.map((item, rn) => {
+                                const ii = rowStart + rn;
+                                return (
+                                  <li key={ii} className="py-3 flex items-center justify-between gap-3">
+                                    <span data-field={`${base}.${ii}.name`} className="text-base font-medium">{item.name}</span>
+                                    {hasText(item.price) && (
+                                      <span data-field={`${base}.${ii}.price`} className={`${PRICE} text-sm shrink-0`}>{item.price}</span>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        />
+                      </Reveal>
+                    );
+                  })}
+                </div>
+              )}
+            />
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-              {t.menu.photos.map((p, i) => (
-                <Reveal as="li" key={i} variant="zoom-in" delay={i * 120}>
+              {menuPhotos.map((p, i) => (
+                <Reveal as="li" key={i} variant="zoom-in" delay={(i % 2) * 120}>
                   <figure className="m-0 bg-[#F8F9FF] border border-[#C4C6CF] rounded-md overflow-hidden">
-                    <img src={IMG[MENU_PHOTO_KEYS[i] ?? 'menuPhoto1']} alt={p.caption} loading="lazy" className="w-full aspect-[3/4] object-cover" />
+                    <MenuPhoto src={resolveImg(MENU_PHOTO_IMAGES, i, p)} alt={p.caption} name={p.caption} accent="#022448" className="w-full aspect-[3/4] object-cover" />
                     <figcaption className="px-5 py-3 flex items-center justify-between gap-3 bg-[#F1F3FC] border-t border-[#C4C6CF]">
                       <span data-field={`menu.photos.${i}.caption`} className="text-base font-semibold">{p.caption}</span>
                       <span data-field={`menu.photos.${i}.page`} className="text-xs text-[#43474E] shrink-0">{p.page}</span>

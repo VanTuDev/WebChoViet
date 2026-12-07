@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, hasText } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -69,6 +70,7 @@ export default function Restaurant9({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const menuGroups = Array.isArray(t.menu.groups) ? t.menu.groups : [];
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -179,26 +181,61 @@ export default function Restaurant9({ lang = 'vi' }: Props) {
               <h2 id="r9-menu-title" data-field="menu.title" className={H2}>{t.menu.title}</h2>
               <p data-field="menu.desc" className="text-sm md:text-base leading-[24px] text-[#53433E] text-pretty">{t.menu.desc}</p>
             </Reveal>
-            <Reveal variant="fade-up" delay={120} className="w-full max-w-4xl p-6 md:p-8 rounded-lg bg-white border border-[#D5C6B8] grid grid-cols-1 md:grid-cols-2 gap-8">
-              {t.menu.groups.map((g, gi) => (
-                <section key={gi} aria-labelledby={`r9-menu-group-${gi}`} className="flex flex-col gap-4">
-                  <header className="flex items-center justify-between pb-2 border-b border-[#D5C6B8]">
-                    <h3 id={`r9-menu-group-${gi}`} data-field={`menu.groups.${gi}.title`} className={`${H3} ${MENU_ACCENT[gi] ?? MENU_ACCENT[0]}`}>{g.title}</h3>
-                    <span data-field="menu.currency" className="text-xs font-semibold text-[#53433E]">{t.menu.currency}</span>
-                  </header>
-                  <ul className="flex flex-col gap-4">
-                    {g.items.map((item, ii) => (
-                      <li key={ii} className={`flex items-baseline justify-between gap-3 ${ii < g.items.length - 1 ? 'pb-3 border-b border-[#D5C6B8]/60' : ''}`}>
-                        <p className="flex flex-col">
-                          <span data-field={`menu.groups.${gi}.items.${ii}.name`} className="text-base font-semibold">{item.name}</span>
-                          <span data-field={`menu.groups.${gi}.items.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>
-                        </p>
-                        <span data-field={`menu.groups.${gi}.items.${ii}.price`} className={`font-semibold tabular-nums shrink-0 ${MENU_ACCENT[gi] ?? MENU_ACCENT[0]}`}>{item.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+            {/* Cuộn thư: 2 nhóm/trang như thiết kế gốc, nhiều nhóm hơn → lật trang; nhóm dài → "Xem thêm" trong nhóm */}
+            <Reveal variant="fade-up" delay={120} className="w-full max-w-4xl p-6 md:p-8 rounded-lg bg-white border border-[#D5C6B8]">
+              <MenuPager
+                items={menuGroups}
+                pageSize={2}
+                mobilePageSize={1}
+                path="menu.groups"
+                unit="group"
+                lang={activeLang}
+                accent="#6E3219"
+                renderPage={(page, start) => (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {page.map((g, n) => {
+                      const gi = start + n;
+                      const accent = MENU_ACCENT[gi % MENU_ACCENT.length];
+                      const groupItems = Array.isArray(g.items) ? g.items : [];
+                      const base = `menu.groups.${gi}.items`;
+                      return (
+                        <section key={gi} aria-labelledby={`r9-menu-group-${gi}`} className="flex flex-col gap-4">
+                          <header className="flex items-center justify-between gap-3 pb-2 border-b border-[#D5C6B8]">
+                            <h3 id={`r9-menu-group-${gi}`} data-field={`menu.groups.${gi}.title`} className={`${H3} ${accent}`}>{g.title}</h3>
+                            {hasText(t.menu.currency) && <span data-field="menu.currency" className="text-xs font-semibold text-[#53433E]">{t.menu.currency}</span>}
+                          </header>
+                          <MenuPager
+                            nested
+                            items={groupItems}
+                            pageSize={6}
+                            path={base}
+                            lang={activeLang}
+                            accent="#6E3219"
+                            renderPage={(rows, rowStart) => (
+                              <ul className="flex flex-col gap-4">
+                                {rows.map((item, rn) => {
+                                  const ii = rowStart + rn;
+                                  return (
+                                    <li key={ii} className={`flex items-baseline justify-between gap-3 ${ii < groupItems.length - 1 ? 'pb-3 border-b border-[#D5C6B8]/60' : ''}`}>
+                                      <p className="flex flex-col">
+                                        <span data-field={`${base}.${ii}.name`} className="text-base font-semibold">{item.name}</span>
+                                        {hasText(item.desc) && <span data-field={`${base}.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>}
+                                      </p>
+                                      {hasText(item.price) && (
+                                        <span data-field={`${base}.${ii}.price`} className={`font-semibold tabular-nums shrink-0 ${accent}`}>{item.price}</span>
+                                      )}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            )}
+                          />
+                        </section>
+                      );
+                    })}
+                  </div>
+                )}
+              />
             </Reveal>
           </div>
         </section>

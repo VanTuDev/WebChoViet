@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Globe, Loader2, Search, Rocket, FileEdit, Lock, ChevronDown, Sparkles, Trash2, X,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppContext } from '../../../store/AppContext';
 import SiteConfigCard from './_components/SiteConfigCard';
+import BusinessVerificationModal from '../../../components/verification/BusinessVerificationModal';
 
 type StatusFilter = 'all' | 'published' | 'draft' | 'locked';
 type SortBy = 'updated' | 'name';
@@ -19,9 +20,26 @@ const STATUS_CHIPS: { id: StatusFilter; label: string }[] = [
 export default function ProjectsPage() {
   const navigate = useNavigate();
   const {
-    siteConfigs, siteConfigsLoaded, removeSiteConfig,
+    siteConfigs, siteConfigsLoaded, removeSiteConfig, upsertSiteConfig,
     showConfirm, showSnackbar, user,
   } = useAppContext();
+
+  // ── Xác thực kinh doanh: mở từ chip trên thẻ, hoặc từ link email "/dashboard/projects?verify=<siteId>" ──
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [verifySiteId, setVerifySiteId] = useState<string | null>(null);
+  const verifySite = verifySiteId ? siteConfigs.find(s => s.id === verifySiteId) ?? null : null;
+
+  useEffect(() => {
+    const target = searchParams.get('verify');
+    if (!target || !siteConfigsLoaded) return;
+    if (siteConfigs.some(s => s.id === target)) setVerifySiteId(target);
+    else showSnackbar('Không tìm thấy website cần xác thực trong tài khoản này.', 'error');
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      next.delete('verify');
+      return next;
+    }, { replace: true });
+  }, [searchParams, siteConfigsLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -53,7 +71,7 @@ export default function ProjectsPage() {
   const handleDeleteSiteConfig = (id: string) => {
     showConfirm({
       title: 'Xóa website?',
-      message: 'Website và toàn bộ nội dung tùy chỉnh sẽ bị xóa vĩnh viễn. Không thể khôi phục.',
+      message: 'Website, toàn bộ nội dung tùy chỉnh và các yêu cầu đặt phòng trong Mini ERP sẽ bị xóa vĩnh viễn. Không thể khôi phục.',
       confirmLabel: 'Xóa website',
       variant: 'danger',
       onConfirm: async () => {
@@ -72,7 +90,7 @@ export default function ProjectsPage() {
     if (ids.length === 0) return;
     showConfirm({
       title: `Xóa ${ids.length} website đã chọn?`,
-      message: `${ids.length} website và toàn bộ nội dung tùy chỉnh sẽ bị xóa vĩnh viễn. Không thể khôi phục.`,
+      message: `${ids.length} website, toàn bộ nội dung tùy chỉnh và các yêu cầu đặt phòng trong Mini ERP sẽ bị xóa vĩnh viễn. Không thể khôi phục.`,
       confirmLabel: `Xóa ${ids.length} website`,
       variant: 'danger',
       onConfirm: async () => {
@@ -272,11 +290,23 @@ export default function ProjectsPage() {
                 selected={selectedIds.has(site.id)}
                 selectMode={selectMode}
                 onToggleSelect={() => toggleSelect(site.id)}
+                onVerify={() => setVerifySiteId(site.id)}
               />
             ))}
           </div>
         )}
       </section>
+
+      {verifySite && (
+        <BusinessVerificationModal
+          site={verifySite}
+          onClose={() => setVerifySiteId(null)}
+          onStatusChange={status => {
+            upsertSiteConfig({ ...verifySite, verificationStatus: status });
+            if (status === 'pending') showSnackbar('Đã gửi hồ sơ xác thực — VNGOWEB sẽ báo kết quả qua email.', 'success');
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -8,7 +8,8 @@ import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, m } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronRight, Check, MousePointerClick, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, MousePointerClick } from 'lucide-react';
+import LogoMark from '../shared/LogoMark';
 import { useOnboarding } from '../../context/OnboardingContext';
 import { stepMatchesPath, type TourStep } from '../../onboarding/steps';
 
@@ -212,7 +213,7 @@ export default function TourOverlay() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-[10px] font-bold text-fnb-orange uppercase tracking-wide">
-                  <Sparkles className="h-3 w-3" />
+                  <LogoMark className="h-3" />
                   {t('tour.stepCounter', { current: stepIndex + 1, total: totalSteps })}
                 </div>
                 <h3 className="mt-0.5 text-sm font-display font-bold text-gray-900 leading-snug">

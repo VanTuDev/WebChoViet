@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "brand": "AURA FITNESS",
+    "link1": "Technology",
+    "link2": "Services",
+    "link3": "Membership",
+    "link4": "Location",
+    "cta": "Join now"
+  },
+  "hero": {
+    "badge": "Oxidized Iron Edition",
+    "title": "Forge",
+    "titleAccent": "A will of steel",
+    "desc": "Step into a five-star industrial training space, where strength is tempered by raw iron and an unbreakable spirit.",
+    "btnPrimary": "Book a free trial",
+    "btnSecondary": "See memberships"
+  },
+  "tech": {
+    "title": "Aura-Sense Technology",
+    "tagline": "Advanced AI Biometrics",
+    "items": [
+      { "title": "Biometric analysis", "desc": "Laser sensors track every muscle movement to perfect your training form." },
+      { "title": "AI load adjustment", "desc": "Machines automatically adjust the weight based on your heart rate and real-time fatigue threshold." },
+      { "title": "Aura heat map", "desc": "Live tracking of training density across every zone to suggest the most efficient route." }
+    ]
+  },
+  "programs": {
+    "title": "Signature services",
+    "items": [
+      { "title": "Personal training", "tag": "Expert Coaching" },
+      { "title": "Yoga & mindfulness", "tag": "Zen Discipline" },
+      { "title": "Elite equipment", "tag": "Technogym Elite" }
+    ]
+  },
+  "membership": {
+    "title": "Memberships",
+    "subtitle": "Iron tiers for true strength",
+    "popularLabel": "Popular",
+    "perMonth": "/month",
+    "ctaLabel": "Sign up",
+    "plans": [
+      {
+        "tier": "Basic",
+        "price": "1.2M",
+        "features": ["Off-peak hours access", "Standard personal locker", "Monthly InBody check"]
+      },
+      {
+        "tier": "Standard",
+        "price": "2.5M",
+        "features": ["24/7 access", "Sauna & jacuzzi", "2 PT sessions per month", "Free premium towels"]
+      },
+      {
+        "tier": "Infinity",
+        "price": "5.0M",
+        "features": ["V.I.P Lounge privileges", "Unlimited personal training", "DNA & nutrition analysis", "Priority parking"]
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Voices of our members",
+    "items": [
+      {
+        "quote": "This space is truly inspiring. Every time I walk into Aura I get a 200% energy boost from the raw iron and industrial vibe.",
+        "name": "Tran Quoc Bao",
+        "role": "Infinity member",
+        "rating": "5"
+      },
+      {
+        "quote": "The AI form tracking is remarkably precise. I saw clear changes in my muscles after just 3 months on the Aura-Sense program.",
+        "name": "Le Minh Anh",
+        "role": "Standard member",
+        "rating": "4.5"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "locationName": "Bitexco Financial Tower",
+    "address": "Floors 4-5-6, Bitexco Financial Tower, District 1, Ho Chi Minh City",
+    "phone": "+84 1900 8888",
+    "hours": "05:00 - 23:00 (Daily)",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "AURA FITNESS",
+    "tagline": "Oxidized Iron Edition",
+    "copy": "© 2024 Aura Fitness - Oxidized Iron Edition. All rights reserved.",
+    "link1": "Terms",
+    "link2": "Privacy policy",
+    "link3": "Contact",
+    "link4": "Our clubs"
+  }
+}

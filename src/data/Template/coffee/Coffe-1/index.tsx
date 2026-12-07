@@ -2,8 +2,9 @@ import viJson from './i18n/vi.json';
 import enJson from './i18n/en.json';
 import zhJson from './i18n/zh.json';
 import koJson from './i18n/ko.json';
-import { Map as MapIcon } from 'lucide-react';
+import { Coffee, Map as MapIcon } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver, isSampleAt, hasText } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -34,10 +35,18 @@ const IMGS = {
   gallery4: imgGallery4,
 };
 
+/** Ảnh món theo thứ tự món mẫu + key slot ảnh cũ ("Đồ uống 1-3" trong mục Ảnh của editor) */
+const DRINK_IMAGES = {
+  path: 'drinks.items',
+  defaults: [imgDrink1, imgDrink2, imgDrink3],
+  legacyKeys: ['drink1', 'drink2', 'drink3'],
+} as const;
+
 export default function Coffe1({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[lang] as Record<string, unknown>, customData) as typeof viJson;
   const img = (key: keyof typeof IMGS) => images[key] ?? IMGS[key];
+  const resolveImg = createMenuImageResolver(images);
 
   return (
     <div className="bg-[#f7f9fb] font-inter text-[#191c1e] antialiased">
@@ -111,60 +120,54 @@ export default function Coffe1({ lang = 'vi' }: Props) {
               <h2 data-field="drinks.sectionTitle" className="font-lexend text-[32px] leading-[1.3] font-semibold text-[#191c1e]">{t.drinks.sectionTitle}</h2>
               <p data-field="drinks.sectionSubtitle" className="text-base leading-[1.6] text-[#424752] max-w-2xl mx-auto">{t.drinks.sectionSubtitle}</p>
             </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Item 1 — card có hover:-translate-y nên Reveal bọc ngoài */}
-              <Reveal variant="fade-up">
-              <div className="group h-full rounded-2xl bg-white border border-[#e0e3e5] overflow-hidden hover:shadow-[0_12px_32px_rgba(46,78,63,0.08)] transition-all duration-300 hover:-translate-y-1">
-                <div className="h-64 overflow-hidden relative">
-                  <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={img('drink1')} alt={t.drinks.items[0].name} loading="lazy" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-[#2E4E3F]">{t.drinks.badgeBestseller}</div>
-                </div>
-                <div className="p-10">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 data-field="drinks.items.0.name" className="font-lexend text-2xl leading-[1.4] font-semibold text-[#191c1e]">{t.drinks.items[0].name}</h3>
-                    <span data-field="drinks.items.0.price" className="text-sm font-medium text-[#8B5A2B] bg-[#f2f4f6] px-2 py-1 rounded-md">{t.drinks.items[0].price}</span>
-                  </div>
-                  <p data-field="drinks.items.0.desc" className="text-base leading-[1.6] text-[#424752] mb-6">{t.drinks.items[0].desc}</p>
-                  <button className="w-full py-2 rounded-full border border-[#2E4E3F] text-[#2E4E3F] text-sm font-medium hover:bg-[#2E4E3F] hover:text-white transition-colors cursor-pointer">{t.drinks.addToOrder}</button>
-                </div>
-              </div>
-              </Reveal>
-
-              {/* Item 2 */}
-              <Reveal variant="fade-up" delay={120}>
-              <div className="group h-full rounded-2xl bg-white border border-[#e0e3e5] overflow-hidden hover:shadow-[0_12px_32px_rgba(46,78,63,0.08)] transition-all duration-300 hover:-translate-y-1">
-                <div className="h-64 overflow-hidden">
-                  <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={img('drink2')} alt={t.drinks.items[1].name} loading="lazy" />
-                </div>
-                <div className="p-10">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 data-field="drinks.items.1.name" className="font-lexend text-2xl leading-[1.4] font-semibold text-[#191c1e]">{t.drinks.items[1].name}</h3>
-                    <span data-field="drinks.items.1.price" className="text-sm font-medium text-[#8B5A2B] bg-[#f2f4f6] px-2 py-1 rounded-md">{t.drinks.items[1].price}</span>
-                  </div>
-                  <p data-field="drinks.items.1.desc" className="text-base leading-[1.6] text-[#424752] mb-6">{t.drinks.items[1].desc}</p>
-                  <button className="w-full py-2 rounded-full border border-[#2E4E3F] text-[#2E4E3F] text-sm font-medium hover:bg-[#2E4E3F] hover:text-white transition-colors cursor-pointer">{t.drinks.addToOrder}</button>
-                </div>
-              </div>
-              </Reveal>
-
-              {/* Item 3 */}
-              <Reveal variant="fade-up" delay={240}>
-              <div className="group h-full rounded-2xl bg-white border border-[#e0e3e5] overflow-hidden hover:shadow-[0_12px_32px_rgba(46,78,63,0.08)] transition-all duration-300 hover:-translate-y-1">
-                <div className="h-64 overflow-hidden relative">
-                  <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={img('drink3')} alt={t.drinks.items[2].name} loading="lazy" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-secondary">{t.drinks.badgeNew}</div>
-                </div>
-                <div className="p-10">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 data-field="drinks.items.2.name" className="font-lexend text-2xl leading-[1.4] font-semibold text-[#191c1e]">{t.drinks.items[2].name}</h3>
-                    <span data-field="drinks.items.2.price" className="text-sm font-medium text-[#8B5A2B] bg-[#f2f4f6] px-2 py-1 rounded-md">{t.drinks.items[2].price}</span>
-                  </div>
-                  <p data-field="drinks.items.2.desc" className="text-base leading-[1.6] text-[#424752] mb-6">{t.drinks.items[2].desc}</p>
-                  <button className="w-full py-2 rounded-full border border-[#2E4E3F] text-[#2E4E3F] text-sm font-medium hover:bg-[#2E4E3F] hover:text-white transition-colors cursor-pointer">{t.drinks.addToOrder}</button>
-                </div>
-              </div>
-              </Reveal>
-            </div>
+            <MenuPager
+              items={t.drinks.items}
+              pageSize={6}
+              mobilePageSize={3}
+              path="drinks.items"
+              lang={lang}
+              accent="#2E4E3F"
+              renderPage={(page, start) => (
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {page.map((item, n) => {
+                    const i = start + n;
+                    // Nhãn "Bán chạy"/"Mới" của thiết kế gốc chỉ gắn với đúng món mẫu — món chủ quán tự thêm/nhập không bị gắn nhãn sai sự thật
+                    const badge = isSampleAt(item, i, 0) ? t.drinks.badgeBestseller : isSampleAt(item, i, 2) ? t.drinks.badgeNew : '';
+                    return (
+                      // Card có hover:-translate-y nên Reveal bọc ngoài
+                      <Reveal as="li" key={i} variant="fade-up" delay={(n % 3) * 120}>
+                        <article className="group h-full flex flex-col rounded-2xl bg-white border border-[#e0e3e5] overflow-hidden hover:shadow-[0_12px_32px_rgba(46,78,63,0.08)] transition-all duration-300 hover:-translate-y-1">
+                          <div className="h-64 overflow-hidden relative shrink-0">
+                            <MenuPhoto
+                              src={resolveImg(DRINK_IMAGES, i, item)}
+                              alt={item.name}
+                              accent="#2E4E3F"
+                              fallbackIcon={Coffee}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            />
+                            {hasText(badge) && (
+                              <div className={`absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold ${isSampleAt(item, i, 0) ? 'text-[#2E4E3F]' : 'text-secondary'}`}>{badge}</div>
+                            )}
+                          </div>
+                          <div className="p-10 flex flex-col flex-1">
+                            <div className="flex justify-between items-start gap-3 mb-3">
+                              <h3 data-field={`drinks.items.${i}.name`} className="font-lexend text-2xl leading-[1.4] font-semibold text-[#191c1e]">{item.name}</h3>
+                              {hasText(item.price) && (
+                                <span data-field={`drinks.items.${i}.price`} className="text-sm font-medium text-[#8B5A2B] bg-[#f2f4f6] px-2 py-1 rounded-md whitespace-nowrap">{item.price}</span>
+                              )}
+                            </div>
+                            {hasText(item.desc) && (
+                              <p data-field={`drinks.items.${i}.desc`} className="text-base leading-[1.6] text-[#424752] mb-6">{item.desc}</p>
+                            )}
+                            <button className="mt-auto w-full py-2 rounded-full border border-[#2E4E3F] text-[#2E4E3F] text-sm font-medium hover:bg-[#2E4E3F] hover:text-white transition-colors cursor-pointer">{t.drinks.addToOrder}</button>
+                          </div>
+                        </article>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              )}
+            />
           </div>
         </section>
 

@@ -2,16 +2,17 @@ import { Suspense, useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Globe, Check, Loader2, Monitor, Smartphone, Save, AlertCircle, Languages, MapPin, Pencil, Eye, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import { TemplateCustomProvider } from '../../context/TemplateCustomContext';
+import { TemplateCustomProvider, readSiteSettings } from '../../context/TemplateCustomContext';
 import { saveSiteConfig, getSiteConfig, generateSlug, slugExists } from '../../services/siteConfigService';
 import { translateCustomData } from '../../services/translateService';
 import type { AutofillResult } from '../../services/googleMapsImportService';
 import { LANGUAGES, TRANSLATABLE_LANGS, hasContent } from '../../constants/languages';
-import type { SiteConfig } from '../../types';
+import type { SiteConfig, SiteVerificationStatus } from '../../types';
 import EditorPanel from './_components/EditorPanel';
 import PublishModal from './_components/PublishModal';
 import InlineEditOverlay from './_components/InlineEditOverlay';
 import GoogleMapsImportModal from './_components/GoogleMapsImportModal';
+import { getRoomList } from '../../data/Template/_shared/rooms';
 import AiAssistantWidget from './_components/AiAssistantWidget';
 import PreviewErrorBoundary from '../../components/error/PreviewErrorBoundary';
 import { generateUUID } from '../../utils/uuid';
@@ -309,6 +310,21 @@ export default function TemplateEditorPage() {
     }
   };
 
+  // ── Xác thực kinh doanh (bước không bắt buộc trong PublishModal) ─────────────
+  /** Hồ sơ xác thực gắn với site đã tồn tại trên server — site mới chưa auto-save thì lưu nháp trước */
+  const ensureSiteSaved = async (): Promise<void> => {
+    if (!site) return;
+    if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
+    const saved = await saveSiteConfig({ ...site, updatedAt: new Date().toISOString() });
+    upsertSiteConfig(saved);
+  };
+
+  const handleVerificationChange = (status: SiteVerificationStatus) => {
+    // Chỉ cập nhật state cục bộ — trạng thái xác thực do backend quản lý, không gửi lên khi lưu site
+    setSite(prev => (prev ? { ...prev, verificationStatus: status } : prev));
+    if (site) upsertSiteConfig({ ...site, verificationStatus: status });
+  };
+
   // ── Publish (called from PublishModal) ────────────────────────────────────
   const handlePublish = async (name: string): Promise<string> => {
     if (!site) return '';
@@ -428,6 +444,19 @@ export default function TemplateEditorPage() {
         contact,
       };
     });
+    // Mục đánh giá chỉ được điền review 5 sao THẬT — thiếu thì các ô còn lại vẫn là nội dung
+    // mẫu của template, phải báo rõ để chủ quán tự sửa (không để lời khen mẫu trên site thật).
+    const stats = result.reviewStats;
+    if (stats && stats.filled < stats.slots) {
+      const missing = stats.slots - stats.filled;
+      showSnackbar(
+        stats.filled === 0
+          ? `Đã tạo nội dung từ Google Maps, nhưng quán chưa có đánh giá 5 sao phù hợp — ${missing} ô đánh giá vẫn là nội dung mẫu, hãy sửa lại bằng đánh giá thật.`
+          : `Đã tạo nội dung từ Google Maps với ${stats.filled} đánh giá 5 sao thật. ${missing} ô đánh giá còn lại vẫn là nội dung mẫu, hãy sửa lại bằng đánh giá thật.`,
+        'error',
+      );
+      return;
+    }
     showSnackbar('Đã tạo nội dung tự động từ Google Maps. Kiểm tra và chỉnh sửa lại nếu cần.', 'success');
   }, [showSnackbar]);
 
@@ -540,6 +569,10 @@ export default function TemplateEditorPage() {
   const contextValue = {
     customData: (site?.customData[site?.lang] as Record<string, unknown>) ?? {},
     images: site?.images || {},
+    // Cùng cài đặt hiển thị như site thật (kiểu hiện danh sách dài: trượt / xem thêm / tất cả)
+    settings: readSiteSettings(site?.customData),
+    // Xem trước trong editor: form đặt phòng chỉ minh hoạ, không gửi yêu cầu thật
+    site: site ? { slug: site.slug, name: site.name, live: false } : undefined,
   };
 
   if (isLoading || !site) {
@@ -916,6 +949,7 @@ export default function TemplateEditorPage() {
         <GoogleMapsImportModal
           templateSchema={schema}
           imageSlots={imageSlots}
+          roomList={getRoomList(templateId)}
           onSuccess={handleGmapsAutofillSuccess}
           onClose={() => setShowGmapsModal(false)}
         />
@@ -932,6 +966,10 @@ export default function TemplateEditorPage() {
           onPublish={handlePublish}
           onCheckout={handleCheckout}
           onClose={() => setShowPublishModal(false)}
+          siteId={site.id}
+          verificationStatus={site.verificationStatus ?? 'none'}
+          ensureSiteSaved={ensureSiteSaved}
+          onVerificationChange={handleVerificationChange}
         />
       )}
 

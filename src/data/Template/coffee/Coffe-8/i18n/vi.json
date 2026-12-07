@@ -17,7 +17,12 @@
   "menu": {
     "label": "Hương vị chọn lọc",
     "title": "Thực đơn đặc sắc",
-    "tabs": ["Cà phê", "Nước uống", "Đá xay", "Thức ăn"],
+    "tabs": [
+      "Cà phê",
+      "Nước uống",
+      "Đá xay",
+      "Thức ăn"
+    ],
     "featured": {
       "badge": "Best Seller",
       "name": "Signature Latte",
@@ -27,22 +32,26 @@
       {
         "name": "Cà Phê Muối",
         "desc": "Vị béo của kem, chút mặn của muối biển hòa quyện cùng vị đắng đậm đà.",
-        "price": "55.000đ"
+        "price": "55.000đ",
+        "category": ""
       },
       {
         "name": "Cold Brew Cam Sả",
         "desc": "Thanh mát và tỉnh táo cho những buổi trưa oi ả.",
-        "price": "65.000đ"
+        "price": "65.000đ",
+        "category": ""
       },
       {
         "name": "Trà Đào Cam Sả",
         "desc": "Lựa chọn truyền thống với những miếng đào giòn ngọt và hương sả nồng nàn.",
-        "price": "50.000đ"
+        "price": "50.000đ",
+        "category": ""
       },
       {
         "name": "Bánh Sừng Bò",
         "desc": "Thơm nồng mùi bơ, xốp mềm từng lớp bánh, nướng mới mỗi ngày.",
-        "price": "45.000đ"
+        "price": "45.000đ",
+        "category": ""
       }
     ]
   },

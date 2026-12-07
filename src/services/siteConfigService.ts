@@ -15,6 +15,8 @@ interface BackendSite {
   status: SiteConfig['status'];
   isPending?: boolean;
   planLocked?: boolean;
+  verificationStatus?: SiteConfig['verificationStatus'];
+  verifiedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -32,6 +34,8 @@ function fromBackend(raw: BackendSite): SiteConfig {
     status: raw.status,
     isPending: raw.isPending,
     planLocked: raw.planLocked,
+    verificationStatus: raw.verificationStatus ?? 'none',
+    verifiedAt: raw.verifiedAt ?? null,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
   };

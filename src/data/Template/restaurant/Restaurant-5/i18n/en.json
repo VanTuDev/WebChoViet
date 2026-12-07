@@ -50,13 +50,19 @@
   "menu": {
     "title": "Signature Menu",
     "subtitle": "A refined blend of traditional ingredients and contemporary presentation.",
-    "filters": ["All", "Signature Lotus", "Seafood Elegance", "Organic Greens"],
+    "filters": [
+      "All",
+      "Signature Lotus",
+      "Seafood Elegance",
+      "Organic Greens"
+    ],
     "items": [
       {
         "name": "Royal Duck Curry",
         "price": "$18",
         "desc": "Herb-roasted duck simmered in rich coconut milk with fragrant pineapple and organic cherry tomatoes.",
         "tag": "Organic",
+        "category": "",
         "spiceLevel": 2
       },
       {
@@ -64,6 +70,7 @@
         "price": "$36",
         "desc": "Giant river prawns charcoal-grilled to perfection, served with our signature lime-chili seafood sauce.",
         "tag": "Best Seller",
+        "category": "",
         "spiceLevel": 1
       },
       {
@@ -71,6 +78,7 @@
         "price": "$9",
         "desc": "Crisp fresh lotus stems tossed with shrimp, pork, and a delicate sweet-and-sour fish sauce dressing.",
         "tag": "Vegan Option",
+        "category": "",
         "spiceLevel": 0
       }
     ]
@@ -87,10 +95,18 @@
     "dateLabel": "Arrival Date",
     "guestsLabel": "Number of Guests",
     "guestOptions": [
-      { "label": "2 guests" },
-      { "label": "4 guests" },
-      { "label": "6 guests" },
-      { "label": "Other" }
+      {
+        "label": "2 guests"
+      },
+      {
+        "label": "4 guests"
+      },
+      {
+        "label": "6 guests"
+      },
+      {
+        "label": "Other"
+      }
     ],
     "noteLabel": "Special Requests",
     "notePlaceholder": "Notes on allergies or seating preferences...",
@@ -135,9 +151,19 @@
     "brand": "Siam Flavors",
     "desc": "Crafting an upscale Thai dining space with the utmost respect for authentic local ingredients.",
     "exploreTitle": "Explore",
-    "exploreLinks": ["Signature Menu", "Private Reservations", "Restaurant Space", "Event Services"],
+    "exploreLinks": [
+      "Signature Menu",
+      "Private Reservations",
+      "Restaurant Space",
+      "Event Services"
+    ],
     "infoTitle": "Information",
-    "infoLinks": ["Privacy Policy", "Terms of Service", "Careers", "Press Kit"],
+    "infoLinks": [
+      "Privacy Policy",
+      "Terms of Service",
+      "Careers",
+      "Press Kit"
+    ],
     "contactTitle": "Contact",
     "address": "123 Pho Hue, Hai Ba Trung, Hanoi",
     "hours": "Hours: 10:00 AM - 10:30 PM",

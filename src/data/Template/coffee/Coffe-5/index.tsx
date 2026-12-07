@@ -7,7 +7,9 @@ import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import { useTemplateLang } from '../../_shared/LanguageSwitcher';
+import { Coffee } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver, getMenuLabels, hasText } from '../../_shared/menu';
 import imgMenuImgs2 from './images/menuImgs2.png';
 import imgMenuImgs3 from './images/menuImgs3.png';
 import imgMenuImgs4 from './images/menuImgs4.png';
@@ -63,13 +65,48 @@ const AVATAR_IMGS = [
 
 const MAP_IMG = imgMapImg;
 
+/** 10 món mẫu dùng xoay vòng 8 ảnh (giữ đúng giao diện mẫu); món chủ quán thêm không mượn ảnh mẫu */
+const MENU_IMAGES = {
+  path: 'menuSection.items',
+  defaults: Array.from({ length: 10 }, (_, i) => MENU_IMGS[i % MENU_IMGS.length]),
+} as const;
+
 export default function Coffe5({ lang: propLang = 'vi' }: Props) {
   // Ngôn ngữ đổi qua LanguageSwitcher chung của PublicSitePage (truyền xuống bằng prop lang),
   // không có switcher riêng trong template này.
   const { activeLang: lang } = useTemplateLang(propLang, ['vi', 'en', 'zh', 'ko'] as const);
-  const { customData, images } = useTemplateCustom();
+  const { customData, images, settings } = useTemplateCustom();
   const t = deepMerge(translations[lang] as Record<string, unknown>, customData) as typeof viJson;
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLUListElement>(null);
+  const menuMode = settings?.menuDisplay ?? 'carousel';
+  const menuLabels = getMenuLabels(lang);
+  const menuItems = Array.isArray(t.menuSection.items) ? t.menuSection.items : [];
+  const resolveImg = createMenuImageResolver(images);
+
+  function renderMenuCard(item: (typeof menuItems)[number], i: number) {
+    return (
+      <article className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group h-full">
+        <div className="h-48 overflow-hidden">
+          <MenuPhoto
+            src={resolveImg(MENU_IMAGES, i, item)}
+            alt={item.name}
+            accent="#92400e"
+            fallbackIcon={Coffee}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+        </div>
+        <div className="p-6">
+          <h3 data-field={`menuSection.items.${i}.name`} className="font-bold text-[#191c1e] text-base mb-1">{item.name}</h3>
+          <div className="flex justify-between items-center gap-3 mt-3">
+            {hasText(item.price) && <span data-field={`menuSection.items.${i}.price`} className="font-bold text-[#92400e]">{item.price}</span>}
+            <button className="ml-auto bg-[#92400e] text-white px-3 py-1 rounded-full text-xs font-medium hover:bg-[#78350f] transition-colors cursor-pointer">
+              {t.menuSection.addToCart}
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   function scrollCarousel(dir: 'prev' | 'next') {
     carouselRef.current?.scrollBy({ left: dir === 'next' ? 300 : -300, behavior: 'smooth' });
@@ -147,39 +184,50 @@ export default function Coffe5({ lang: propLang = 'vi' }: Props) {
                 <h2 data-field="menuSection.sectionTitle" className="font-lexend text-[32px] leading-[1.3] font-semibold text-[#191c1e]">{t.menuSection.sectionTitle}</h2>
                 <p data-field="menuSection.sectionSubtitle" className="text-base text-[#57534e] mt-1">{t.menuSection.sectionSubtitle}</p>
               </div>
-              <div className="flex gap-3">
-                <button onClick={() => scrollCarousel('prev')} className="w-10 h-10 rounded-full border border-[#fde68a] bg-white text-[#92400e] flex items-center justify-center hover:bg-[#FEF3C7] transition-all cursor-pointer">
-                  <span className="material-symbols-outlined">chevron_left</span>
-                </button>
-                <button onClick={() => scrollCarousel('next')} className="w-10 h-10 rounded-full border border-[#fde68a] bg-white text-[#92400e] flex items-center justify-center hover:bg-[#FEF3C7] transition-all cursor-pointer">
-                  <span className="material-symbols-outlined">chevron_right</span>
-                </button>
-              </div>
-            </Reveal>
-            <div
-              ref={carouselRef}
-              className="flex gap-6 overflow-x-auto scrollbar-hide pb-6"
-              style={{ scrollSnapType: 'x mandatory' }}
-            >
-              {(Array.isArray(t.menuSection.items) ? t.menuSection.items : []).map((item, i) => (
-                <Reveal key={i} variant="fade-up" delay={i < 4 ? i * 100 : 0} className="w-[280px] flex-shrink-0" style={{ scrollSnapAlign: 'start' }}>
-                <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group h-full">
-                  <div className="h-48 overflow-hidden">
-                    <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={images[`menuSection_items_${i}`] ?? MENU_IMGS[i % MENU_IMGS.length]} alt={item.name} loading="lazy" />
-                  </div>
-                  <div className="p-6">
-                    <h3 data-field={`menuSection.items.${i}.name`} className="font-bold text-[#191c1e] text-base mb-1">{item.name}</h3>
-                    <div className="flex justify-between items-center mt-3">
-                      <span data-field={`menuSection.items.${i}.price`} className="font-bold text-[#92400e]">{item.price}</span>
-                      <button className="bg-[#92400e] text-white px-3 py-1 rounded-full text-xs font-medium hover:bg-[#78350f] transition-colors cursor-pointer">
-                        {t.menuSection.addToCart}
-                      </button>
-                    </div>
-                  </div>
+              {/* Nút trượt chỉ có ý nghĩa ở chế độ carousel (dải ngang gốc của thiết kế) */}
+              {menuMode === 'carousel' && (
+                <div className="flex gap-3">
+                  <button type="button" aria-label={menuLabels.prev} onClick={() => scrollCarousel('prev')} className="w-10 h-10 rounded-full border border-[#fde68a] bg-white text-[#92400e] flex items-center justify-center hover:bg-[#FEF3C7] transition-all cursor-pointer">
+                    <span className="material-symbols-outlined">chevron_left</span>
+                  </button>
+                  <button type="button" aria-label={menuLabels.next} onClick={() => scrollCarousel('next')} className="w-10 h-10 rounded-full border border-[#fde68a] bg-white text-[#92400e] flex items-center justify-center hover:bg-[#FEF3C7] transition-all cursor-pointer">
+                    <span className="material-symbols-outlined">chevron_right</span>
+                  </button>
                 </div>
-                </Reveal>
-              ))}
-            </div>
+              )}
+            </Reveal>
+            {menuMode === 'carousel' ? (
+              // Thiết kế gốc đã là dải trượt ngang → nhiều món chỉ dài thêm dải, không vỡ bố cục
+              <ul
+                ref={carouselRef}
+                className="flex gap-6 overflow-x-auto scrollbar-hide pb-6"
+                style={{ scrollSnapType: 'x mandatory' }}
+              >
+                {menuItems.map((item, i) => (
+                  <Reveal as="li" key={i} variant="fade-up" delay={i < 4 ? i * 100 : 0} className="w-[280px] flex-shrink-0" style={{ scrollSnapAlign: 'start' }}>
+                    {renderMenuCard(item, i)}
+                  </Reveal>
+                ))}
+              </ul>
+            ) : (
+              <MenuPager
+                items={menuItems}
+                pageSize={8}
+                mobilePageSize={4}
+                path="menuSection.items"
+                lang={lang}
+                accent="#92400e"
+                renderPage={(page, start) => (
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {page.map((item, n) => (
+                      <Reveal as="li" key={start + n} variant="fade-up" delay={(n % 4) * 100}>
+                        {renderMenuCard(item, start + n)}
+                      </Reveal>
+                    ))}
+                  </ul>
+                )}
+              />
+            )}
           </div>
         </section>
 

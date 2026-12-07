@@ -19,31 +19,41 @@
   },
   "menuSection": {
     "title": "Thực Đơn Đa Dạng",
-    "tabs": ["Tất Cả", "Sashimi", "Nigiri", "Special Rolls", "Sets"],
+    "tabs": [
+      "Tất Cả",
+      "Sashimi",
+      "Nigiri",
+      "Special Rolls",
+      "Sets"
+    ],
     "highlightBadge": "Bán Chạy",
     "highlightName": "Omakase Signature Set",
     "items": [
       {
         "name": "Bluefin Tuna Nigiri",
         "tag": "Premium",
+        "category": "",
         "desc": "Cá ngừ vây xanh thượng hạng, gạo Koshihikari",
         "price": "280.000đ"
       },
       {
         "name": "Uni Roll",
         "tag": "",
+        "category": "",
         "desc": "Cầu gai tươi từ vùng Hokkaido, rong biển Nori cao cấp",
         "price": "450.000đ"
       },
       {
         "name": "Dragon Roll",
         "tag": "",
+        "category": "",
         "desc": "Lươn nướng Unagi, bơ sáp, sốt Teriyaki đặc trưng",
         "price": "320.000đ"
       },
       {
         "name": "Wagyu Beef Tataki",
         "tag": "",
+        "category": "",
         "desc": "Thịt bò Wagyu A5 tái nhẹ với sốt Ponzu",
         "price": "680.000đ"
       }
@@ -91,7 +101,11 @@
     "brand": "Crimson Sushi",
     "description": "Nơi hội tụ tinh hoa ẩm thực xứ Phù Tang giữa lòng Sài Gòn. Chúng tôi cam kết mang đến trải nghiệm sushi chuẩn vị và đẳng cấp nhất.",
     "linksTitle": "Liên kết",
-    "links": ["Quy định chung", "Chính sách bảo mật", "Tuyển dụng"],
+    "links": [
+      "Quy định chung",
+      "Chính sách bảo mật",
+      "Tuyển dụng"
+    ],
     "socialTitle": "Mạng xã hội",
     "copy": "© 2026 Crimson Sushi. Được tạo bởi VNGOWEB."
   }

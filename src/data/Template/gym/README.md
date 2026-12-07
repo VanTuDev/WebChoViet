@@ -20,6 +20,7 @@ sân bóng, sân tennis, hồ bơi, trung tâm thể thao đa năng.
 | `gym-2` | Crimson Peak | Miễn phí | Tông đen - đỏ crimson, glassmorphism 3D, bento công nghệ độc bản, stat bar hiệu suất |
 | `gym-3` | Terra Strength | Miễn phí | Tông bronze ấm áp cao cấp, bento 3 dịch vụ đặc quyền (gym/PT/yoga), tactile neomorphism |
 | `gym-4` | Aether Fitness | Miễn phí | Tông đen - cyan - tím vũ trụ tương lai, section công nghệ Aura-Sense, 3 chương trình Nebula Space |
+| `gym-5` | Oxidized Iron | Miễn phí | Industrial sắt rỉ tông than chì - cam gỉ sét, vân hạt gang đúc, bento 3 dịch vụ, 3 gói hội viên |
 
 ---
 

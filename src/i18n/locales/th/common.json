@@ -88,6 +88,7 @@
     },
     "menus": {
       "projects": "โปรเจกต์ของฉัน",
+      "bookings": "Mini ERP",
       "analytics": "วิเคราะห์ประสิทธิภาพ",
       "qrcodes": "จัดการ QR โค้ด",
       "settings": "ตั้งค่าระบบ",

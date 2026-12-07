@@ -17,7 +17,12 @@
   "menuSection": {
     "eyebrow": "Signature Menu",
     "title": "The Flavors of Sizzling Hearth",
-    "chips": ["Signature Broths", "Premium Beef", "Seafood", "Vegetables"],
+    "chips": [
+      "Signature Broths",
+      "Premium Beef",
+      "Seafood",
+      "Vegetables"
+    ],
     "featured": {
       "name": "Sichuan Fiery Broth",
       "desc": "A bold, fiery kick from 12 rare herbs and spices, delivering an explosive flavor experience.",
@@ -27,12 +32,14 @@
       {
         "name": "Wagyu A5 Beef",
         "desc": "Melts in your mouth",
-        "price": "$18.00"
+        "price": "$18.00",
+        "category": ""
       },
       {
         "name": "Mixed Seafood Platter",
         "desc": "Fresh from the ocean",
-        "price": "$13.00"
+        "price": "$13.00",
+        "category": ""
       }
     ],
     "viewAll": {
@@ -94,9 +101,16 @@
     "brand": "Sizzling Hearth",
     "desc": "Bringing the essence of Asian hot pot closer to every family. Quality makes the difference.",
     "companyTitle": "Company",
-    "companyLinks": ["Privacy Policy", "Terms of Service", "Sustainability"],
+    "companyLinks": [
+      "Privacy Policy",
+      "Terms of Service",
+      "Sustainability"
+    ],
     "exploreTitle": "Explore",
-    "exploreLinks": ["Careers", "Press Kit"],
+    "exploreLinks": [
+      "Careers",
+      "Press Kit"
+    ],
     "copy": "© 2026 Sizzling Hearth Hot Pot. Built with VNGOWEB."
   },
   "fab": {

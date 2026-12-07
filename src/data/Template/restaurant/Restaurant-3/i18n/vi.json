@@ -17,7 +17,12 @@
   "menuSection": {
     "eyebrow": "Thực Đơn Đặc Sắc",
     "title": "Hương Vị Sizzling Hearth",
-    "chips": ["Nước Lẩu Đặc Trưng", "Bò Cao Cấp", "Hải Sản", "Rau Củ"],
+    "chips": [
+      "Nước Lẩu Đặc Trưng",
+      "Bò Cao Cấp",
+      "Hải Sản",
+      "Rau Củ"
+    ],
     "featured": {
       "name": "Nước Lẩu Cay Tứ Xuyên",
       "desc": "Vị cay nồng nàn từ 12 loại thảo mộc quý hiếm, mang đến trải nghiệm bùng nổ vị giác.",
@@ -27,12 +32,14 @@
       {
         "name": "Thịt Bò Wagyu A5",
         "desc": "Mềm tan trong miệng",
-        "price": "450.000đ"
+        "price": "450.000đ",
+        "category": ""
       },
       {
         "name": "Khay Hải Sản Tổng Hợp",
         "desc": "Tươi ngon từ biển cả",
-        "price": "320.000đ"
+        "price": "320.000đ",
+        "category": ""
       }
     ],
     "viewAll": {
@@ -94,9 +101,16 @@
     "brand": "Sizzling Hearth",
     "desc": "Mang tinh hoa lẩu Á Đông đến gần hơn với mọi gia đình. Chất lượng tạo nên sự khác biệt.",
     "companyTitle": "Công Ty",
-    "companyLinks": ["Chính Sách Bảo Mật", "Điều Khoản Sử Dụng", "Phát Triển Bền Vững"],
+    "companyLinks": [
+      "Chính Sách Bảo Mật",
+      "Điều Khoản Sử Dụng",
+      "Phát Triển Bền Vững"
+    ],
     "exploreTitle": "Khám Phá",
-    "exploreLinks": ["Tuyển Dụng", "Bộ Ấn Phẩm Báo Chí"],
+    "exploreLinks": [
+      "Tuyển Dụng",
+      "Bộ Ấn Phẩm Báo Chí"
+    ],
     "copy": "© 2026 Sizzling Hearth Hot Pot. Được tạo bởi VNGOWEB."
   },
   "fab": {

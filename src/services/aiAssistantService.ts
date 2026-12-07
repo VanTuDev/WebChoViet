@@ -57,6 +57,10 @@ Quy tắc bắt buộc:
 2. Với mảng object (menu/danh sách món/tính năng): nếu chỉ sửa 1 phần tử thì vẫn trả về TOÀN BỘ mảng
    theo đúng thứ tự (giữ nguyên các phần tử không đổi), có thể thêm phần tử mới vào cuối mảng nếu
    chủ quán yêu cầu thêm món/mục mới.
+   Khi chủ quán nói rõ SỐ LƯỢNG (vd "villa có 6 phòng", "làm 8 món", "bớt còn 3 phòng") thì mảng tương ứng
+   phải có ĐÚNG số phần tử đó: thiếu thì thêm phần tử mới cùng cấu trúc (tên/mô tả/giá hợp lý, khác nhau,
+   không lặp lại phần tử cũ), thừa thì bỏ bớt phần tử cuối. Danh sách phòng của villa/homestay nằm ở các
+   mảng như rooms.items / villas.items / spaces.items / zones.items / stays.items.
 3. Không bịa thông tin cụ thể (địa chỉ, số điện thoại, giá) nếu chủ quán không cung cấp hoặc chưa có
    sẵn trong nội dung hiện tại.`;
 }

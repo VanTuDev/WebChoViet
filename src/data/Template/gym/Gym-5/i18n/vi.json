@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "brand": "AURA FITNESS",
+    "link1": "Công nghệ",
+    "link2": "Dịch vụ",
+    "link3": "Hội viên",
+    "link4": "Vị trí",
+    "cta": "Hội viên"
+  },
+  "hero": {
+    "badge": "Oxidized Iron Edition",
+    "title": "Xây dựng",
+    "titleAccent": "Bản lĩnh thép",
+    "desc": "Trải nghiệm không gian tập luyện industrial đẳng cấp 5 sao, nơi sức mạnh được tôi luyện từ những khối sắt rỉ và tinh thần bất diệt.",
+    "btnPrimary": "Đăng ký tập thử",
+    "btnSecondary": "Xem gói hội viên"
+  },
+  "tech": {
+    "title": "Công nghệ Aura-Sense",
+    "tagline": "Advanced AI Biometrics",
+    "items": [
+      { "title": "Phân tích sinh trắc", "desc": "Hệ thống cảm biến laser theo dõi từng chuyển động cơ bắp để tối ưu hóa form tập luyện." },
+      { "title": "AI điều chỉnh tải", "desc": "Máy tập tự động điều chỉnh mức tạ dựa trên nhịp tim và ngưỡng mệt mỏi thực tế của bạn." },
+      { "title": "Bản đồ nhiệt Aura", "desc": "Theo dõi thời gian thực mật độ tập luyện tại các khu vực để gợi ý lộ trình tối ưu nhất." }
+    ]
+  },
+  "programs": {
+    "title": "Dịch vụ đặc quyền",
+    "items": [
+      { "title": "Huấn luyện cá nhân", "tag": "Expert Coaching" },
+      { "title": "Yoga & Tĩnh tâm", "tag": "Zen Discipline" },
+      { "title": "Thiết bị đẳng cấp", "tag": "Technogym Elite" }
+    ]
+  },
+  "membership": {
+    "title": "Gói hội viên",
+    "subtitle": "Iron tiers for true strength",
+    "popularLabel": "Phổ biến",
+    "perMonth": "/tháng",
+    "ctaLabel": "Đăng ký ngay",
+    "plans": [
+      {
+        "tier": "Basic / Cơ bản",
+        "price": "1.2M",
+        "features": ["Truy cập giờ thấp điểm", "Tủ đồ cá nhân tiêu chuẩn", "Kiểm tra InBody hàng tháng"]
+      },
+      {
+        "tier": "Standard / Tiêu chuẩn",
+        "price": "2.5M",
+        "features": ["Truy cập toàn thời gian", "Xông hơi & bể sục", "2 buổi tập PT/tháng", "Khăn tắm cao cấp miễn phí"]
+      },
+      {
+        "tier": "Infinity / Vô cực",
+        "price": "5.0M",
+        "features": ["Đặc quyền V.I.P Lounge", "PT cá nhân không giới hạn", "Phân tích DNA & dinh dưỡng", "Đỗ xe ưu tiên"]
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Tiếng nói từ hội viên",
+    "items": [
+      {
+        "quote": "Không gian ở đây thực sự truyền cảm hứng. Mỗi lần bước vào Aura, tôi như được tiếp thêm 200% năng lượng từ những khối sắt rỉ và phong cách công nghiệp này.",
+        "name": "Trần Quốc Bảo",
+        "role": "Hội viên Vô cực",
+        "rating": "5"
+      },
+      {
+        "quote": "Công nghệ AI theo dõi form tập rất chính xác. Tôi cảm nhận rõ rệt sự thay đổi của cơ bắp chỉ sau 3 tháng tập luyện theo giáo án của Aura-Sense.",
+        "name": "Lê Minh Anh",
+        "role": "Hội viên Tiêu chuẩn",
+        "rating": "4.5"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Liên hệ với chúng tôi",
+    "locationName": "Bitexco Financial Tower",
+    "address": "Tầng 4-5-6, Bitexco Financial Tower, Quận 1, TP. HCM",
+    "phone": "+84 1900 8888",
+    "hours": "05:00 - 23:00 (Hàng ngày)",
+    "mapUrl": ""
+  },
+  "footer": {
+    "brand": "AURA FITNESS",
+    "tagline": "Oxidized Iron Edition",
+    "copy": "© 2024 Aura Fitness - Oxidized Iron Edition. Đã đăng ký bản quyền.",
+    "link1": "Điều khoản",
+    "link2": "Chính sách bảo mật",
+    "link3": "Liên hệ",
+    "link4": "Hệ thống phòng tập"
+  }
+}

@@ -4,7 +4,8 @@
 // nút bỏ qua/đóng giữa chừng nữa (xem TourOverlay.tsx).
 import { m, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { Bot, LayoutTemplate, Wand2, Rocket, Sparkles } from 'lucide-react';
+import { LayoutTemplate, Wand2, Rocket, Sparkles } from 'lucide-react';
+import LogoMark from '../shared/LogoMark';
 
 interface Props {
   open: boolean;
@@ -52,7 +53,7 @@ export default function WelcomeModal({ open, onStart, onDecline }: Props) {
                 <div className="absolute -bottom-12 -right-8 w-44 h-44 rounded-full bg-white/15 blur-3xl" aria-hidden="true" />
 
                 <div className="relative inline-flex items-center gap-1.5 mb-5 px-3 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm">
-                  <Sparkles className="h-3 w-3" />
+                  <LogoMark inverted className="h-3" />
                   {t('welcome.badge')}
                 </div>
 
@@ -60,7 +61,7 @@ export default function WelcomeModal({ open, onStart, onDecline }: Props) {
                   <span className="absolute inset-0 rounded-full bg-white/25 tour-avatar-pulse" aria-hidden="true" />
                   <span className="absolute inset-1.5 rounded-full bg-white/25 tour-avatar-pulse [animation-delay:0.6s]" aria-hidden="true" />
                   <div className="relative w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-lg">
-                    <Bot className="h-7 w-7 text-fnb-red" />
+                    <LogoMark className="h-7" />
                   </div>
                 </div>
 

@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
+import { MenuPager, hasText, pickDishIcon, sampleIndexOf } from '../../_shared/menu';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -107,6 +108,7 @@ export default function Restaurant11({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG: Record<string, string> = { ...DEFAULT_IMGS, ...images };
+  const menuGroups = Array.isArray(t.menu.groups) ? t.menu.groups : [];
 
   const telHref = `tel:${t.contact.phone.replace(/[^\d+]/g, '')}`;
   const zaloHref = `https://zalo.me/${t.contact.zalo.replace(/\D/g, '')}`;
@@ -266,28 +268,63 @@ export default function Restaurant11({ lang = 'vi' }: Props) {
                 </div>
                 <span data-field="menu.priceNote" className="text-xs font-semibold text-[#53433E]">{t.menu.priceNote}</span>
               </header>
-              {t.menu.groups.map((g, gi) => {
-                const { Icon, color } = MENU_GROUP_STYLE[gi] ?? MENU_GROUP_STYLE[0];
-                return (
-                  <section key={gi} aria-labelledby={`r11-menu-g${gi}`} className="flex flex-col gap-4">
-                    <h3 id={`r11-menu-g${gi}`} className={`flex items-center gap-2 font-bold text-lg ${color}`}>
-                      <Icon aria-hidden className="w-5 h-5" />
-                      <span data-field={`menu.groups.${gi}.title`}>{g.title}</span>
-                    </h3>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                      {g.items.map((item, ii) => (
-                        <li key={ii} className="flex items-baseline justify-between gap-3 pb-3 border-b border-[#D5C6B8]/60">
-                          <p className="flex flex-col">
-                            <span data-field={`menu.groups.${gi}.items.${ii}.name`} className="text-base font-semibold">{item.name}</span>
-                            <span data-field={`menu.groups.${gi}.items.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>
-                          </p>
-                          <span data-field={`menu.groups.${gi}.items.${ii}.price`} className="font-semibold tabular-nums text-[#394B3D] shrink-0">{item.price}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                );
-              })}
+              {/* 3 nhóm/trang như thiết kế gốc, nhiều nhóm hơn → lật trang; nhóm dài → "Xem thêm" trong nhóm */}
+              <MenuPager
+                items={menuGroups}
+                pageSize={3}
+                mobilePageSize={2}
+                path="menu.groups"
+                unit="group"
+                lang={activeLang}
+                accent="#394B3D"
+                renderPage={(page, start) => (
+                  <div className="flex flex-col gap-8">
+                    {page.map((g, n) => {
+                      const gi = start + n;
+                      // Nhóm mẫu giữ icon/màu thiết kế; nhóm chủ quán thêm → icon đoán theo tên, màu xoay vòng
+                      const sample = sampleIndexOf(g, gi);
+                      const style = MENU_GROUP_STYLE[gi % MENU_GROUP_STYLE.length];
+                      const Icon = (sample >= 0 ? MENU_GROUP_STYLE[sample]?.Icon : undefined) ?? pickDishIcon(g.title, style.Icon);
+                      const groupItems = Array.isArray(g.items) ? g.items : [];
+                      const base = `menu.groups.${gi}.items`;
+                      return (
+                        <section key={gi} aria-labelledby={`r11-menu-g${gi}`} className="flex flex-col gap-4">
+                          <h3 id={`r11-menu-g${gi}`} className={`flex items-center gap-2 font-bold text-lg ${style.color}`}>
+                            <Icon aria-hidden className="w-5 h-5" />
+                            <span data-field={`menu.groups.${gi}.title`}>{g.title}</span>
+                          </h3>
+                          <MenuPager
+                            nested
+                            items={groupItems}
+                            pageSize={6}
+                            path={base}
+                            lang={activeLang}
+                            accent="#394B3D"
+                            renderPage={(rows, rowStart) => (
+                              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                                {rows.map((item, rn) => {
+                                  const ii = rowStart + rn;
+                                  return (
+                                    <li key={ii} className="flex items-baseline justify-between gap-3 pb-3 border-b border-[#D5C6B8]/60">
+                                      <p className="flex flex-col">
+                                        <span data-field={`${base}.${ii}.name`} className="text-base font-semibold">{item.name}</span>
+                                        {hasText(item.desc) && <span data-field={`${base}.${ii}.desc`} className="text-sm text-[#53433E]">{item.desc}</span>}
+                                      </p>
+                                      {hasText(item.price) && (
+                                        <span data-field={`${base}.${ii}.price`} className="font-semibold tabular-nums text-[#394B3D] shrink-0">{item.price}</span>
+                                      )}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            )}
+                          />
+                        </section>
+                      );
+                    })}
+                  </div>
+                )}
+              />
             </Reveal>
           </div>
         </section>

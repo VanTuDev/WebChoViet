@@ -6,7 +6,9 @@ import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import { useTemplateLang } from '../../_shared/LanguageSwitcher';
+import { CakeSlice, Coffee } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import imgHero from './images/hero.png';
 import imgMap from './images/map.png';
 import imgCoffee1 from './images/coffee1.png';
@@ -82,32 +84,56 @@ export default function Coffe3({ lang: propLang = 'vi' }: Props) {
   const { activeLang: lang } = useTemplateLang(propLang, ['vi', 'en', 'zh', 'ko'] as const);
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[lang] as Record<string, unknown>, customData) as typeof viJson;
+  const resolveImg = createMenuImageResolver(images);
 
+  /** 1 cột nhóm món (Cà phê / Trà / Bánh) — mỗi cột tự chia trang khi nhiều món */
   function renderMenuItems(category: Category, defaultImgs: string[]) {
     const raw = t.menu[category].items;
     const items: typeof viJson.menu.coffee.items = Array.isArray(raw) ? raw : [];
-    return items.map((item, i) => {
-      const imgSrc = images[`menu_${category}_items_${i}`] ?? defaultImgs[i] ?? '';
-      return (
-        <Reveal key={i} variant="fade-up" delay={i * 90}>
-        <div className="group bg-white p-3 rounded-2xl hover:shadow-xl transition-all border border-[#c2c6d4]/30">
-          <div className="relative h-48 mb-3 overflow-hidden rounded-xl">
-            <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src={imgSrc} alt={item.name} loading="lazy" />
-            {item.badge && (
-              <span className={`absolute top-2 left-2 text-xs font-semibold px-2 py-1 rounded-full ${item.badge === 'HOT' ? 'bg-[#ba1a1a] text-white' : 'bg-secondary text-white'}`}>{item.badge}</span>
-            )}
-          </div>
-          <div className="flex justify-between items-start">
-            <div>
-              <h4 data-field={`menu.${category}.items.${i}.name`} className="text-sm font-medium text-[#191c1e]">{item.name}</h4>
-              <p data-field={`menu.${category}.items.${i}.desc`} className="text-xs font-semibold text-[#424752]">{item.desc}</p>
-            </div>
-            <span data-field={`menu.${category}.items.${i}.price`} className="text-sm font-medium text-primary">{item.price}</span>
-          </div>
-        </div>
-        </Reveal>
-      );
-    });
+    const listPath = `menu.${category}.items`;
+    const imageSource = { path: listPath, defaults: defaultImgs };
+    return (
+      <MenuPager
+        items={items}
+        pageSize={4}
+        mobilePageSize={3}
+        path={listPath}
+        lang={lang}
+        accent="var(--color-primary)"
+        renderPage={(page, start) => (
+          <ul className="space-y-6">
+            {page.map((item, n) => {
+              const i = start + n;
+              return (
+                <Reveal as="li" key={i} variant="fade-up" delay={n * 90}>
+                  <article className="group bg-white p-3 rounded-2xl hover:shadow-xl transition-all border border-[#c2c6d4]/30">
+                    <div className="relative h-48 mb-3 overflow-hidden rounded-xl">
+                      <MenuPhoto
+                        src={resolveImg(imageSource, i, item)}
+                        alt={item.name}
+                        accent="#00478d"
+                        fallbackIcon={category === 'pastries' ? CakeSlice : Coffee}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                      {hasText(item.badge) && (
+                        <span className={`absolute top-2 left-2 text-xs font-semibold px-2 py-1 rounded-full ${item.badge === 'HOT' ? 'bg-[#ba1a1a] text-white' : 'bg-secondary text-white'}`}>{item.badge}</span>
+                      )}
+                    </div>
+                    <div className="flex justify-between items-start gap-3">
+                      <div className="min-w-0">
+                        <h4 data-field={`${listPath}.${i}.name`} className="text-sm font-medium text-[#191c1e]">{item.name}</h4>
+                        {hasText(item.desc) && <p data-field={`${listPath}.${i}.desc`} className="text-xs font-semibold text-[#424752]">{item.desc}</p>}
+                      </div>
+                      <span data-field={`${listPath}.${i}.price`} className="text-sm font-medium text-primary whitespace-nowrap">{item.price}</span>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </ul>
+        )}
+      />
+    );
   }
 
   return (

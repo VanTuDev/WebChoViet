@@ -1,5 +1,9 @@
 import { Coffee, CupSoda, MapPin, Clock, Phone, Star, Share2, MessageCircle, ShoppingCart } from 'lucide-react';
+import { useState } from 'react';
 import Reveal from '../../_shared/Reveal';
+import {
+  MenuPager, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText, pickDishIcon, sampleIndexOf,
+} from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -47,6 +51,34 @@ export default function Coffe7({ lang = 'vi' }: Props) {
   const { customData, images } = useTemplateCustom();
   const t = deepMerge(translations[activeLang] as Record<string, unknown>, customData) as typeof viJson;
   const IMG = { ...DEFAULT_IMGS, ...images };
+
+  // ── Thực đơn co giãn: 2 món đầu giữ bố cục gốc cạnh món nổi bật, phần còn lại chia trang bên dưới ──
+  const [catTab, setCatTab] = useState(0);
+  const menuLabels = getMenuLabels(activeLang);
+  const menuItems = Array.isArray(t.menu.items) ? t.menu.items : [];
+  const categories = deriveCategories(menuItems, item => item.category);
+  const realTabs = hasRealCategories(categories);
+  const visible = filterByCategory(menuItems, realTabs && catTab > 0 ? categories[catTab - 1] ?? null : null, item => item.category);
+  const sideItems = visible.slice(0, 2);
+  const restItems = visible.slice(2);
+  const restIndexes = restItems.map(v => v.index);
+
+  function renderItemCard(item: (typeof menuItems)[number], i: number) {
+    // Món mẫu giữ icon thiết kế gốc; món chủ quán thêm → icon đoán theo tên món
+    const ItemIcon = MENU_ITEM_ICONS[sampleIndexOf(item, i)] ?? pickDishIcon(item.name, Coffee);
+    return (
+      <article className="bg-[#f5f3ef] p-6 rounded-xl hover:shadow-md transition-shadow group h-full">
+        <div className="flex justify-between items-start gap-3 mb-3">
+          <div className="w-16 h-16 rounded-lg bg-[#eae8e4] flex items-center justify-center shrink-0">
+            <ItemIcon aria-hidden className="w-7 h-7 text-[#79542e]" />
+          </div>
+          <span data-field={`menu.items.${i}.price`} className="text-[#79542e] font-bold text-right">{item.price}</span>
+        </div>
+        <h4 data-field={`menu.items.${i}.name`} className="font-lexend text-lg font-medium mb-1 group-hover:text-[#79542e] transition-colors">{item.name}</h4>
+        {hasText(item.desc) && <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#50453b]">{item.desc}</p>}
+      </article>
+    );
+  }
 
   return (
     <div className="bg-[#fbf9f5] text-[#1b1c1a] font-sans antialiased">
@@ -99,20 +131,37 @@ export default function Coffe7({ lang = 'vi' }: Props) {
               <span data-field="menu.eyebrow" className="text-[#79542e] text-xs font-semibold tracking-widest uppercase">{t.menu.eyebrow}</span>
               <h2 data-field="menu.title" className="font-lexend text-3xl md:text-4xl font-semibold mt-1">{t.menu.title}</h2>
             </div>
+            {/* Tab: mẫu gốc là tab trang trí; món có nhóm thật (nhập từ ảnh menu / điền "category") → tab lọc thật */}
             <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
-              {t.menu.tabs.map((tab, i) => (
-                <button
-                  key={i}
-                  data-field={`menu.tabs.${i}`}
-                  className={
-                    i === 0
-                      ? 'bg-[#79542e] text-white px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium'
-                      : 'bg-[#eae8e4] text-[#50453b] px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium hover:bg-[#d4e4d2] transition-colors'
-                  }
-                >
-                  {tab}
-                </button>
-              ))}
+              {realTabs
+                ? [menuLabels.all, ...categories].map((label, i) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={catTab === i}
+                    onClick={() => setCatTab(i)}
+                    className={
+                      catTab === i
+                        ? 'bg-[#79542e] text-white px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium cursor-pointer'
+                        : 'bg-[#eae8e4] text-[#50453b] px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium hover:bg-[#d4e4d2] transition-colors cursor-pointer'
+                    }
+                  >
+                    {label}
+                  </button>
+                ))
+                : t.menu.tabs.map((tab, i) => (
+                  <span
+                    key={i}
+                    data-field={`menu.tabs.${i}`}
+                    className={
+                      i === 0
+                        ? 'bg-[#79542e] text-white px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium'
+                        : 'bg-[#eae8e4] text-[#50453b] px-6 py-2 rounded-full whitespace-nowrap text-sm font-medium'
+                    }
+                  >
+                    {tab}
+                  </span>
+                ))}
             </div>
           </Reveal>
 
@@ -121,34 +170,46 @@ export default function Coffe7({ lang = 'vi' }: Props) {
             <Reveal variant="zoom-in" className="md:col-span-8 group relative rounded-xl overflow-hidden h-[400px]">
               <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src={IMG.menuFeatured} alt={t.menu.featured.name} loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-8">
-                <span data-field="menu.featured.badge" className="bg-[#536254] text-white px-3 py-1 rounded-full text-xs font-semibold w-fit mb-3">{t.menu.featured.badge}</span>
+                {hasText(t.menu.featured.badge) && <span data-field="menu.featured.badge" className="bg-[#536254] text-white px-3 py-1 rounded-full text-xs font-semibold w-fit mb-3">{t.menu.featured.badge}</span>}
                 <h3 data-field="menu.featured.name" className="font-lexend text-2xl font-medium text-white mb-2">{t.menu.featured.name}</h3>
-                <p data-field="menu.featured.desc" className="text-white/80 max-w-md">{t.menu.featured.desc}</p>
+                {hasText(t.menu.featured.desc) && <p data-field="menu.featured.desc" className="text-white/80 max-w-md">{t.menu.featured.desc}</p>}
                 <span data-field="menu.featured.price" className="text-white font-bold mt-3">{t.menu.featured.price}</span>
               </div>
             </Reveal>
 
-            {/* Two column items */}
-            <div className="md:col-span-4 flex flex-col gap-6">
-              {t.menu.items.map((item, i) => {
-                const ItemIcon = MENU_ITEM_ICONS[i] ?? Coffee;
-                return (
-                  <Reveal key={i} variant="fade-left" delay={120 + i * 120} className="flex-1">
-                  <div className="bg-[#f5f3ef] p-6 rounded-xl hover:shadow-md transition-shadow cursor-pointer group h-full">
-                    <div className="flex justify-between items-start mb-3">
-                      <div className="w-16 h-16 rounded-lg bg-[#eae8e4] flex items-center justify-center">
-                        <ItemIcon aria-hidden className="w-7 h-7 text-[#79542e]" />
-                      </div>
-                      <span data-field={`menu.items.${i}.price`} className="text-[#79542e] font-bold">{item.price}</span>
-                    </div>
-                    <h4 data-field={`menu.items.${i}.name`} className="font-lexend text-lg font-medium mb-1 group-hover:text-[#79542e] transition-colors">{item.name}</h4>
-                    <p data-field={`menu.items.${i}.desc`} className="text-sm text-[#50453b]">{item.desc}</p>
-                  </div>
-                  </Reveal>
-                );
-              })}
-            </div>
+            {/* 2 món cạnh món nổi bật — đúng bố cục gốc */}
+            <ul className="md:col-span-4 flex flex-col gap-6">
+              {sideItems.map(({ item, index: i }, n) => (
+                <Reveal as="li" key={i} variant="fade-left" delay={120 + n * 120} className="flex-1">
+                  {renderItemCard(item, i)}
+                </Reveal>
+              ))}
+            </ul>
           </div>
+
+          {/* Món còn lại (thực đơn đầy đủ) — chia trang/xem thêm theo cài đặt của site */}
+          {restItems.length > 0 && (
+            <MenuPager
+              className="mt-6"
+              items={restItems}
+              pageSize={6}
+              mobilePageSize={4}
+              resetKey={catTab}
+              path="menu.items"
+              sourceIndexes={restIndexes}
+              lang={activeLang}
+              accent="#79542e"
+              renderPage={(page) => (
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {page.map(({ item, index: i }, n) => (
+                    <Reveal as="li" key={i} variant="fade-up" delay={(n % 3) * 100}>
+                      {renderItemCard(item, i)}
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+            />
+          )}
         </section>
 
         {/* Gallery */}

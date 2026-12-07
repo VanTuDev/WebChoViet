@@ -25,6 +25,7 @@ export const ROUTES = {
   // ── Dashboard group ─────────────────────────────────────────────────────────
   DASHBOARD:            '/dashboard',              // redirect → DASHBOARD_PROJECTS
   DASHBOARD_PROJECTS:   '/dashboard/projects',
+  DASHBOARD_BOOKINGS:   '/dashboard/bookings',   // Mini ERP — yêu cầu đặt phòng khách gửi từ website (link trong email: ?id=<inquiryId>)
   DASHBOARD_ANALYTICS:  '/dashboard/analytics',
   DASHBOARD_QRCODES:    '/dashboard/qrcodes',
   DASHBOARD_SETTINGS:   '/dashboard/settings',
@@ -46,4 +47,5 @@ export const ROUTES = {
   ADMIN_PAYMENTS:     '/admin/payments',
   ADMIN_TRANSACTIONS: '/admin/transactions',
   ADMIN_TEMPLATES:    '/admin/templates',
+  ADMIN_VERIFICATIONS: '/admin/verifications',
 } as const;

@@ -88,6 +88,7 @@
     },
     "menus": {
       "projects": "我的项目",
+      "bookings": "Mini ERP",
       "analytics": "效果分析",
       "qrcodes": "二维码管理",
       "settings": "系统设置",

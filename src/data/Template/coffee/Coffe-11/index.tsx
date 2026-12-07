@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   ShoppingBag, Search, Star, Mountain, Flame, ArrowDown, MapPin, Clock, Phone, Mail,
-  Navigation, Plus, Minus, X, Maximize2, Send, Quote,
+  Navigation, Plus, Minus, X, Maximize2, Send, Quote, Coffee,
 } from 'lucide-react';
 import Reveal from '../../_shared/Reveal';
+import { MenuPager, MenuPhoto, createMenuImageResolver, hasText } from '../../_shared/menu';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
@@ -44,6 +45,8 @@ const DEFAULT_IMGS = {
 
 
 const DRINK_KEYS = ['drink0', 'drink1', 'drink2', 'drink3', 'drink4', 'drink5', 'drink6', 'drink7'] as const;
+/** Ảnh đồ uống: slot cũ "drink0-7" theo thứ tự món mẫu; món chủ quán thêm không mượn ảnh mẫu */
+const DRINK_IMAGES = { path: 'menu.items', defaults: DRINK_KEYS.map(k => DEFAULT_IMGS[k]), legacyKeys: DRINK_KEYS } as const;
 const SPACE_KEYS = ['space0', 'space1', 'space2', 'space3'] as const;
 const BADGE_ICONS = [Star, Mountain, Flame];
 const SPACE_SPANS = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
@@ -78,6 +81,8 @@ export default function Coffe11({ lang = 'vi' }: Props) {
       .map((item, i) => ({ item, i }))
       .filter(({ item }) => (tab === 0 || item.cat === tab) && (!q || item.name.toLowerCase().includes(q)));
   }, [t.menu.items, tab, query]);
+  const visibleIndexes = useMemo(() => visibleDrinks.map(v => v.i), [visibleDrinks]);
+  const resolveImg = createMenuImageResolver(images);
 
   const cartLines = Object.entries(cart).filter(([, q]) => q > 0).map(([i, q]) => ({ i: Number(i), q }));
   const cartCount = cartLines.reduce((s, l) => s + l.q, 0);
@@ -318,31 +323,53 @@ export default function Coffe11({ lang = 'vi' }: Props) {
             {visibleDrinks.length === 0 ? (
               <p className="text-center py-16 text-[#52443d]">{t.menu.empty}</p>
             ) : (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {visibleDrinks.map(({ item, i }, n) => (
-                  <Reveal as="li" key={i} delay={n * 60} className="bg-white flex flex-col shadow-sm">
-                    <figure className="m-0 relative aspect-[4/3] overflow-hidden group">
-                      <img src={IMG[DRINK_KEYS[i]]} alt={item.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      <span data-field={`menu.items.${i}.badge`} className="absolute top-3 left-3 bg-[#462a16] text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1">{item.badge}</span>
-                    </figure>
-                    <div className="p-5 flex flex-col flex-1">
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 data-field={`menu.items.${i}.name`} className="text-lg italic leading-snug">{item.name}</h3>
-                        <span data-field={`menu.items.${i}.price`} className="text-sm font-semibold text-[#785a2d] whitespace-nowrap">{item.price}</span>
-                      </div>
-                      <p data-field={`menu.items.${i}.desc`} className="text-xs text-[#52443d] leading-relaxed line-clamp-3 mb-4">{item.desc}</p>
-                      <button
-                        type="button"
-                        data-track="cta_add_to_cart"
-                        onClick={() => addToCart(i)}
-                        className="mt-auto flex items-center justify-center gap-2 bg-[#fff1ea] hover:bg-[#785a2d] hover:text-white text-[#462a16] py-2.5 text-[11px] font-semibold tracking-wider uppercase transition-colors cursor-pointer"
-                      >
-                        <ShoppingBag aria-hidden className="w-4 h-4" />{t.menu.addToCart}
-                      </button>
-                    </div>
-                  </Reveal>
-                ))}
-              </ul>
+              <MenuPager
+                items={visibleDrinks}
+                pageSize={8}
+                mobilePageSize={4}
+                resetKey={`${tab}|${query}`}
+                path="menu.items"
+                sourceIndexes={visibleIndexes}
+                lang={lang}
+                accent="#785a2d"
+                renderPage={(page) => (
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {page.map(({ item, i }, n) => (
+                      <Reveal as="li" key={i} delay={(n % 4) * 60} className="bg-white flex flex-col shadow-sm">
+                        <figure className="m-0 relative aspect-[4/3] overflow-hidden group">
+                          <MenuPhoto
+                            src={resolveImg(DRINK_IMAGES, i, item)}
+                            alt={item.name}
+                            accent="#785a2d"
+                            fallbackIcon={Coffee}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          {hasText(item.badge) && (
+                            <span data-field={`menu.items.${i}.badge`} className="absolute top-3 left-3 bg-[#462a16] text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1">{item.badge}</span>
+                          )}
+                        </figure>
+                        <div className="p-5 flex flex-col flex-1">
+                          <div className="flex items-start justify-between gap-3 mb-2">
+                            <h3 data-field={`menu.items.${i}.name`} className="text-lg italic leading-snug">{item.name}</h3>
+                            <span data-field={`menu.items.${i}.price`} className="text-sm font-semibold text-[#785a2d] whitespace-nowrap">{item.price}</span>
+                          </div>
+                          {hasText(item.desc) && (
+                            <p data-field={`menu.items.${i}.desc`} className="text-xs text-[#52443d] leading-relaxed line-clamp-3 mb-4">{item.desc}</p>
+                          )}
+                          <button
+                            type="button"
+                            data-track="cta_add_to_cart"
+                            onClick={() => addToCart(i)}
+                            className="mt-auto flex items-center justify-center gap-2 bg-[#fff1ea] hover:bg-[#785a2d] hover:text-white text-[#462a16] py-2.5 text-[11px] font-semibold tracking-wider uppercase transition-colors cursor-pointer"
+                          >
+                            <ShoppingBag aria-hidden className="w-4 h-4" />{t.menu.addToCart}
+                          </button>
+                        </div>
+                      </Reveal>
+                    ))}
+                  </ul>
+                )}
+              />
             )}
           </div>
         </section>
