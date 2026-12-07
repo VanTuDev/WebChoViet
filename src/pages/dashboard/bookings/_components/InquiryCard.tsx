@@ -74,7 +74,7 @@ export default function InquiryCard({ inquiry: q, showSite, highlighted, onStatu
       {/* ── Đầu thẻ: khách + trạng thái + thời gian ── */}
       <header className="flex flex-wrap items-start justify-between gap-3 px-4 sm:px-5 pt-4">
         <div className="min-w-0">
-          <h2 id={titleId} className="text-base font-bold text-gray-900 truncate">{q.name}</h2>
+          <h3 id={titleId} className="text-base font-bold text-gray-900 truncate">{q.name}</h3>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
             <time dateTime={q.createdAt} title={fullDateTime(q.createdAt)}>{timeAgo(q.createdAt)}</time>
             {showSite && (
@@ -230,7 +230,7 @@ export default function InquiryCard({ inquiry: q, showSite, highlighted, onStatu
               maxLength={1000}
               rows={2}
               onChange={e => setNote(e.target.value)}
-              placeholder="Vd: đã báo giá 2.400.000đ/đêm, khách hẹn chuyển cọc thứ 6..."
+              placeholder="Ghi chú riêng về khách này (báo giá, tiền cọc, hẹn gọi lại...)"
               className="min-h-16 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm outline-none focus:border-primary focus:bg-white"
             />
             <button

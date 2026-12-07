@@ -64,10 +64,13 @@ export default function BookingsPage() {
     });
 
   const [reloadKey, setReloadKey] = useState(0);
+  // Gắn bộ lọc vào kết quả: useFetchState giữ data cũ khi đổi bộ lọc → phải biết data đang thuộc bộ lọc nào
+  const filterKey = `${siteId}|${status}|${q}`;
   const { data, loading, error, setData } = useFetchState(
-    () => fetchInquiries({ siteId, status, q, page, limit: PAGE_SIZE }),
+    () => fetchInquiries({ siteId, status, q, page, limit: PAGE_SIZE }).then(res => ({ ...res, filterKey })),
     [siteId, status, q, page, reloadKey],
   );
+  const dataFresh = !!data && data.filterKey === filterKey;
   const [summary, setSummary] = useState<InquirySummary | null>(null);
   const refreshSummary = () => {
     fetchInquirySummary().then(setSummary).catch(() => {});
@@ -150,7 +153,13 @@ export default function BookingsPage() {
   const sites = useMemo(() => [...siteConfigs].sort((a, b) => a.name.localeCompare(b.name, 'vi')), [siteConfigs]);
   const totalPages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
   const filtering = !!(status || siteId || q);
-  const neverReceived = summary?.total === 0 && !filtering;
+  // Tổng số yêu cầu của chủ: ưu tiên danh sách KHÔNG lọc (chính xác nhất), chưa có thì dùng summary.
+  // Không phụ thuộc riêng summary — summary lỗi/chậm vẫn phải hiện đúng trạng thái trống.
+  // Chỉ tính data đúng bộ lọc hiện tại — data của bộ lọc trước (vd tìm "abc" = 0) không được coi là "chưa có ai đặt".
+  const ownerTotal = !filtering && dataFresh && data ? data.total : summary?.total;
+  const neverReceived = !filtering && ownerTotal === 0;
+  // Chưa biết có yêu cầu nào không → chỉ hiện khung chờ, không nháy thanh lọc rồi mới ra trang trống
+  const undecided = !filtering && ownerTotal === undefined && !error;
   const newCount = summary?.newCount ?? 0;
 
   return (
@@ -178,7 +187,11 @@ export default function BookingsPage() {
         </button>
       </header>
 
-      {neverReceived ? (
+      {undecided ? (
+        <ul className="space-y-3" aria-busy aria-label="Đang tải yêu cầu">
+          {[0, 1, 2].map(i => <li key={i} className="h-48 animate-pulse rounded-2xl bg-gray-100" />)}
+        </ul>
+      ) : neverReceived ? (
         <HowItWorks />
       ) : (
         <>
@@ -255,7 +268,9 @@ export default function BookingsPage() {
                   Thử lại
                 </button>
               </div>
-            ) : !data && loading ? (
+            ) : !data || (data.items.length === 0 && (loading || !dataFresh)) ? (
+              // Chưa có gì để hiện (lần đầu, hoặc kết quả rỗng của bộ lọc cũ đang chờ tải lại) → khung chờ,
+              // không hiện "Chưa có yêu cầu nào" sai
               <ul className="space-y-3" aria-hidden>
                 {[0, 1, 2].map(i => <li key={i} className="h-48 animate-pulse rounded-2xl bg-gray-100" />)}
               </ul>
