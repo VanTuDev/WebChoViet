@@ -1,12 +1,10 @@
 {
   "nav": {
     "brand": "VNGOWEB",
-    "features": "Tính năng",
-    "templates": "Mẫu giao diện",
-    "pricing": "Bảng giá",
-    "resources": "Tài nguyên",
-    "login": "Đăng nhập",
-    "start": "Bắt đầu ngay"
+    "menu": "Thực đơn",
+    "space": "Không gian",
+    "location": "Vị trí",
+    "book": "Đặt bàn"
   },
   "hero": {
     "badge": "Garden Oasis Cafe",

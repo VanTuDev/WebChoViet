@@ -89,15 +89,15 @@ export default function Coffe8({ lang = 'vi' }: Props) {
             <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#reviews">{t.nav.linkReviews}</a>
             <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#contact">{t.nav.linkContact}</a>
           </div>
-          <button data-track="cta_visit" data-field="nav.cta" className="bg-[#4e635a] text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:opacity-90 cursor-pointer">
+          <a href="#contact" data-track="cta_visit" data-field="nav.cta" className="inline-block bg-[#4e635a] text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:opacity-90">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 
       <main>
         {/* Hero */}
-        <section data-section="hero" className="relative h-screen flex items-center justify-center pt-20">
+        <section id="coffee" data-section="hero" className="relative h-screen flex items-center justify-center pt-20">
           <div className="absolute inset-0 z-0 overflow-hidden">
             <div className="w-full h-full bg-cover bg-center scale-105" style={{ backgroundImage: `url('${IMG.heroBg}')` }} />
             <div className="absolute inset-0 bg-[#4e635a]/20 mix-blend-multiply" />

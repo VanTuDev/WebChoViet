@@ -47,14 +47,14 @@ export default function Spa6({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center max-w-[1200px] mx-auto px-5 md:px-16 py-4">
           <span data-field="nav.brand" className="font-lexend text-2xl md:text-3xl font-semibold text-[#005d90] tracking-tight">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-8 text-sm">
-            <a className="text-[#005d90] font-bold border-b-2 border-[#005d90] pb-1" href="#">{t.nav.home}</a>
+            <a className="text-[#005d90] font-bold border-b-2 border-[#005d90] pb-1" href="#top">{t.nav.home}</a>
             <a className="text-[#404850] hover:text-[#005d90] transition-colors" href="#highlights">{t.nav.link1}</a>
             <a className="text-[#404850] hover:text-[#005d90] transition-colors" href="#services">{t.nav.link2}</a>
             <a className="text-[#404850] hover:text-[#005d90] transition-colors" href="#atmosphere">{t.nav.link3}</a>
           </div>
-          <button data-track="booking" data-field="nav.cta" className="bg-[#005d90] text-white px-6 md:px-8 py-2.5 md:py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer">
+          <a href="#contact" data-track="booking" data-field="nav.cta" className="inline-block text-center bg-[#005d90] text-white px-6 md:px-8 py-2.5 md:py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all shadow-md">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 

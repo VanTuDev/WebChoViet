@@ -1,7 +1,8 @@
-import { MapPin, Phone, Mail, Quote, Facebook, Instagram, Youtube, Menu } from 'lucide-react';
+import { MapPin, Phone, Mail, Quote, Facebook, Instagram, Youtube } from 'lucide-react';
 import { useState } from 'react';
 import { useTemplateCustom } from '../../../../context/TemplateCustomContext';
 import { MenuPager, deriveCategories, filterByCategory, getMenuLabels, hasRealCategories, hasText } from '../../_shared/menu';
+import MobileNav from '../../_shared/MobileNav';
 import { deepMerge } from '../../../../utils/deepMerge';
 import { toGoogleMapsEmbedUrl } from '../../../../utils/googleMaps';
 import viJson from './i18n/vi.json';
@@ -93,9 +94,18 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
               {t.nav.contact}
             </a>
           </div>
-          <button aria-label="menu" className="md:hidden text-[#ffb3b4]">
-            <Menu aria-hidden className="w-6 h-6" />
-          </button>
+          <MobileNav
+            lang={activeLang}
+            links={[
+              { href: '#menu', label: t.nav.menu, field: 'nav.menu' },
+              { href: '#story', label: t.nav.story, field: 'nav.story' },
+              { href: '#location', label: t.nav.location, field: 'nav.location' },
+            ]}
+            cta={{ href: '#location', label: t.nav.contact, track: 'contact' }}
+            buttonClassName="text-[#ffb3b4]"
+            panelClassName="bg-[#1c1b1b] text-[#e5e2e1]"
+            ctaClassName="bg-[#c41e3a] text-[#ffdada]"
+          />
         </div>
       </nav>
 
@@ -122,7 +132,7 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
         </section>
 
         {/* Story */}
-        <section data-section="story" className="py-24 bg-[#131313]" id="story">
+        <section data-section="story" className="scroll-mt-20 py-24 bg-[#131313]" id="story">
           <div className="max-w-[1200px] mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div className="relative group">
               <div className="absolute -inset-4 border border-[#5b4040] opacity-30 group-hover:opacity-100 transition-opacity duration-700" />
@@ -142,7 +152,7 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
         </section>
 
         {/* Menu */}
-        <section data-section="menuSection" className="py-24 bg-[#0e0e0e]" id="menu">
+        <section data-section="menuSection" className="scroll-mt-20 py-24 bg-[#0e0e0e]" id="menu">
           <div className="max-w-[1200px] mx-auto px-6 md:px-16">
             <div className="text-center mb-16">
               <h2 data-field="menuSection.title" className="text-3xl md:text-5xl font-bold text-[#ffb3b4] mb-4">{t.menuSection.title}</h2>
@@ -254,7 +264,7 @@ export default function Restaurant7({ lang = 'vi' }: Props) {
         </section>
 
         {/* Location / Contact */}
-        <section data-section="location" className="py-24 bg-[#131313]" id="location">
+        <section data-section="location" className="scroll-mt-20 py-24 bg-[#131313]" id="location">
           <div className="max-w-[1200px] mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <div className="bg-[#2a2a2a] p-8 md:p-12 flex flex-col justify-center">
               <h2 data-field="contact.title" className="text-3xl md:text-5xl font-bold text-[#ffb3b4] mb-8">{t.contact.title}</h2>

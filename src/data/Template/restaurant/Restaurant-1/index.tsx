@@ -30,9 +30,9 @@ export default function Restaurant1({ lang = 'vi' }: Props) {
           <a href="#menu" className="hover:text-white cursor-pointer transition-colors">{t.nav.menu}</a>
           <a href="#about" className="hover:text-white cursor-pointer transition-colors">{t.nav.about}</a>
         </div>
-        <button data-track="reserve" className="bg-[#FEF3C7] text-[#7C3A1A] text-sm font-semibold px-4 py-2 rounded-full hover:bg-amber-100 transition-colors cursor-pointer">
+        <a href="#location" data-track="reserve" className="inline-block text-center bg-[#FEF3C7] text-[#7C3A1A] text-sm font-semibold px-4 py-2 rounded-full hover:bg-amber-100 transition-colors">
           {t.nav.reserve}
-        </button>
+        </a>
       </nav>
 
       {/* Hero */}
@@ -98,7 +98,7 @@ export default function Restaurant1({ lang = 'vi' }: Props) {
       </section>
 
       {/* Info bar */}
-      <section data-section="info" className="bg-[#7C3A1A] text-white py-10 px-6">
+      <section id="about" data-section="info" className="scroll-mt-14 bg-[#7C3A1A] text-white py-10 px-6">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-around gap-6 text-center">
           <div>
             <Clock className="w-6 h-6 mx-auto mb-1" />
@@ -121,7 +121,7 @@ export default function Restaurant1({ lang = 'vi' }: Props) {
       </section>
 
       {/* Google Maps */}
-      <section data-section="location" className="py-16 px-6 bg-[#FFFBF5]">
+      <section id="location" data-section="location" className="scroll-mt-14 py-16 px-6 bg-[#FFFBF5]">
         <div className="max-w-5xl mx-auto">
           <h2 data-field="location.title" className="text-3xl font-bold text-center text-[#7C3A1A] mb-10">{t.location.title}</h2>
           <div className="rounded-3xl overflow-hidden shadow-xl border border-amber-100 h-[380px]">

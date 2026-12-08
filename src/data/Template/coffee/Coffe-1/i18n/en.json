@@ -1,12 +1,10 @@
 {
   "nav": {
     "brand": "VNGOWEB",
-    "features": "Features",
-    "templates": "Templates",
-    "pricing": "Pricing",
-    "resources": "Resources",
-    "login": "Log in",
-    "start": "Get Started"
+    "menu": "Menu",
+    "space": "Our space",
+    "location": "Location",
+    "book": "Book a table"
   },
   "hero": {
     "badge": "Garden Oasis Cafe",

@@ -62,9 +62,9 @@ export default function DentalClinic1({ lang = 'vi' }: Props) {
             <a className="text-[#414754] hover:text-[#0059bb] transition-colors" href="#testimonials" data-field="nav.link4">{t.nav.link4}</a>
             <a className="text-[#414754] hover:text-[#0059bb] transition-colors" href="#footer" data-field="nav.link5">{t.nav.link5}</a>
           </div>
-          <button data-track="booking" data-field="nav.cta" className="bg-[#0059bb] text-white font-bold text-sm px-7 py-3 rounded-full hover:shadow-xl hover:shadow-[#0059bb]/20 transition-all active:scale-95 cursor-pointer">
+          <a href="#footer" data-track="booking" data-field="nav.cta" className="inline-block bg-[#0059bb] text-white font-bold text-sm px-7 py-3 rounded-full hover:shadow-xl hover:shadow-[#0059bb]/20 transition-all active:scale-95">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 

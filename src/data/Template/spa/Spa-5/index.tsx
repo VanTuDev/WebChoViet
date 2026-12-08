@@ -65,9 +65,9 @@ export default function Spa5({ lang = 'vi' }: Props) {
             <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#space">{t.nav.space}</a>
             <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#reviews">{t.nav.reviews}</a>
           </nav>
-          <button data-track="cta_navbar" className="bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all active:scale-95 cursor-pointer">
+          <a href="#contact" data-track="cta_navbar" className="inline-block text-center bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all active:scale-95">
             {t.nav.cta}
-          </button>
+          </a>
         </div>
       </header>
 
@@ -106,7 +106,7 @@ export default function Spa5({ lang = 'vi' }: Props) {
         </section>
 
         {/* Categories — Danh Mục Chăm Sóc */}
-        <section data-section="categories" className="py-20 px-6 max-w-[1440px] mx-auto" id="services">
+        <section data-section="categories" className="scroll-mt-24 py-20 px-6 max-w-[1440px] mx-auto" id="services">
           <div className="mb-20 text-center">
             <h2 data-field="categories.title" className="text-3xl font-normal text-[#56642b] mb-3">{t.categories.title}</h2>
             <div className="w-16 h-1 bg-[#56642b]/20 mx-auto rounded-full" />
@@ -141,7 +141,7 @@ export default function Spa5({ lang = 'vi' }: Props) {
         </section>
 
         {/* Services / Pricing */}
-        <section data-section="services" className="py-20 px-6 bg-[#f4f3f1]" id="pricing">
+        <section data-section="services" className="scroll-mt-24 py-20 px-6 bg-[#f4f3f1]" id="pricing">
           <div className="max-w-[1440px] mx-auto">
             <div className="mb-16 text-center">
               <h2 data-field="services.title" className="text-3xl font-normal text-[#56642b] mb-3">{t.services.title}</h2>
@@ -192,7 +192,7 @@ export default function Spa5({ lang = 'vi' }: Props) {
         </section>
 
         {/* Space — Bento gallery */}
-        <section data-section="space" className="py-20 px-6 max-w-[1440px] mx-auto" id="space">
+        <section data-section="space" className="scroll-mt-24 py-20 px-6 max-w-[1440px] mx-auto" id="space">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
             <div className="max-w-xl">
               <h2 data-field="space.title" className="text-3xl font-normal text-[#56642b] mb-3">{t.space.title}</h2>
@@ -219,7 +219,7 @@ export default function Spa5({ lang = 'vi' }: Props) {
         </section>
 
         {/* Testimonials */}
-        <section data-section="testimonials" className="py-20 px-6 max-w-[1440px] mx-auto overflow-hidden" id="reviews">
+        <section data-section="testimonials" className="scroll-mt-24 py-20 px-6 max-w-[1440px] mx-auto overflow-hidden" id="reviews">
           <h2 data-field="testimonials.title" className="text-3xl font-normal text-[#56642b] mb-16 text-center">{t.testimonials.title}</h2>
           <div className="flex gap-6 overflow-x-auto pb-12 snap-x" style={{ scrollbarWidth: 'none' }}>
             {t.testimonials.items.map((item, i) => (
@@ -241,7 +241,7 @@ export default function Spa5({ lang = 'vi' }: Props) {
         </section>
 
         {/* Contact + Map */}
-        <section data-section="contact" className="py-20 px-6 max-w-[1440px] mx-auto" id="contact">
+        <section data-section="contact" className="scroll-mt-24 py-20 px-6 max-w-[1440px] mx-auto" id="contact">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="order-2 lg:order-1 h-[420px] rounded-2xl overflow-hidden shadow-[0_10px_40px_-10px_rgba(86,100,43,0.1)]">
               {t.contact.mapUrl ? (

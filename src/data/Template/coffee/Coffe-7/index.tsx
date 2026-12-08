@@ -93,9 +93,9 @@ export default function Coffe7({ lang = 'vi' }: Props) {
             <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200" href="#contact">{t.nav.reservations}</a>
             <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200" href="#contact">{t.nav.locations}</a>
           </nav>
-          <button data-track="cta" data-field="nav.orderOnline" className="bg-[#79542e] text-white px-6 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-all active:scale-95 cursor-pointer">
+          <a href="#contact" data-track="cta" data-field="nav.orderOnline" className="inline-block bg-[#79542e] text-white px-6 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-all active:scale-95">
             {t.nav.orderOnline}
-          </button>
+          </a>
         </div>
       </header>
 

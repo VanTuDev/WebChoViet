@@ -130,6 +130,13 @@
   font-family: var(--tpl-font-stack);
 }
 
+/* Bấm mục header của template (<a href="#section-id">) → cuộn MƯỢT tới section thay vì
+   nhảy giật. Chỉ bật khi trang đang hiển thị 1 template (:has) và người dùng không chọn
+   giảm chuyển động. Section dưới header cố định tự chừa chỗ bằng `scroll-mt-*`. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.tpl-font) { scroll-behavior: smooth; }
+}
+
 /* Class giữ lại cho tương thích — bảng màu FnB giờ là mặc định ở @theme */
 .fnb-theme {}
 

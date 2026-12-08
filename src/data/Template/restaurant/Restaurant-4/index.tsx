@@ -69,9 +69,9 @@ export default function Restaurant4({ lang = 'vi' }: Props) {
             <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300" href="#contact">{t.nav.contact}</a>
           </div>
           <div className="flex gap-3">
-            <button data-track="order" data-field="nav.orderNow" className="hidden lg:block px-6 py-2 rounded-lg border-2 border-[#a63b00] text-[#a63b00] font-bold hover:bg-[#a63b00]/10 transition-all cursor-pointer">
+            <a href="#menu" data-track="order" data-field="nav.orderNow" className="hidden lg:block px-6 py-2 rounded-lg border-2 border-[#a63b00] text-[#a63b00] font-bold hover:bg-[#a63b00]/10 transition-all">
               {t.nav.orderNow}
-            </button>
+            </a>
             <a data-track="reserve" data-field="nav.bookTable" href="#contact" className="px-6 py-2 rounded-lg bg-[#ff9900] text-[#653a00] font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">
               {t.nav.bookTable}
             </a>

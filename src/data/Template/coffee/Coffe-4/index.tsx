@@ -77,12 +77,12 @@ export default function Coffe4({ lang: propLang = 'vi' }: Props) {
       {/* Nav */}
       <nav data-section="nav" className="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-md shadow-sm">
         <div className="flex justify-between items-center px-6 py-4 max-w-[1280px] mx-auto">
-          <a className="font-lexend text-2xl font-bold text-primary flex items-center gap-2" href="#">
+          <a className="font-lexend text-2xl font-bold text-primary flex items-center gap-2" href="#top">
             <span className="material-symbols-outlined text-[#1B4332]" style={{ fontVariationSettings: "'FILL' 1" }}>water_ec</span>
             <span data-field="nav.brand" className="tracking-tight">{t.nav.brand}</span>
           </a>
           <div className="hidden md:flex gap-10">
-            <a className="text-primary font-bold border-b-2 border-primary pb-1 text-sm font-medium" href="#">{t.nav.home}</a>
+            <a className="text-primary font-bold border-b-2 border-primary pb-1 text-sm font-medium" href="#top">{t.nav.home}</a>
             <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#thuc-don">{t.nav.menu}</a>
             <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#khong-gian">{t.nav.space}</a>
             <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#danh-gia">{t.nav.reviews}</a>

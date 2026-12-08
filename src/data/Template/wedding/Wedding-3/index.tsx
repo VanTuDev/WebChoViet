@@ -45,16 +45,16 @@ export default function Wedding3({ lang = 'vi' }: Props) {
       <nav data-section="nav" className="hidden md:flex justify-between items-center px-6 h-20 z-50 bg-[#FCF9F2]/95 backdrop-blur-xl fixed top-0 w-full shadow-sm border-b border-[#D4AF37]/30">
         <span data-field="nav.brand" className="font-bold text-2xl text-[#86041d]">{t.nav.brand}</span>
         <ul className="flex gap-8 text-sm font-sans">
-          <li><a href="#" className="text-[#B8860B] font-semibold border-b-2 border-[#B8860B] pb-1 transition-colors">{t.nav.home}</a></li>
+          <li><a href="#top" className="text-[#B8860B] font-semibold border-b-2 border-[#B8860B] pb-1 transition-colors">{t.nav.home}</a></li>
           <li><a href="#gallery" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.gallery}</a></li>
           <li><a href="#timeline" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.timeline}</a></li>
           <li><a href="#rsvp" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.rsvp}</a></li>
         </ul>
         <div className="flex items-center gap-3">
           <LanguageSwitcher value={activeLang} onChange={setActiveLang} languages={SUPPORTED_LANGS} />
-          <button className="bg-[#86041d] text-white px-6 py-2 rounded font-sans text-xs font-semibold border border-[#86041d] hover:bg-[#FCF9F2] hover:text-[#86041d] transition-all uppercase tracking-widest shadow-md cursor-pointer">
+          <a href="#rsvp" className="inline-block text-center bg-[#86041d] text-white px-6 py-2 rounded font-sans text-xs font-semibold border border-[#86041d] hover:bg-[#FCF9F2] hover:text-[#86041d] transition-all uppercase tracking-widest shadow-md">
             {t.nav.giftBtn}
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -246,7 +246,7 @@ export default function Wedding3({ lang = 'vi' }: Props) {
 
       {/* Bottom nav — mobile */}
       <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-2 pb-6 px-4 md:hidden bg-[#FCF9F2]/95 backdrop-blur-2xl rounded-t-2xl border-t border-[#D4AF37]/30 shadow-[0_-4px_20px_rgba(212,175,55,0.1)]">
-        <a href="#" className="flex flex-col items-center justify-center text-[#594140] p-2">
+        <a href="#top" className="flex flex-col items-center justify-center text-[#594140] p-2">
           <Home aria-hidden className="w-5 h-5" />
           <span className="text-[10px] mt-1">{t.mobileNav.home}</span>
         </a>
@@ -258,7 +258,7 @@ export default function Wedding3({ lang = 'vi' }: Props) {
           <Image aria-hidden className="w-5 h-5" />
           <span className="text-[10px] mt-1">{t.mobileNav.gallery}</span>
         </a>
-        <a href="#" className="flex flex-col items-center justify-center text-[#594140] p-2">
+        <a href="#rsvp" className="flex flex-col items-center justify-center text-[#594140] p-2">
           <Gift aria-hidden className="w-5 h-5" />
           <span className="text-[10px] mt-1">{t.mobileNav.gift}</span>
         </a>

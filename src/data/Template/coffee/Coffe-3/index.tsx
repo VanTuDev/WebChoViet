@@ -141,9 +141,9 @@ export default function Coffe3({ lang: propLang = 'vi' }: Props) {
       {/* Nav */}
       <nav data-section="nav" className="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-md border-b border-[#c2c6d4]/30 shadow-sm">
         <div className="flex justify-between items-center px-10 py-3 max-w-[1280px] mx-auto">
-          <a data-field="nav.brand" className="font-lexend text-2xl font-bold text-primary" href="#">{t.nav.brand}</a>
+          <a data-field="nav.brand" className="font-lexend text-2xl font-bold text-primary" href="#top">{t.nav.brand}</a>
           <div className="hidden md:flex items-center gap-6">
-            <a className="text-base text-primary border-b-2 border-primary pb-1" href="#">{t.nav.home}</a>
+            <a className="text-base text-primary border-b-2 border-primary pb-1" href="#top">{t.nav.home}</a>
             <a className="text-base text-[#424752] hover:text-primary transition-colors" href="#menu">{t.nav.menu}</a>
             <a className="text-base text-[#424752] hover:text-primary transition-colors" href="#gallery">{t.nav.gallery}</a>
             <a className="text-base text-[#424752] hover:text-primary transition-colors" href="#reviews">{t.nav.reviews}</a>

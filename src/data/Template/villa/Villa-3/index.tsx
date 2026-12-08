@@ -93,9 +93,9 @@ export default function Villa3({ lang = 'vi' }: Props) {
             <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#reviews">{t.nav.linkReviews}</a>
             <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#contact">{t.nav.linkContact}</a>
           </div>
-          <button data-track="cta_navbar" data-field="nav.cta" className="bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer">
+          <a href="#booking-request" data-track="cta_navbar" data-field="nav.cta" className="inline-block text-center bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 

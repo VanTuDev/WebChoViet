@@ -14,6 +14,7 @@ Khác với `src/components/` (UI của app VNGOWEB), code ở đây render
 |------|-----------|
 | `LanguageSwitcher.tsx` | Nút 🌐 chuyển ngôn ngữ trên header + hook `useTemplateLang` |
 | `Reveal.tsx` | Hiệu ứng xuất hiện/ẩn đi theo viewport (scroll reveal 2 chiều, stagger, tôn trọng `prefers-reduced-motion`) — KHÔNG bọc quanh phần tử chứa con `fixed`/`sticky` |
+| `MobileNav.tsx` | Nút ☰ + tấm menu điều hướng trên điện thoại (< md) liệt kê các mục `#section` của header; bấm mục → đóng menu + cuộn tới section. Portal vào `.tpl-font` (header có `backdrop-blur` sẽ kẹt `position: fixed`) |
 | `useCalendarMonth.ts` | Tự tính lưới lịch tháng (ô trống đầu bảng, số ngày, thứ trong tuần) từ năm+tháng — dùng cho khối lịch mini "Save the Date" thay vì tự nhẩm tay |
 
 ## Cách dùng `LanguageSwitcher`

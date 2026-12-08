@@ -54,12 +54,12 @@ export default function Spa2({ lang = 'vi' }: Props) {
             <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium" href="#location">{t.nav.location}</a>
           </nav>
           <div className="flex gap-3">
-            <button className="hidden sm:block px-6 py-2 rounded-full text-[#30628a] border border-[#30628a] hover:bg-[#30628a]/5 transition-all text-sm font-medium">
+            <a href="#location" className="hidden sm:block px-6 py-2 rounded-full text-[#30628a] border border-[#30628a] hover:bg-[#30628a]/5 transition-all text-sm font-medium">
               {t.nav.btnAdvice}
-            </button>
-            <button data-track="cta-book" className="px-6 py-2 rounded-full bg-[#30628a] text-white hover:scale-105 transition-transform duration-300 shadow-sm text-sm font-medium cursor-pointer">
+            </a>
+            <a href="#location" data-track="cta-book" className="inline-block text-center px-6 py-2 rounded-full bg-[#30628a] text-white hover:scale-105 transition-transform duration-300 shadow-sm text-sm font-medium">
               {t.nav.btnBook}
-            </button>
+            </a>
           </div>
         </div>
       </header>

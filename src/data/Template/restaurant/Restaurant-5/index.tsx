@@ -77,7 +77,7 @@ export default function Restaurant5({ lang = 'vi' }: Props) {
   const visibleIndexes = visible.map(v => v.index);
 
   const mobileLinks = [
-    { key: 'home', label: t.mobileNav.home, href: '#' },
+    { key: 'home', label: t.mobileNav.home, href: '#top' },
     { key: 'menu', label: t.mobileNav.menu, href: '#menu' },
     { key: 'space', label: t.mobileNav.space, href: '#space' },
     { key: 'reviews', label: t.mobileNav.reviews, href: '#reviews' },

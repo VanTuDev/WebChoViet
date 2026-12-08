@@ -95,11 +95,11 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
           <div className="hidden md:flex items-center gap-8 text-base">
             <a className="text-[#8f000d] font-bold border-b-2 border-[#8f000d] pb-1" href="#menu">{t.nav.menu}</a>
             <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#space">{t.nav.privateDining}</a>
-            <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#reviews">{t.nav.locations}</a>
+            <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#contact">{t.nav.locations}</a>
             <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#contact">{t.nav.reservations}</a>
           </div>
           <div className="flex items-center gap-4">
-            <button className="hidden sm:block text-sm font-semibold text-[#795900] hover:underline">{t.nav.loyalty}</button>
+            <a href="#reviews" data-field="nav.reviews" className="hidden sm:block text-sm font-semibold text-[#795900] hover:underline">{t.nav.reviews}</a>
             <a data-track="reserve" data-field="nav.cta" href="#contact"
               className="bg-[#8f000d] text-white px-6 py-2.5 rounded-lg text-sm font-semibold active:scale-95 transition-transform hover:opacity-90">
               {t.nav.cta}

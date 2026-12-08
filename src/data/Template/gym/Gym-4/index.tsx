@@ -46,9 +46,9 @@ export default function Gym4({ lang = 'vi' }: Props) {
           <a href="#membership" className="hover:text-[#00F2FF] cursor-pointer transition-colors">{t.nav.membership}</a>
           <a href="#contact" className="hover:text-[#00F2FF] cursor-pointer transition-colors">{t.nav.contact}</a>
         </div>
-        <button data-track="join" className="px-6 py-2 bg-[#00F2FF] text-black font-bold rounded-full text-xs tracking-widest uppercase hover:brightness-110 transition-all cursor-pointer">
+        <a href="#membership" data-track="join" className="inline-block px-6 py-2 bg-[#00F2FF] text-black font-bold rounded-full text-xs tracking-widest uppercase hover:brightness-110 transition-all">
           {t.nav.join}
-        </button>
+        </a>
       </nav>
 
       {/* Hero */}

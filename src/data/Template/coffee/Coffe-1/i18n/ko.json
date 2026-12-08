@@ -1,12 +1,10 @@
 {
   "nav": {
     "brand": "VNGOWEB",
-    "features": "기능",
-    "templates": "템플릿",
-    "pricing": "요금제",
-    "resources": "리소스",
-    "login": "로그인",
-    "start": "시작하기"
+    "menu": "메뉴",
+    "space": "공간",
+    "location": "위치",
+    "book": "예약하기"
   },
   "hero": {
     "badge": "Garden Oasis 카페",

@@ -72,12 +72,12 @@ export default function Spa1({ lang = 'vi' }: Props) {
             <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors" href="#location">{t.nav.linkLocation}</a>
           </nav>
           <div className="flex gap-3">
-            <button data-track="consultation" className="hidden sm:inline-flex px-6 py-2.5 rounded-full border border-[#0ea5e9] text-[#0ea5e9] hover:bg-[#0ea5e9]/5 transition-all text-sm font-medium hover:scale-105 duration-300">
+            <a href="#location" data-track="consultation" className="hidden sm:inline-flex px-6 py-2.5 rounded-full border border-[#0ea5e9] text-[#0ea5e9] hover:bg-[#0ea5e9]/5 transition-all text-sm font-medium hover:scale-105 duration-300">
               {t.nav.getAdvice}
-            </button>
-            <button data-track="booking" className="px-6 py-2.5 rounded-full bg-[#0ea5e9] text-white shadow-lg shadow-[#0ea5e9]/20 hover:scale-105 transition-all active:scale-95 text-sm font-medium">
+            </a>
+            <a href="#location" data-track="booking" className="inline-block text-center px-6 py-2.5 rounded-full bg-[#0ea5e9] text-white shadow-lg shadow-[#0ea5e9]/20 hover:scale-105 transition-all active:scale-95 text-sm font-medium">
               {t.nav.bookNow}
-            </button>
+            </a>
           </div>
         </div>
       </header>

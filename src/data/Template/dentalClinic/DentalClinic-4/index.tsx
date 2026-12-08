@@ -57,9 +57,9 @@ export default function DentalClinic4({ lang = 'vi' }: Props) {
             <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#reviews" data-field="nav.link3">{t.nav.link3}</a>
             <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#contact" data-field="nav.link4">{t.nav.link4}</a>
           </nav>
-          <button data-track="booking" data-field="nav.cta" className="bg-[#0059bb] hover:bg-[#0070ea] text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md cursor-pointer">
+          <a href="#contact" data-track="booking" data-field="nav.cta" className="inline-block bg-[#0059bb] hover:bg-[#0070ea] text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md">
             {t.nav.cta}
-          </button>
+          </a>
         </div>
       </header>
 

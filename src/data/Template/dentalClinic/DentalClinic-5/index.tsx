@@ -55,14 +55,14 @@ export default function DentalClinic5({ lang = 'vi' }: Props) {
             <a href="#testimonials" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link3">{t.nav.link3}</a>
             <a href="#footer" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link4">{t.nav.link4}</a>
           </div>
-          <button
+          <a href="#dat-lich"
             data-track="booking"
             data-field="nav.cta"
-            className="text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:brightness-110 transition-all active:opacity-80 cursor-pointer"
+            className="inline-block text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:brightness-110 transition-all active:opacity-80"
             style={{ backgroundColor: PRIMARY }}
           >
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 
@@ -258,7 +258,7 @@ export default function DentalClinic5({ lang = 'vi' }: Props) {
         </section>
 
         {/* CTA */}
-        <section data-section="cta" className="max-w-[1200px] mx-auto px-6 mb-16 md:mb-24">
+        <section id="dat-lich" data-section="cta" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 mb-16 md:mb-24">
           <div
             className="rounded-[40px] p-10 md:p-20 text-center text-white relative overflow-hidden"
             style={{ background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_LIGHT} 100%)` }}

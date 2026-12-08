@@ -47,9 +47,9 @@ export default function DentalClinic2({ lang = 'vi' }: Props) {
             <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#testimonials" data-field="nav.link3">{t.nav.link3}</a>
             <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#footer" data-field="nav.link4">{t.nav.link4}</a>
           </div>
-          <button data-track="booking" data-field="nav.cta" className="bg-[#007BFF] text-white font-bold text-sm px-6 py-2.5 rounded-[0.5rem] shadow-[0_4px_20px_rgba(0,123,255,0.25)] hover:bg-[#0066d6] active:scale-95 transition-all cursor-pointer">
+          <a href="#footer" data-track="booking" data-field="nav.cta" className="inline-block text-center bg-[#007BFF] text-white font-bold text-sm px-6 py-2.5 rounded-[0.5rem] shadow-[0_4px_20px_rgba(0,123,255,0.25)] hover:bg-[#0066d6] active:scale-95 transition-all">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 
@@ -334,9 +334,9 @@ export default function DentalClinic2({ lang = 'vi' }: Props) {
 
       {/* Sticky mobile CTA */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-4 bg-white/95 backdrop-blur-md border-t border-[#DCE9FA]">
-        <button data-track="booking" data-field="nav.cta" className="w-full bg-[#007BFF] text-white font-bold py-3.5 rounded-[0.5rem] shadow-[0_12px_30px_rgba(0,123,255,0.3)] cursor-pointer">
+        <a href="#footer" data-track="booking" data-field="nav.cta" className="inline-block text-center w-full bg-[#007BFF] text-white font-bold py-3.5 rounded-[0.5rem] shadow-[0_12px_30px_rgba(0,123,255,0.3)]">
           {t.nav.cta}
-        </button>
+        </a>
       </div>
     </div>
   );

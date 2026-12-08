@@ -52,9 +52,9 @@ export default function Spa4({ lang = 'vi' }: Props) {
             <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors" href="#services">{t.nav.links[2]}</a>
             <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors" href="#contact">{t.nav.links[3]}</a>
           </nav>
-          <button data-track="cta-book" className="bg-[#0056b3] text-white px-8 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
+          <a href="#contact" data-track="cta-book" className="inline-block text-center bg-[#0056b3] text-white px-8 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all">
             {t.nav.cta}
-          </button>
+          </a>
         </div>
       </header>
 

@@ -53,10 +53,10 @@ export default function DentalClinic3({ lang = 'vi' }: Props) {
             <a href="#hero" data-field="nav.home" className="text-sm font-bold text-[#0059bb] border-b-2 border-[#0059bb] pb-1">{t.nav.home}</a>
             <a href="#experts" data-field="nav.about" className="text-sm text-[#414754] hover:text-[#0059bb] transition-colors">{t.nav.about}</a>
             <div className="relative group">
-              <button className="text-sm text-[#414754] hover:text-[#0059bb] transition-colors flex items-center gap-1">
+              <a href="#services" className="text-sm text-[#414754] hover:text-[#0059bb] transition-colors flex items-center gap-1">
                 <span data-field="nav.services">{t.nav.services}</span>
                 <ChevronDown aria-hidden className="w-3 h-3 group-hover:rotate-180 transition-transform" />
-              </button>
+              </a>
               <div className="absolute top-full left-0 pt-4 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
                 <div className="bg-white border border-[#c1c6d7]/30 shadow-lg py-2">
                   <a href="#services" data-field="nav.servicesSub1" className="block px-5 py-3 text-sm text-[#1b1c1c] hover:bg-[#f6f3f2] hover:text-[#0059bb] transition-colors">{t.nav.servicesSub1}</a>
@@ -71,9 +71,9 @@ export default function DentalClinic3({ lang = 'vi' }: Props) {
             <a href="#testimonials" data-field="nav.testimonials" className="text-sm text-[#414754] hover:text-[#0059bb] transition-colors">{t.nav.testimonials}</a>
             <a href="#footer" data-field="nav.contact" className="text-sm text-[#414754] hover:text-[#0059bb] transition-colors">{t.nav.contact}</a>
           </div>
-          <button data-track="booking" data-field="nav.cta" className="hidden sm:inline-flex bg-[#0059bb] text-white px-6 py-3 text-sm font-bold uppercase tracking-widest hover:bg-[#0070ea] transition-colors cursor-pointer">
+          <a href="#footer" data-track="booking" data-field="nav.cta" className="hidden sm:inline-flex bg-[#0059bb] text-white px-6 py-3 text-sm font-bold uppercase tracking-widest hover:bg-[#0070ea] transition-colors">
             {t.nav.cta}
-          </button>
+          </a>
         </nav>
       </header>
 

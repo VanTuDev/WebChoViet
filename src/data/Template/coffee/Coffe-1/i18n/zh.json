@@ -1,12 +1,10 @@
 {
   "nav": {
     "brand": "VNGOWEB",
-    "features": "功能",
-    "templates": "模板",
-    "pricing": "价格",
-    "resources": "资源",
-    "login": "登录",
-    "start": "立即开始"
+    "menu": "菜单",
+    "space": "空间",
+    "location": "位置",
+    "book": "预订座位"
   },
   "hero": {
     "badge": "花园绿洲咖啡",

@@ -90,14 +90,14 @@ export default function Coffe2({ lang = 'vi' }: Props) {
       {/* Header */}
       <header data-section="nav" className="fixed top-0 w-full z-50 shadow-sm bg-[#f7f9fb]/80 backdrop-blur-md">
         <nav className="flex justify-between items-center px-10 py-3 max-w-[1280px] mx-auto">
-          <a data-field="nav.brand" className="font-lexend text-2xl tracking-tight text-[#191c1e]" href="#">{t.nav.brand}</a>
+          <a data-field="nav.brand" className="font-lexend text-2xl tracking-tight text-[#191c1e]" href="#hero">{t.nav.brand}</a>
           <div className="hidden md:flex gap-6">
             <a className="text-secondary font-bold border-b-2 border-secondary text-base transition-all" href="#hero">{t.nav.home}</a>
             <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#menu">{t.nav.menu}</a>
             <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#space">{t.nav.space}</a>
             <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#location">{t.nav.location}</a>
           </div>
-          <button className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:shadow-lg active:scale-95 transition-all cursor-pointer">{t.nav.start}</button>
+          <a href="#location" data-field="nav.book" data-track="book" className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:shadow-lg active:scale-95 transition-all">{t.nav.book}</a>
         </nav>
       </header>
 
@@ -205,7 +205,7 @@ export default function Coffe2({ lang = 'vi' }: Props) {
         </section>
 
         {/* Menu Tabs */}
-        <section data-section="menuSection" className="py-20 bg-[#f2f4f6] relative z-10" id="menu">
+        <section data-section="menuSection" className="scroll-mt-[72px] py-20 bg-[#f2f4f6] relative z-10" id="menu">
           <div className="max-w-[1280px] mx-auto px-6">
             <Reveal variant="fade-up" className="text-center mb-20">
               <h2 data-field="menuSection.title" className="font-lexend text-[48px] leading-[1.2] font-bold tracking-[-0.02em]">{t.menuSection.title}</h2>
@@ -264,7 +264,7 @@ export default function Coffe2({ lang = 'vi' }: Props) {
         </section>
 
         {/* Space Section */}
-        <section data-section="space" className="py-20 px-6 max-w-[1280px] mx-auto relative z-10" id="space">
+        <section data-section="space" className="scroll-mt-[72px] py-20 px-6 max-w-[1280px] mx-auto relative z-10" id="space">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
             <Reveal variant="fade-right" className="relative">
               <div className="rounded-2xl overflow-hidden shadow-2xl relative z-20">
@@ -320,7 +320,7 @@ export default function Coffe2({ lang = 'vi' }: Props) {
         </section>
 
         {/* Location */}
-        <section data-section="location" className="py-20 px-6 max-w-[1280px] mx-auto relative z-10" id="location">
+        <section data-section="location" className="scroll-mt-[72px] py-20 px-6 max-w-[1280px] mx-auto relative z-10" id="location">
           <div className="flex flex-col md:flex-row gap-20">
             <Reveal variant="fade-right" className="md:w-1/3">
               <h2 data-field="location.title" className="font-lexend text-[32px] leading-[1.3] font-semibold mb-6">{t.location.title}</h2>
