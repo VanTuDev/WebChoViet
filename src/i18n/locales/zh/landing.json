@@ -20,6 +20,25 @@
     "floatQr": "自动转换",
     "floatQrSub": "Google Maps 链接秒变网站！"
   },
+  "video": {
+    "badge": "介绍视频",
+    "title": "VNGOWEB 如何运作？",
+    "answer": "VNGOWEB 只需几分钟就能把店铺的 Google 地图链接变成专业网站：选择模板、自定义、获取二维码，并以专属域名发布——无需编程。",
+    "caption": "1 分钟快速了解 VNGOWEB 的全部核心功能（画面文字为越南语）。",
+    "play": "播放 VNGOWEB 介绍视频",
+    "posterAlt": "视频画面：粘贴 Google 地图链接，生成在电脑和手机上显示的网站",
+    "videoLabel": "VNGOWEB 介绍视频",
+    "chaptersLabel": "视频章节",
+    "chapters": {
+      "maps": "粘贴 Google 地图链接 → 生成网站",
+      "templates": "50 多款模板，覆盖各行各业",
+      "editor": "无需编程即可自定义",
+      "multilang": "多语言网站",
+      "qr": "动态二维码",
+      "booking": "预订管理",
+      "publish": "一键发布"
+    }
+  },
   "showcase": {
     "badge": "真实产品，即点即用",
     "title1": "精美的",

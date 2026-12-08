@@ -20,6 +20,25 @@
     "floatQr": "Tự động chuyển đổi",
     "floatQrSub": "Link Google Maps thành website ngay!"
   },
+  "video": {
+    "badge": "Video giới thiệu",
+    "title": "VNGOWEB hoạt động như thế nào?",
+    "answer": "VNGOWEB biến link Google Maps của cửa hàng thành website chuyên nghiệp chỉ trong vài phút: chọn mẫu, tuỳ chỉnh, nhận mã QR và xuất bản với tên miền riêng — không cần biết code.",
+    "caption": "Xem nhanh trong 1 phút toàn bộ tính năng chính của VNGOWEB.",
+    "play": "Phát video giới thiệu VNGOWEB",
+    "posterAlt": "Khung hình video: dán link Google Maps để tạo website hiển thị trên máy tính và điện thoại",
+    "videoLabel": "Video giới thiệu VNGOWEB",
+    "chaptersLabel": "Các phần trong video",
+    "chapters": {
+      "maps": "Dán link Google Maps → có website",
+      "templates": "Hơn 50 mẫu cho mọi ngành",
+      "editor": "Tuỳ chỉnh không cần code",
+      "multilang": "Website đa ngôn ngữ",
+      "qr": "Mã QR động",
+      "booking": "Quản lý đặt phòng",
+      "publish": "Xuất bản 1 chạm"
+    }
+  },
   "showcase": {
     "badge": "Sản phẩm thật, chạm là chạy",
     "title1": "Kho giao diện",

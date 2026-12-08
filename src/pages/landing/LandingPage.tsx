@@ -29,6 +29,7 @@ import SiteFooter from '../../components/shared/SiteFooter';
 import HreflangLinks from '../../i18n/HreflangLinks';
 import { useTemplateStars } from '../../hooks/useTemplateStars';
 import { useTemplateAccess, formatTemplatePrice } from '../../hooks/useTemplateAccess';
+import IntroVideo from './_components/IntroVideo';
 
 /* ═══════════════════════════════════════════════════════════════════════
    Showcase data — screenshot thật của template (utils/templateScreens)
@@ -566,6 +567,11 @@ export default function LandingPage() {
           {/* Sóng bo mềm khép chân hero — gradient thương hiệu */}
           <HeroWave className="absolute -bottom-px left-0 w-full h-14 sm:h-20" />
         </section>
+
+        {/* ════════════════════════════════════════════════════════════════
+            VIDEO GIỚI THIỆU — 65 s, nhạc nền, chỉ tải khi người dùng bấm phát
+        ════════════════════════════════════════════════════════════════ */}
+        <IntroVideo />
 
         {/* ════════════════════════════════════════════════════════════════
             TEMPLATE SHOWCASE — 3D carousel screenshot thật

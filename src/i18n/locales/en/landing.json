@@ -20,6 +20,25 @@
     "floatQr": "Auto-converted",
     "floatQrSub": "Your Google Maps link, instantly a website!"
   },
+  "video": {
+    "badge": "Intro video",
+    "title": "How does VNGOWEB work?",
+    "answer": "VNGOWEB turns your shop's Google Maps link into a professional website in minutes: pick a template, customize it, get a QR code and publish on your own domain — no coding needed.",
+    "caption": "A 1-minute tour of VNGOWEB's key features (on-screen text in Vietnamese).",
+    "play": "Play the VNGOWEB intro video",
+    "posterAlt": "Video frame: pasting a Google Maps link to create a website shown on a laptop and a phone",
+    "videoLabel": "VNGOWEB intro video",
+    "chaptersLabel": "Video chapters",
+    "chapters": {
+      "maps": "Paste a Google Maps link → get a website",
+      "templates": "50+ templates for every industry",
+      "editor": "Customize without code",
+      "multilang": "Multilingual website",
+      "qr": "Dynamic QR code",
+      "booking": "Booking management",
+      "publish": "One-tap publishing"
+    }
+  },
   "showcase": {
     "badge": "Real products, ready to go",
     "title1": "A library of",

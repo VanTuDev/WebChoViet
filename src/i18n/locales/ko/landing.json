@@ -20,6 +20,25 @@
     "floatQr": "자동 변환",
     "floatQrSub": "Google Maps 링크가 바로 웹사이트로!"
   },
+  "video": {
+    "badge": "소개 영상",
+    "title": "VNGOWEB은 어떻게 작동하나요?",
+    "answer": "VNGOWEB은 매장의 Google 지도 링크를 몇 분 만에 전문적인 웹사이트로 바꿔 줍니다. 템플릿을 고르고, 편집하고, QR 코드를 받아 나만의 도메인으로 게시하세요 — 코딩은 필요 없습니다.",
+    "caption": "1분 만에 보는 VNGOWEB 핵심 기능 (화면 텍스트는 베트남어).",
+    "play": "VNGOWEB 소개 영상 재생",
+    "posterAlt": "영상 장면: Google 지도 링크를 붙여 넣어 노트북과 휴대폰에 표시되는 웹사이트를 만드는 모습",
+    "videoLabel": "VNGOWEB 소개 영상",
+    "chaptersLabel": "영상 구간",
+    "chapters": {
+      "maps": "Google 지도 링크 붙여넣기 → 웹사이트 완성",
+      "templates": "모든 업종을 위한 50개 이상의 템플릿",
+      "editor": "코딩 없이 편집",
+      "multilang": "다국어 웹사이트",
+      "qr": "동적 QR 코드",
+      "booking": "예약 관리",
+      "publish": "원터치 게시"
+    }
+  },
   "showcase": {
     "badge": "실제 제품, 터치하면 바로 실행",
     "title1": "바로 사용할 수 있는",
