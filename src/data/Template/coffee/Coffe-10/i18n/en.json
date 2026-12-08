@@ -72,6 +72,46 @@
       {
         "name": "Cinnamon baked apple pie",
         "price": "45.000đ"
+      },
+      {
+        "name": "Hot soy milk",
+        "price": "25.000đ"
+      },
+      {
+        "name": "Honey ginger tea",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Salted coffee",
+        "price": "49.000đ"
+      },
+      {
+        "name": "Hot bac xiu",
+        "price": "39.000đ"
+      },
+      {
+        "name": "Da Lat strawberry tea",
+        "price": "45.000đ"
+      },
+      {
+        "name": "Mulberry yogurt",
+        "price": "39.000đ"
+      },
+      {
+        "name": "Mulled wine with cinnamon",
+        "price": "65.000đ"
+      },
+      {
+        "name": "Chili salt grilled bread",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Grilled corn with scallion oil",
+        "price": "25.000đ"
+      },
+      {
+        "name": "Grilled rice paper",
+        "price": "30.000đ"
       }
     ]
   },

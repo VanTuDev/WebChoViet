@@ -52,6 +52,60 @@
         "desc": "Rich with buttery aroma, flaky and light, baked fresh daily.",
         "price": "45.000đ",
         "category": ""
+      },
+      {
+        "name": "Bac Xiu",
+        "desc": "More milk, less coffee, mellow and creamy.",
+        "price": "45.000đ",
+        "category": ""
+      },
+      {
+        "name": "Espresso Tonic",
+        "desc": "Espresso over tonic water with a lemon slice.",
+        "price": "55.000đ",
+        "category": ""
+      },
+      {
+        "name": "Lychee Rose Tea",
+        "desc": "Green tea with lychee and a soft rose aroma.",
+        "price": "49.000đ",
+        "category": ""
+      },
+      {
+        "name": "Matcha Frappe",
+        "desc": "Japanese matcha blended with milk and whipped cream.",
+        "price": "59.000đ",
+        "category": ""
+      },
+      {
+        "name": "Cookies & Cream Frappe",
+        "desc": "Chocolate cookies blended with milk and cream.",
+        "price": "59.000đ",
+        "category": ""
+      },
+      {
+        "name": "Watermelon Juice",
+        "desc": "Fresh-pressed watermelon, no added sugar.",
+        "price": "39.000đ",
+        "category": ""
+      },
+      {
+        "name": "Sizzling Pan Banh Mi",
+        "desc": "Pâté, fried egg, sausage and crispy bread.",
+        "price": "55.000đ",
+        "category": ""
+      },
+      {
+        "name": "Tiramisu",
+        "desc": "Mascarpone, espresso and cocoa powder.",
+        "price": "49.000đ",
+        "category": ""
+      },
+      {
+        "name": "Salted Egg Sponge Cake",
+        "desc": "Soft sponge, butter sauce, salted egg and pork floss.",
+        "price": "35.000đ",
+        "category": ""
       }
     ]
   },

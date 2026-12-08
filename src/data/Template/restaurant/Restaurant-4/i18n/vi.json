@@ -74,6 +74,54 @@
         "desc": "Xôi nếp dẻo thơm ăn kèm xoài chín mọng và nước cốt dừa béo ngậy.",
         "price": "55.000đ",
         "category": "Trà & Tráng Miệng"
+      },
+      {
+        "name": "Pad Thai Tôm",
+        "desc": "Hủ tiếu xào sốt me, tôm tươi, đậu phộng và giá.",
+        "price": "95.000đ",
+        "category": "Món Nước & Xào"
+      },
+      {
+        "name": "Cà Ri Xanh Gà",
+        "desc": "Cà ri xanh nước cốt dừa, gà, cà tím Thái, húng quế.",
+        "price": "99.000đ",
+        "category": "Món Nước & Xào"
+      },
+      {
+        "name": "Cơm Chiên Dứa",
+        "desc": "Cơm chiên dứa, tôm, hạt điều và chà bông.",
+        "price": "89.000đ",
+        "category": "Món Nước & Xào"
+      },
+      {
+        "name": "Yum Woon Sen",
+        "desc": "Gỏi miến tôm mực, hành tím, ớt và chanh.",
+        "price": "75.000đ",
+        "category": "Gỏi Chua Cay"
+      },
+      {
+        "name": "Gỏi Xoài Cá Giòn",
+        "desc": "Xoài xanh bào sợi, cá chiên giòn, nước mắm Thái.",
+        "price": "79.000đ",
+        "category": "Gỏi Chua Cay"
+      },
+      {
+        "name": "Trà Sữa Thái",
+        "desc": "Trà Thái đỏ cam, sữa đặc, đá viên mát lạnh.",
+        "price": "39.000đ",
+        "category": "Trà & Tráng Miệng"
+      },
+      {
+        "name": "Trà Chanh Thái",
+        "desc": "Trà Thái ủ đậm, chanh tươi, đường thốt nốt.",
+        "price": "35.000đ",
+        "category": "Trà & Tráng Miệng"
+      },
+      {
+        "name": "Kem Dừa Thái",
+        "desc": "Kem dừa trong gáo, đậu phộng và xôi nếp.",
+        "price": "45.000đ",
+        "category": "Trà & Tráng Miệng"
       }
     ]
   },

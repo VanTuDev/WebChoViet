@@ -40,6 +40,78 @@
         "desc": "Tươi ngon từ biển cả",
         "price": "320.000đ",
         "category": ""
+      },
+      {
+        "name": "Ba Chỉ Bò Mỹ Nướng",
+        "desc": "Thái mỏng, sốt BBQ Hàn",
+        "price": "220.000đ",
+        "category": ""
+      },
+      {
+        "name": "Lưỡi Bò Nướng Muối Hành",
+        "desc": "Giòn sần sật, thơm hành",
+        "price": "260.000đ",
+        "category": ""
+      },
+      {
+        "name": "Sườn Bò Sốt Galbi",
+        "desc": "Ướp lê và mật ong 24 giờ",
+        "price": "320.000đ",
+        "category": ""
+      },
+      {
+        "name": "Thăn Ngoại Bò Úc",
+        "desc": "Áp chảo, muối hồng Himalaya",
+        "price": "380.000đ",
+        "category": ""
+      },
+      {
+        "name": "Tôm Sú Nướng Bơ Tỏi",
+        "desc": "Tôm sú size lớn, bơ tỏi",
+        "price": "240.000đ",
+        "category": ""
+      },
+      {
+        "name": "Mực Lá Nướng Sa Tế",
+        "desc": "Mực lá tươi, sa tế cay nhẹ",
+        "price": "210.000đ",
+        "category": ""
+      },
+      {
+        "name": "Sò Điệp Nướng Mỡ Hành",
+        "desc": "Sò điệp Nhật, mỡ hành đậu phộng",
+        "price": "160.000đ",
+        "category": ""
+      },
+      {
+        "name": "Cá Hồi Nướng Teriyaki",
+        "desc": "Cá hồi Na Uy, sốt teriyaki",
+        "price": "250.000đ",
+        "category": ""
+      },
+      {
+        "name": "Nấm Đùi Gà Nướng Bơ",
+        "desc": "Nấm tươi, bơ và lá thyme",
+        "price": "90.000đ",
+        "category": ""
+      },
+      {
+        "name": "Kimchi Cải Thảo",
+        "desc": "Muối chua tự làm mỗi ngày",
+        "price": "45.000đ",
+        "category": ""
+      },
+      {
+        "name": "Cơm Trộn Đá Nóng",
+        "desc": "Bát đá nóng, bò, trứng, rau",
+        "price": "120.000đ",
+        "category": ""
+      },
+      {
+        "name": "Kem Trà Xanh",
+        "desc": "Matcha Uji, đậu đỏ",
+        "price": "55.000đ",
+        "category": ""
       }
     ],
     "viewAll": {

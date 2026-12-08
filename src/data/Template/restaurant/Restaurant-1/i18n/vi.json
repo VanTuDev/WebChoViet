@@ -17,7 +17,13 @@
       { "name": "Cơm Tấm Sài Gòn", "price": "70.000đ", "desc": "Sườn nướng than hoa kèm chả trứng hấp dẫn" },
       { "name": "Gỏi Cuốn Tôm Thịt", "price": "45.000đ", "desc": "Cuốn tươi với tôm, thịt heo, bún và rau sống" },
       { "name": "Bún Chả Hà Nội", "price": "60.000đ", "desc": "Chả nướng than, bún trắng, nước chấm đặc trưng" },
-      { "name": "Lẩu Thái Hải Sản", "price": "320.000đ", "desc": "Lẩu chua cay đặc biệt cho 2-3 người" }
+      { "name": "Lẩu Thái Hải Sản", "price": "320.000đ", "desc": "Lẩu chua cay đặc biệt cho 2-3 người" },
+      { "name": "Bánh Xèo Miền Tây", "price": "65.000đ", "desc": "Vỏ giòn vàng, nhân tôm thịt giá, cuốn rau rừng" },
+      { "name": "Mì Quảng Gà", "price": "60.000đ", "desc": "Sợi mì vàng, gà ta, đậu phộng rang và bánh tráng mè" },
+      { "name": "Cá Kho Tộ", "price": "85.000đ", "desc": "Cá basa kho tộ đất, nước màu dừa, tiêu xanh" },
+      { "name": "Canh Chua Cá Lóc", "price": "75.000đ", "desc": "Me chua, thơm, đậu bắp và giá, chuẩn vị Nam Bộ" },
+      { "name": "Chả Giò Rế", "price": "55.000đ", "desc": "Vỏ rế giòn tan, nhân tôm thịt khoai môn" },
+      { "name": "Chè Ba Màu", "price": "30.000đ", "desc": "Đậu đỏ, đậu xanh, thạch lá dứa và nước cốt dừa" }
     ]
   },
   "info": {

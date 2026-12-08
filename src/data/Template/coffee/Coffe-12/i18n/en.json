@@ -122,6 +122,31 @@
         "name": "Vegan baked oat banana cake",
         "desc": "No refined sugar — natural sweetness from ripe banana and sliced almond",
         "price": "45.000đ"
+      },
+      {
+        "name": "Mango passion fruit chia smoothie",
+        "desc": "Mango, passion fruit and chia seeds, no sugar",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Ginger lemongrass kombucha",
+        "desc": "Naturally fermented for 10 days with ginger and lemongrass",
+        "price": "49.000đ"
+      },
+      {
+        "name": "Roasted cashew latte",
+        "desc": "House-made cashew milk with Arabica espresso",
+        "price": "59.000đ"
+      },
+      {
+        "name": "Tropical açaí bowl",
+        "desc": "Açaí, banana, oat granola and seasonal fruit",
+        "price": "85.000đ"
+      },
+      {
+        "name": "Wholegrain avocado & tofu toast",
+        "desc": "Wholegrain bread, smashed avocado and seared silken tofu",
+        "price": "69.000đ"
       }
     ]
   },

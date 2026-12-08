@@ -54,6 +54,51 @@
         "name": "Chè Sen Tuyết Nhĩ",
         "desc": "Tráng miệng thanh tao, bổ dưỡng.",
         "price": "90.000₫"
+      },
+      {
+        "name": "Bò Lúc Lắc Tiêu Phú Quốc",
+        "desc": "Thăn bò Úc xào lửa lớn, tiêu Phú Quốc, khoai tây chiên.",
+        "price": "420.000₫"
+      },
+      {
+        "name": "Tôm Hùm Nướng Bơ Tỏi",
+        "desc": "Tôm hùm Bình Ba nướng bơ tỏi, rau mầm.",
+        "price": "890.000₫"
+      },
+      {
+        "name": "Cá Song Hấp Xì Dầu",
+        "desc": "Cá song tươi hấp gừng hành, xì dầu thượng hạng.",
+        "price": "520.000₫"
+      },
+      {
+        "name": "Gà Đông Tảo Hầm Thuốc Bắc",
+        "desc": "Gà Đông Tảo hầm táo đỏ, kỷ tử, hạt sen 6 tiếng.",
+        "price": "450.000₫"
+      },
+      {
+        "name": "Bánh Cuốn Thanh Trì",
+        "desc": "Bánh cuốn tráng mỏng, chả quế, hành phi.",
+        "price": "180.000₫"
+      },
+      {
+        "name": "Bún Thang Hà Nội",
+        "desc": "Nước dùng gà trong, trứng tráng, giò lụa, nấm hương.",
+        "price": "220.000₫"
+      },
+      {
+        "name": "Gỏi Ngó Sen Tôm Thịt",
+        "desc": "Ngó sen giòn, tôm sú, thịt ba chỉ, nước mắm chua ngọt.",
+        "price": "190.000₫"
+      },
+      {
+        "name": "Chè Khúc Bạch Hạnh Nhân",
+        "desc": "Khúc bạch sữa hạnh nhân, vải thiều, nước đường phèn.",
+        "price": "120.000₫"
+      },
+      {
+        "name": "Trà Sen Tây Hồ",
+        "desc": "Trà Thái Nguyên ướp trong bông sen Tây Hồ.",
+        "price": "150.000₫"
       }
     ]
   },

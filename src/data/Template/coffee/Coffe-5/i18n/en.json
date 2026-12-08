@@ -31,7 +31,13 @@
       { "name": "Taro Milk Tea", "price": "42.000đ" },
       { "name": "Blueberry Tea", "price": "36.000đ" },
       { "name": "Iced Black Coffee", "price": "25.000đ" },
-      { "name": "Thai Green Milk Tea", "price": "35.000đ" }
+      { "name": "Thai Green Milk Tea", "price": "35.000đ" },
+      { "name": "Oolong Milk Tea with Cheese Foam", "price": "42.000đ" },
+      { "name": "Passion Fruit Black Tea", "price": "32.000đ" },
+      { "name": "Chocolate Bubble Milk Tea", "price": "39.000đ" },
+      { "name": "Strawberry Yogurt Frappe", "price": "40.000đ" },
+      { "name": "Jasmine Green Tea with Salted Cream", "price": "36.000đ" },
+      { "name": "Caramel Chestnut Milk Tea", "price": "42.000đ" }
     ]
   },
   "gallery": {

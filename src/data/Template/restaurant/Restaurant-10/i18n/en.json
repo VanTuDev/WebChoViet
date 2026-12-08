@@ -63,6 +63,48 @@
           { "name": "Seafood fried rice / Crispy noodles", "price": "VND 120,000 / plate" },
           { "name": "Draft / bottled beer on ice", "price": "VND 22,000 / bottle" }
         ]
+      },
+      {
+        "title": "Snails & clams",
+        "items": [
+          {
+            "name": "Salt & chili roasted Babylon snails",
+            "price": "VND 450,000 / kg"
+          },
+          {
+            "name": "Lemongrass steamed clams",
+            "price": "VND 79,000 / plate"
+          },
+          {
+            "name": "Grilled ark clams with scallion oil",
+            "price": "VND 89,000 / plate"
+          },
+          {
+            "name": "Garlic butter razor clams",
+            "price": "VND 99,000 / plate"
+          }
+        ]
+      },
+      {
+        "title": "Rice, noodles & mains",
+        "items": [
+          {
+            "name": "Seafood fried rice",
+            "price": "VND 89,000 / plate"
+          },
+          {
+            "name": "Crispy seafood noodles",
+            "price": "VND 99,000 / plate"
+          },
+          {
+            "name": "Oyster congee with fried shallots",
+            "price": "VND 59,000 / bowl"
+          },
+          {
+            "name": "Garlic butter bread",
+            "price": "VND 35,000 / plate"
+          }
+        ]
       }
     ],
     "photos": [

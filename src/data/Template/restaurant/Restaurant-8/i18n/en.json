@@ -71,6 +71,40 @@
           { "name": "Warm táo mèo apple wine (jug)", "price": "VND 110,000" },
           { "name": "Iced beer / Hot artichoke tea", "price": "VND 28,000" }
         ]
+      },
+      {
+        "title": "Forest Greens & Stir-Fries",
+        "items": [
+          {
+            "name": "Garlic stir-fried forest greens",
+            "price": "VND 85,000"
+          },
+          {
+            "name": "Wild bamboo shoots with beef",
+            "price": "VND 145,000"
+          },
+          {
+            "name": "Bitter eggplant with river shrimp",
+            "price": "VND 95,000"
+          }
+        ]
+      },
+      {
+        "title": "Specialties to Take Home",
+        "items": [
+          {
+            "name": "Smoked buffalo jerky (500g)",
+            "price": "VND 450,000"
+          },
+          {
+            "name": "Bamboo tube rice (2 tubes)",
+            "price": "VND 60,000"
+          },
+          {
+            "name": "Cau Dat coffee beans (250g)",
+            "price": "VND 180,000"
+          }
+        ]
       }
     ]
   },

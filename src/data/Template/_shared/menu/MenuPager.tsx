@@ -30,7 +30,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode, RefObject } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, MoveHorizontal } from 'lucide-react';
 import { useTemplateCustom, type MenuDisplayMode } from '../../../../context/TemplateCustomContext';
 import { getMenuLabels } from './labels';
 
@@ -180,6 +180,89 @@ export function useMenuPager({
     };
   }, [paged, pageCount]);
 
+  // Máy tính: KÉO CHUỘT ngang để lướt trang giống vuốt trên điện thoại (cảm ứng/touchpad trình duyệt
+  // đã tự cuộn). Kéo quá ~15% bề ngang (tối đa 80px) → sang trang kề; kéo ít → bật về trang cũ.
+  // Kéo xong thì nuốt cú click sinh ra lúc thả chuột (không mở nhầm link/nút món đang nằm dưới con trỏ).
+  useEffect(() => {
+    const track = trackRef.current;
+    const win = track?.ownerDocument.defaultView;
+    if (!track || !win || !paged) return;
+    const DRAG_START_PX = 6;
+    let pointerId = -1;
+    let startX = 0;
+    let startLeft = 0;
+    let startPage = 0;
+    let pressed = false;
+    let dragging = false;
+    let restoreTimer = 0;
+
+    const reset = () => {
+      track.style.cursor = '';
+      track.style.userSelect = '';
+      win.clearTimeout(restoreTimer);
+      // bật lại snap SAU khi cuộn mượt tới trang đích xong (bật ngay sẽ giật về điểm snap gần nhất)
+      restoreTimer = win.setTimeout(() => { track.style.scrollSnapType = ''; }, 450);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      startPage = pageRef.current;
+      pressed = true;
+      dragging = false;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!pressed || e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX;
+      if (!dragging) {
+        if (Math.abs(dx) < DRAG_START_PX) return;
+        dragging = true;
+        win.clearTimeout(restoreTimer);
+        track.setPointerCapture(pointerId);
+        track.style.scrollSnapType = 'none';
+        track.style.cursor = 'grabbing';
+        track.style.userSelect = 'none';
+        win.getSelection()?.removeAllRanges();
+      }
+      track.scrollLeft = startLeft - dx;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!pressed || e.pointerId !== pointerId) return;
+      pressed = false;
+      if (!dragging) return;
+      dragging = false;
+      if (track.hasPointerCapture(pointerId)) track.releasePointerCapture(pointerId);
+      const dx = e.clientX - startX;
+      const threshold = Math.min(80, track.clientWidth * 0.15);
+      const target = dx <= -threshold ? startPage + 1 : dx >= threshold ? startPage - 1 : startPage;
+      goTo(e.type === 'pointercancel' ? startPage : target);
+      reset();
+      const swallow = (ev: MouseEvent) => { ev.preventDefault(); ev.stopPropagation(); };
+      track.addEventListener('click', swallow, { capture: true, once: true });
+      win.setTimeout(() => track.removeEventListener('click', swallow, { capture: true }), 0);
+    };
+    // Ảnh/link mặc định kéo-thả được → chặn để thao tác kéo là lướt trang
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+
+    track.addEventListener('pointerdown', onDown);
+    track.addEventListener('pointermove', onMove);
+    track.addEventListener('pointerup', onUp);
+    track.addEventListener('pointercancel', onUp);
+    track.addEventListener('dragstart', onDragStart);
+    return () => {
+      win.clearTimeout(restoreTimer);
+      track.style.scrollSnapType = '';
+      track.style.cursor = '';
+      track.style.userSelect = '';
+      track.removeEventListener('pointerdown', onDown);
+      track.removeEventListener('pointermove', onMove);
+      track.removeEventListener('pointerup', onUp);
+      track.removeEventListener('pointercancel', onUp);
+      track.removeEventListener('dragstart', onDragStart);
+    };
+  }, [paged, goTo]);
+
   // Editor: chủ quán mở món thứ i trong panel → lật tới trang chứa món đó / mở rộng "Xem thêm"
   useEffect(() => {
     const doc = rootRef.current?.ownerDocument;
@@ -288,8 +371,16 @@ export function MenuPagerControls({
         </button>
       </div>
       {!compact && (
-        <p className="m-0 text-xs tabular-nums text-(--mp-muted)" aria-live="polite">
-          {unit === 'group' ? l.rangeGroups(from, to, itemCount) : unit === 'room' ? l.rangeRooms(from, to, itemCount) : l.range(from, to, itemCount)}
+        <p className="m-0 flex flex-wrap items-center justify-center gap-x-1.5 text-xs tabular-nums text-(--mp-muted)">
+          <span aria-live="polite">
+            {unit === 'group' ? l.rangeGroups(from, to, itemCount) : unit === 'room' ? l.rangeRooms(from, to, itemCount) : l.range(from, to, itemCount)}
+          </span>
+          {/* Màn hình cảm ứng: nhắc khách là lướt ngang được (trình đọc màn hình đã có nút trang) */}
+          <span aria-hidden className="hidden pointer-coarse:inline-flex items-center gap-1">
+            <span>·</span>
+            <MoveHorizontal className="w-3.5 h-3.5" />
+            {l.swipeHint}
+          </span>
         </p>
       )}
     </nav>
@@ -420,7 +511,7 @@ function MenuPagerView<T>({
         aria-roledescription="carousel"
         aria-label={ariaLabel ?? (unit === 'room' ? l.roomsRegion : l.region)}
         tabIndex={0}
-        className="relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory -mx-2 px-2 -my-4 py-4 scroll-px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain focus-visible:outline-none transition-[height] duration-300 ease-out motion-reduce:transition-none"
+        className="relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory -mx-2 px-2 -my-4 py-4 scroll-px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain focus-visible:outline-none transition-[height] duration-300 ease-out motion-reduce:transition-none pointer-fine:cursor-grab"
       >
         {pages.map((p, i) => (
           <div

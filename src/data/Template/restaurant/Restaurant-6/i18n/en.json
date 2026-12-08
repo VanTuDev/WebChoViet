@@ -50,6 +50,36 @@
             "name": "Chicken Satay Skewers",
             "price": "85,000₫",
             "desc": "Charcoal-grilled chicken marinated in satay spices, served with rich peanut sauce."
+          },
+          {
+            "name": "Thai Spring Rolls",
+            "price": "79,000₫",
+            "desc": "Crispy vegetable spring rolls with sweet chili sauce."
+          },
+          {
+            "name": "Coconut Shrimp",
+            "price": "129,000₫",
+            "desc": "Tiger prawns coated in toasted coconut, fried golden."
+          },
+          {
+            "name": "Chicken Satay",
+            "price": "99,000₫",
+            "desc": "Charcoal-grilled chicken skewers with peanut sauce."
+          },
+          {
+            "name": "Thai Fish Cakes",
+            "price": "89,000₫",
+            "desc": "Fried fish cakes with long beans and cucumber relish."
+          },
+          {
+            "name": "Pomelo Shrimp Salad",
+            "price": "95,000₫",
+            "desc": "Pomelo, shrimp, toasted coconut and tamarind dressing."
+          },
+          {
+            "name": "Salt & Pepper Squid",
+            "price": "119,000₫",
+            "desc": "Crispy fried squid with lime salt and pepper."
           }
         ]
       },

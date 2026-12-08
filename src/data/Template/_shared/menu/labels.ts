@@ -21,6 +21,8 @@ export interface MenuUiLabels {
   showMoreRooms: (count: number) => string;
   showLess: string;
   all: string;
+  /** Gợi ý trên màn hình cảm ứng: danh sách lướt ngang được */
+  swipeHint: string;
 }
 
 const LABELS: Record<'vi' | 'en' | 'zh' | 'ko', MenuUiLabels> = {
@@ -41,6 +43,7 @@ const LABELS: Record<'vi' | 'en' | 'zh' | 'ko', MenuUiLabels> = {
     showMoreRooms: n => `Xem thêm ${n} phòng`,
     showLess: 'Thu gọn',
     all: 'Tất cả',
+    swipeHint: 'Vuốt ngang để xem thêm',
   },
   en: {
     region: 'Menu',
@@ -59,6 +62,7 @@ const LABELS: Record<'vi' | 'en' | 'zh' | 'ko', MenuUiLabels> = {
     showMoreRooms: n => `Show ${n} more ${n === 1 ? 'room' : 'rooms'}`,
     showLess: 'Show less',
     all: 'All',
+    swipeHint: 'Swipe to see more',
   },
   zh: {
     region: '菜单',
@@ -77,6 +81,7 @@ const LABELS: Record<'vi' | 'en' | 'zh' | 'ko', MenuUiLabels> = {
     showMoreRooms: n => `查看更多 ${n} 间房`,
     showLess: '收起',
     all: '全部',
+    swipeHint: '左右滑动查看更多',
   },
   ko: {
     region: '메뉴',
@@ -95,6 +100,7 @@ const LABELS: Record<'vi' | 'en' | 'zh' | 'ko', MenuUiLabels> = {
     showMoreRooms: n => `객실 ${n}개 더 보기`,
     showLess: '접기',
     all: '전체',
+    swipeHint: '좌우로 밀어서 더 보기',
   },
 };
 

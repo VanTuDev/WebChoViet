@@ -55,7 +55,13 @@
         { "name": "Cà phê Cốt Dừa", "price": "55.000", "desc": "Đặc sản của quán, béo ngậy vị dừa." },
         { "name": "Trà Nhiệt Đới Special", "price": "59.000", "desc": "Hỗn hợp 5 loại trái cây tươi." },
         { "name": "Latte Hạnh Nhân", "price": "52.000", "desc": "Vị bùi của hạnh nhân rang." },
-        { "name": "Cold Brew Cam Sả", "price": "55.000", "desc": "Cà phê ủ lạnh 16h tươi mát." }
+        { "name": "Cold Brew Cam Sả", "price": "55.000", "desc": "Cà phê ủ lạnh 16h tươi mát." },
+        { "name": "Cà phê Muối Biển", "price": "49.000", "desc": "Cà phê đậm phủ kem muối biển mằn mặn." },
+        { "name": "Trà Vải Hoa Hồng", "price": "52.000", "desc": "Trà xanh, vải thiều và hương hồng dịu nhẹ." },
+        { "name": "Cacao Dừa Đá Xay", "price": "59.000", "desc": "Cacao Bến Tre xay cùng cốt dừa và đá mịn." },
+        { "name": "Cà phê Trứng Đánh Bông", "price": "55.000", "desc": "Kem trứng đánh bông mịn trên nền cà phê phin." },
+        { "name": "Matcha Xoài Nhiệt Đới", "price": "58.000", "desc": "Matcha Nhật tầng trên, xoài cát chín tầng dưới." },
+        { "name": "Sữa Chua Chanh Dây", "price": "45.000", "desc": "Sữa chua nhà làm, chanh dây chua thanh mát lạnh." }
       ],
       "coffee": [
         { "name": "Cà phê Đen", "price": "32.000", "desc": "Robusta Buôn Ma Thuột đậm đà." },

@@ -81,6 +81,56 @@
           { "name": "Classic bottled beer on ice", "desc": "Larue, Huda, Tiger served by the crate", "price": "24,000" },
           { "name": "Rock-sugar apricot drink / Iced tea", "desc": "Gentle refreshment for non-drinkers", "price": "28,000" }
         ]
+      },
+      {
+        "title": "Hotpots & soups",
+        "items": [
+          {
+            "name": "Chicken hotpot with é leaves",
+            "desc": "Free-range chicken, Phu Yen é basil, sour bamboo",
+            "price": "320,000"
+          },
+          {
+            "name": "Crab paste hotpot with beef shank",
+            "desc": "Field-crab broth, beef shank, fried tofu",
+            "price": "350,000"
+          },
+          {
+            "name": "Sour fish & bamboo soup",
+            "desc": "Catfish, sour bamboo, tomato",
+            "price": "180,000"
+          },
+          {
+            "name": "Singapore-style frog congee",
+            "desc": "Clay-pot braised frog with plain congee",
+            "price": "150,000"
+          }
+        ]
+      },
+      {
+        "title": "Rustic bites",
+        "items": [
+          {
+            "name": "Fried fermented pork rolls",
+            "desc": "Crispy outside, gently tangy inside",
+            "price": "65,000"
+          },
+          {
+            "name": "Five-spice roasted peanuts",
+            "desc": "Roasted peanuts, five-spice",
+            "price": "35,000"
+          },
+          {
+            "name": "Honey grilled chicken feet",
+            "desc": "Charcoal-grilled, wild honey",
+            "price": "85,000"
+          },
+          {
+            "name": "Fried tofu with shrimp paste",
+            "desc": "Golden tofu, lime shrimp-paste dip",
+            "price": "55,000"
+          }
+        ]
       }
     ]
   },

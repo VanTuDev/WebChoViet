@@ -66,6 +66,42 @@
         "price": "52.000đ",
         "desc": "Premium Japanese green tea powder combined with full-cream fresh milk.",
         "category": ""
+      },
+      {
+        "name": "Coconut Coffee",
+        "price": "50.000đ",
+        "desc": "Phin coffee blended with ice and rich coconut cream.",
+        "category": ""
+      },
+      {
+        "name": "Golden Lotus Tea",
+        "price": "45.000đ",
+        "desc": "Oolong tea with lotus seeds and silky milk foam.",
+        "category": ""
+      },
+      {
+        "name": "Hue Salted Coffee",
+        "price": "49.000đ",
+        "desc": "Hue-style strong coffee with a lightly salted cream.",
+        "category": ""
+      },
+      {
+        "name": "Soursop Smoothie",
+        "price": "55.000đ",
+        "desc": "Sweet-sour soursop blended with yogurt.",
+        "category": ""
+      },
+      {
+        "name": "Coffee Flan",
+        "price": "30.000đ",
+        "desc": "Silky flan drizzled with phin coffee over shaved ice.",
+        "category": ""
+      },
+      {
+        "name": "Garlic Butter Toast",
+        "price": "35.000đ",
+        "desc": "Crispy toast with garlic butter and cheese.",
+        "category": ""
       }
     ]
   },

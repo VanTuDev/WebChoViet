@@ -56,6 +56,97 @@
         "category": "",
         "desc": "Lightly seared A5 wagyu beef with ponzu sauce",
         "price": "680,000₫"
+      },
+      {
+        "name": "Salmon Sashimi",
+        "tag": "Best Seller",
+        "category": "",
+        "desc": "Norwegian salmon, 5 thick slices",
+        "price": "220,000₫"
+      },
+      {
+        "name": "Hamachi Sashimi",
+        "tag": "",
+        "category": "",
+        "desc": "Japanese yellowtail with yuzu",
+        "price": "260,000₫"
+      },
+      {
+        "name": "Ebi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Steamed prawn on vinegared rice",
+        "price": "120,000₫"
+      },
+      {
+        "name": "Unagi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Grilled eel with kabayaki glaze",
+        "price": "160,000₫"
+      },
+      {
+        "name": "Salmon Aburi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Torched salmon with mayo",
+        "price": "150,000₫"
+      },
+      {
+        "name": "Rainbow Roll",
+        "tag": "Best Seller",
+        "category": "",
+        "desc": "Crab roll topped with four kinds of fish",
+        "price": "240,000₫"
+      },
+      {
+        "name": "Spicy Tuna Roll",
+        "tag": "",
+        "category": "",
+        "desc": "Minced tuna with spicy sauce",
+        "price": "180,000₫"
+      },
+      {
+        "name": "California Roll",
+        "tag": "",
+        "category": "",
+        "desc": "Crab stick, avocado and fish roe",
+        "price": "150,000₫"
+      },
+      {
+        "name": "Shrimp Tempura",
+        "tag": "",
+        "category": "",
+        "desc": "Crispy battered prawns with tentsuyu",
+        "price": "190,000₫"
+      },
+      {
+        "name": "Chawanmushi",
+        "tag": "",
+        "category": "",
+        "desc": "Japanese steamed egg with shrimp and mushroom",
+        "price": "80,000₫"
+      },
+      {
+        "name": "Miso Soup",
+        "tag": "",
+        "category": "",
+        "desc": "Miso soup with tofu and seaweed",
+        "price": "50,000₫"
+      },
+      {
+        "name": "Sakura Sushi Set",
+        "tag": "For two",
+        "category": "",
+        "desc": "12 pieces of nigiri & maki for two",
+        "price": "590,000₫"
+      },
+      {
+        "name": "Matcha Mochi",
+        "tag": "",
+        "category": "",
+        "desc": "Mochi filled with matcha cream",
+        "price": "70,000₫"
       }
     ],
     "viewAllBtn": "View Full Menu"

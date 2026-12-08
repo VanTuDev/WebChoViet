@@ -80,6 +80,54 @@
         "tag": "素食可选",
         "category": "",
         "spiceLevel": 0
+      },
+      {
+        "name": "升龙烤鱼",
+        "price": "¥108",
+        "desc": "姜黄烤鲶鱼配莳萝、米线与虾酱。",
+        "tag": "畅销",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "蒌叶烤牛肉",
+        "price": "¥91",
+        "desc": "有机牛肉裹蒌叶炭烤，淋葱油。",
+        "tag": "有机",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "皇家田蟹火锅",
+        "price": "¥148",
+        "desc": "田蟹汤底配牛腱、炸豆腐与时蔬。",
+        "tag": "招牌",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "素香蕉花沙拉",
+        "price": "¥63",
+        "desc": "香蕉花、豆腐、香草配酸甜酱油汁。",
+        "tag": "素食可选",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "皇家荷叶饭",
+        "price": "¥80",
+        "desc": "香米荷叶蒸，配莲子与腊肠。",
+        "tag": "有机",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "莲子龙眼甜汤",
+        "price": "¥43",
+        "desc": "顺化莲子裹龙眼肉，配冰糖水。",
+        "tag": "素食可选",
+        "category": "",
+        "spiceLevel": 0
       }
     ]
   },

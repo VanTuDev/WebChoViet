@@ -52,6 +52,56 @@
           { "name": "Traditional lotus-stamen tea", "desc": "Pure lotus fragrance, with candied ginger", "price": "45,000" },
           { "name": "Warm lotus seed & pumpkin milk", "desc": "Lightly sweetened with rock sugar, naturally creamy", "price": "32,000" }
         ]
+      },
+      {
+        "title": "Light Starters",
+        "items": [
+          {
+            "name": "Vegetable fresh rolls",
+            "desc": "Vermicelli, tofu, herbs, soybean dip",
+            "price": "45,000"
+          },
+          {
+            "name": "Crispy king oyster mushrooms",
+            "desc": "With lime salt and pepper",
+            "price": "65,000"
+          },
+          {
+            "name": "Silken tofu with mushroom sauce",
+            "desc": "Steamed tofu, shiitake sauce",
+            "price": "55,000"
+          },
+          {
+            "name": "Pumpkin cashew soup",
+            "desc": "Smooth pumpkin with cashew milk",
+            "price": "49,000"
+          }
+        ]
+      },
+      {
+        "title": "Sweets & Zen Drinks",
+        "items": [
+          {
+            "name": "Lotus seed & longan sweet soup",
+            "desc": "Hue lotus seeds, longan, rock sugar",
+            "price": "39,000"
+          },
+          {
+            "name": "Lotus-scented tea",
+            "desc": "Thai Nguyen tea scented with West Lake lotus",
+            "price": "45,000"
+          },
+          {
+            "name": "Pandan soy milk",
+            "desc": "Soybeans ground every morning, pandan aroma",
+            "price": "25,000"
+          },
+          {
+            "name": "Coconut agar jelly",
+            "desc": "Two-layer agar with coconut milk",
+            "price": "29,000"
+          }
+        ]
       }
     ]
   },

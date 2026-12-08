@@ -63,6 +63,48 @@
           { "name": "Cơm chiên hải sản / Mì xào giòn", "price": "120.000đ / đĩa" },
           { "name": "Bia tươi / Bia chai ướp xô đá", "price": "22.000đ / chai" }
         ]
+      },
+      {
+        "title": "Ốc & Nghêu sò",
+        "items": [
+          {
+            "name": "Ốc hương rang muối ớt",
+            "price": "450.000đ / kg"
+          },
+          {
+            "name": "Nghêu hấp sả",
+            "price": "79.000đ / đĩa"
+          },
+          {
+            "name": "Sò lông nướng mỡ hành",
+            "price": "89.000đ / đĩa"
+          },
+          {
+            "name": "Ốc móng tay xào bơ tỏi",
+            "price": "99.000đ / đĩa"
+          }
+        ]
+      },
+      {
+        "title": "Cơm, Mì & Món no",
+        "items": [
+          {
+            "name": "Cơm chiên hải sản",
+            "price": "89.000đ / đĩa"
+          },
+          {
+            "name": "Mì xào giòn hải sản",
+            "price": "99.000đ / đĩa"
+          },
+          {
+            "name": "Cháo hàu hành phi",
+            "price": "59.000đ / tô"
+          },
+          {
+            "name": "Bánh mì bơ tỏi",
+            "price": "35.000đ / đĩa"
+          }
+        ]
       }
     ],
     "photos": [

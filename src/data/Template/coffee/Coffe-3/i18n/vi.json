@@ -23,7 +23,11 @@
         { "name": "Ocean Signature Latte", "price": "55k", "desc": "Cà phê sữa đá pha máy, lớp kem mặn biển", "badge": "HOT" },
         { "name": "Cold Brew Classic", "price": "65k", "desc": "Cà phê ủ lạnh 18h hương trái cây", "badge": "" },
         { "name": "Espresso Doppio", "price": "40k", "desc": "Cà phê nguyên chất chiết xuất áp suất cao", "badge": "" },
-        { "name": "Caramel Macchiato", "price": "65k", "desc": "Sữa nóng, sốt caramel và espresso đậm đà", "badge": "" }
+        { "name": "Caramel Macchiato", "price": "65k", "desc": "Sữa nóng, sốt caramel và espresso đậm đà", "badge": "" },
+        { "name": "Spanish Latte", "price": "60k", "desc": "Espresso, sữa tươi và sữa đặc, ngọt béo cân bằng", "badge": "NEW" },
+        { "name": "Coconut Cold Brew", "price": "65k", "desc": "Cold brew ủ 16 giờ cùng nước dừa tươi", "badge": "" },
+        { "name": "Flat White", "price": "55k", "desc": "Espresso đậm, lớp sữa mỏng mịn như nhung", "badge": "" },
+        { "name": "Sea Salt Mocha", "price": "65k", "desc": "Mocha socola đen phủ kem muối biển", "badge": "" }
       ]
     },
     "tea": {

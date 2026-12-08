@@ -54,6 +54,51 @@
         "name": "Lotus & Snow Fungus Sweet Soup",
         "desc": "A delicate, nourishing dessert.",
         "price": "90.000₫"
+      },
+      {
+        "name": "Shaking Beef with Phu Quoc Pepper",
+        "desc": "Australian tenderloin wok-tossed with Phu Quoc pepper, served with fries.",
+        "price": "420.000₫"
+      },
+      {
+        "name": "Garlic Butter Grilled Lobster",
+        "desc": "Binh Ba lobster grilled with garlic butter and microgreens.",
+        "price": "890.000₫"
+      },
+      {
+        "name": "Steamed Grouper with Soy",
+        "desc": "Fresh grouper steamed with ginger and scallion, premium soy.",
+        "price": "520.000₫"
+      },
+      {
+        "name": "Herbal Braised Dong Tao Chicken",
+        "desc": "Dong Tao chicken slow-braised 6 hours with jujube, goji and lotus seeds.",
+        "price": "450.000₫"
+      },
+      {
+        "name": "Thanh Tri Rice Rolls",
+        "desc": "Paper-thin rice rolls with cinnamon pork pâté and fried shallots.",
+        "price": "180.000₫"
+      },
+      {
+        "name": "Hanoi Bun Thang",
+        "desc": "Clear chicken broth, egg ribbons, pork roll and shiitake.",
+        "price": "220.000₫"
+      },
+      {
+        "name": "Lotus Stem Salad",
+        "desc": "Crunchy lotus stems, tiger prawns, pork belly, sweet-sour fish sauce.",
+        "price": "190.000₫"
+      },
+      {
+        "name": "Almond Khuc Bach",
+        "desc": "Almond milk jelly cubes with lychee and rock-sugar syrup.",
+        "price": "120.000₫"
+      },
+      {
+        "name": "West Lake Lotus Tea",
+        "desc": "Thai Nguyen tea scented inside West Lake lotus blossoms.",
+        "price": "150.000₫"
       }
     ]
   },

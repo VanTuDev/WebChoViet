@@ -80,6 +80,54 @@
         "tag": "Vegan Option",
         "category": "",
         "spiceLevel": 0
+      },
+      {
+        "name": "Chả Cá Thăng Long",
+        "price": "380.000đ",
+        "desc": "Cá lăng nướng nghệ, thì là, bún và mắm tôm.",
+        "tag": "Bán chạy",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Bò Nướng Lá Lốt",
+        "price": "320.000đ",
+        "desc": "Bò hữu cơ cuốn lá lốt nướng than, mỡ hành.",
+        "tag": "Organic",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "Lẩu Cua Đồng Hoàng Cung",
+        "price": "520.000đ",
+        "desc": "Riêu cua đồng, bò bắp hoa, đậu phụ rán, rau đồng.",
+        "tag": "Đặc sản",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Nộm Hoa Chuối Chay",
+        "price": "220.000đ",
+        "desc": "Hoa chuối, đậu phụ, rau thơm, nước tương chua ngọt.",
+        "tag": "Vegan Option",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Cơm Sen Hoàng Gia",
+        "price": "280.000đ",
+        "desc": "Gạo tám thơm hấp lá sen, hạt sen, lạp xưởng.",
+        "tag": "Organic",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "Chè Sen Long Nhãn",
+        "price": "150.000đ",
+        "desc": "Hạt sen Huế bọc long nhãn, nước đường phèn.",
+        "tag": "Vegan Option",
+        "category": "",
+        "spiceLevel": 0
       }
     ]
   },

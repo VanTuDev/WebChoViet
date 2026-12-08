@@ -41,6 +41,60 @@
         "desc": "Sự kết hợp giữa sữa đặc, cà phê và thạch sương sáo mát lạnh.",
         "price": "55.000 VNĐ",
         "category": ""
+      },
+      {
+        "name": "Cà Phê Sữa Đá",
+        "desc": "Phin truyền thống, sữa đặc béo ngọt, đá viên mát lạnh.",
+        "price": "39.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Cà Phê Muối",
+        "desc": "Kem muối mằn mặn trên nền cà phê đậm.",
+        "price": "45.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Cà Phê Trứng",
+        "desc": "Kem trứng đánh bông mịn, thơm vani.",
+        "price": "49.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Trà Đào Cam Sả",
+        "desc": "Đào ngâm giòn, cam tươi và sả thơm.",
+        "price": "45.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Trà Sen Vàng",
+        "desc": "Trà ô long, hạt sen và lớp kem sữa.",
+        "price": "45.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Cacao Sữa Nóng",
+        "desc": "Cacao nguyên chất pha sữa tươi ấm áp.",
+        "price": "42.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Sinh Tố Bơ",
+        "desc": "Bơ sáp xay mịn cùng sữa đặc.",
+        "price": "49.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Nước Ép Cam Cà Rốt",
+        "desc": "Cam sành và cà rốt ép tươi mỗi ngày.",
+        "price": "39.000 VNĐ",
+        "category": ""
+      },
+      {
+        "name": "Bánh Flan Caramel",
+        "desc": "Flan mềm mịn, caramel đắng nhẹ.",
+        "price": "25.000 VNĐ",
+        "category": ""
       }
     ]
   },

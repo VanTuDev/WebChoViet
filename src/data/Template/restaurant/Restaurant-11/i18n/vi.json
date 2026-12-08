@@ -65,6 +65,46 @@
           { "name": "Bình Cocktail Chanh Dây 1L", "desc": "Nhẹ độ, mát lạnh", "price": "195.000đ" },
           { "name": "Bia chai phổ thông xô đá", "desc": "Tiger, Larue, Huda", "price": "28.000đ" }
         ]
+      },
+      {
+        "title": "Món chay & Rau vườn",
+        "items": [
+          {
+            "name": "Đậu hũ chiên sả ớt",
+            "desc": "Giòn ngoài, mềm trong",
+            "price": "65.000đ"
+          },
+          {
+            "name": "Rau muống xào tỏi",
+            "desc": "Rau vườn hái trong ngày",
+            "price": "55.000đ"
+          },
+          {
+            "name": "Gỏi xoài khô cá sặc",
+            "desc": "Chua cay, giòn sần sật",
+            "price": "85.000đ"
+          }
+        ]
+      },
+      {
+        "title": "Món no & Tráng miệng",
+        "items": [
+          {
+            "name": "Cơm chiên cá mặn",
+            "desc": "Cá mặn xé tơi, hành lá",
+            "price": "95.000đ"
+          },
+          {
+            "name": "Mì xào bò rau cải",
+            "desc": "Bò mềm, cải ngọt giòn",
+            "price": "99.000đ"
+          },
+          {
+            "name": "Chè khúc bạch",
+            "desc": "Mát lạnh, ngọt thanh",
+            "price": "45.000đ"
+          }
+        ]
       }
     ]
   },

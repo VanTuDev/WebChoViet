@@ -127,6 +127,48 @@
         "name": "Matcha latte thượng hạng",
         "price": "52.000đ",
         "desc": "Matcha nghiền cối đá kết hợp sữa tươi thanh trùng Đà Lạt, thanh dịu chống oxy hóa tự nhiên."
+      },
+      {
+        "cat": 1,
+        "badge": "Phin nhôm",
+        "name": "Cà phê phin nóng",
+        "price": "30.000đ",
+        "desc": "Phin nhôm nhỏ giọt chậm, đậm đặc và thơm khói nhẹ."
+      },
+      {
+        "cat": 1,
+        "badge": "Ấm nóng",
+        "name": "Bạc xỉu nóng",
+        "price": "35.000đ",
+        "desc": "Sữa tươi béo nhẹ, cà phê Robusta dịu êm."
+      },
+      {
+        "cat": 2,
+        "badge": "Mới",
+        "name": "Cold brew mật ong",
+        "price": "49.000đ",
+        "desc": "Ủ lạnh 18 giờ, mật ong hoa cà phê ngọt thanh."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Cà phê dừa Tây Nguyên",
+        "price": "49.000đ",
+        "desc": "Robusta đậm hòa cốt dừa béo, đá xay mịn."
+      },
+      {
+        "cat": 4,
+        "badge": "Thanh mát",
+        "name": "Trà atiso đỏ",
+        "price": "39.000đ",
+        "desc": "Hoa atiso đỏ chua dịu, giàu vitamin C."
+      },
+      {
+        "cat": 4,
+        "badge": "Lên men",
+        "name": "Cacao sữa Đắk Lắk",
+        "price": "42.000đ",
+        "desc": "Cacao lên men tự nhiên, béo thơm sữa tươi."
       }
     ]
   },

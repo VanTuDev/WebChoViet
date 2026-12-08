@@ -37,6 +37,36 @@
         "name": "Cold Brew Cam Sả",
         "price": "60K",
         "desc": "Cà phê ủ lạnh 24h, kết hợp nước ép cam tươi và hương sả nồng nàn, đánh thức mọi giác quan."
+      },
+      {
+        "name": "Cà Phê Muối Kem Rừng",
+        "price": "55K",
+        "desc": "Cà phê phin đậm đà phủ lớp kem muối béo, mặn nhẹ."
+      },
+      {
+        "name": "Bạc Xỉu Dừa Non",
+        "price": "50K",
+        "desc": "Sữa tươi, cốt dừa non và một chút cà phê thơm dịu."
+      },
+      {
+        "name": "Trà Ô Long Sữa Nướng",
+        "price": "55K",
+        "desc": "Ô long rang than hòa cùng sữa tươi, hậu vị khói nhẹ."
+      },
+      {
+        "name": "Soda Việt Quất Bạc Hà",
+        "price": "49K",
+        "desc": "Việt quất tươi, lá bạc hà và soda mát lạnh."
+      },
+      {
+        "name": "Sinh Tố Bơ Sáp",
+        "price": "59K",
+        "desc": "Bơ sáp Đắk Lắk xay mịn cùng sữa đặc, béo mà không ngấy."
+      },
+      {
+        "name": "Croissant Bơ Tỏi",
+        "price": "45K",
+        "desc": "Nướng mỗi sáng, vỏ giòn rụm, nhân bơ tỏi thơm lừng."
       }
     ]
   },

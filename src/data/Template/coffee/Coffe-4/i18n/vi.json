@@ -66,6 +66,42 @@
         "price": "52.000đ",
         "desc": "Bột trà xanh Nhật Bản cao cấp kết hợp sữa tươi nguyên kem.",
         "category": ""
+      },
+      {
+        "name": "Cà Phê Cốt Dừa",
+        "price": "50.000đ",
+        "desc": "Cà phê phin đá xay cùng cốt dừa béo thơm.",
+        "category": ""
+      },
+      {
+        "name": "Trà Sen Vàng",
+        "price": "45.000đ",
+        "desc": "Trà ô long, hạt sen bùi và lớp kem sữa mịn.",
+        "category": ""
+      },
+      {
+        "name": "Cà Phê Muối Huế",
+        "price": "49.000đ",
+        "desc": "Kem muối mằn mặn quyện cà phê đậm đà kiểu Huế.",
+        "category": ""
+      },
+      {
+        "name": "Sinh Tố Mãng Cầu",
+        "price": "55.000đ",
+        "desc": "Mãng cầu xiêm chua ngọt xay cùng sữa chua.",
+        "category": ""
+      },
+      {
+        "name": "Bánh Flan Cà Phê",
+        "price": "30.000đ",
+        "desc": "Flan mềm mịn, rưới cà phê phin và đá bào.",
+        "category": ""
+      },
+      {
+        "name": "Bánh Mì Bơ Tỏi Nướng",
+        "price": "35.000đ",
+        "desc": "Bánh mì nướng giòn phết bơ tỏi và phô mai.",
+        "category": ""
       }
     ]
   },

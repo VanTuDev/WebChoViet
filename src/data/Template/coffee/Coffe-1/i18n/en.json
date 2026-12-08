@@ -37,6 +37,36 @@
         "name": "Cold Brew Citrus Lemongrass",
         "price": "60K",
         "desc": "24-hour cold brew combined with fresh orange juice and aromatic lemongrass, awakening all your senses."
+      },
+      {
+        "name": "Forest Salted Cream Coffee",
+        "price": "55K",
+        "desc": "Bold phin coffee topped with a lightly salted cream."
+      },
+      {
+        "name": "Young Coconut Bac Xiu",
+        "price": "50K",
+        "desc": "Fresh milk, young coconut cream and a gentle touch of coffee."
+      },
+      {
+        "name": "Roasted Oolong Milk Tea",
+        "price": "55K",
+        "desc": "Charcoal-roasted oolong with fresh milk and a light smoky finish."
+      },
+      {
+        "name": "Blueberry Mint Soda",
+        "price": "49K",
+        "desc": "Fresh blueberries, mint leaves and chilled soda."
+      },
+      {
+        "name": "Creamy Avocado Smoothie",
+        "price": "59K",
+        "desc": "Dak Lak butter avocado blended with condensed milk, rich but light."
+      },
+      {
+        "name": "Garlic Butter Croissant",
+        "price": "45K",
+        "desc": "Baked every morning, flaky crust with fragrant garlic butter."
       }
     ]
   },

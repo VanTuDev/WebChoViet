@@ -52,6 +52,56 @@
           { "name": "Ấm trà ướp nhị sen cổ truyền", "desc": "Hương sen thanh khiết, kèm mứt gừng", "price": "45.000đ" },
           { "name": "Sữa hạt sen bí đỏ nấu ấm", "desc": "Ít đường phèn, béo nhẹ tự nhiên", "price": "32.000đ" }
         ]
+      },
+      {
+        "title": "Khai Vị Thanh Đạm",
+        "items": [
+          {
+            "name": "Gỏi cuốn rau củ",
+            "desc": "Bún, đậu hũ, rau thơm, chấm tương đậu",
+            "price": "45.000đ"
+          },
+          {
+            "name": "Nấm đùi gà chiên giòn",
+            "desc": "Chấm muối tiêu chanh",
+            "price": "65.000đ"
+          },
+          {
+            "name": "Đậu hũ non sốt nấm",
+            "desc": "Đậu hũ hấp, sốt nấm đông cô",
+            "price": "55.000đ"
+          },
+          {
+            "name": "Súp bí đỏ hạt điều",
+            "desc": "Bí đỏ nghiền mịn, sữa hạt điều",
+            "price": "49.000đ"
+          }
+        ]
+      },
+      {
+        "title": "Chè & Thức Uống Thiền",
+        "items": [
+          {
+            "name": "Chè hạt sen long nhãn",
+            "desc": "Hạt sen Huế, long nhãn, đường phèn",
+            "price": "39.000đ"
+          },
+          {
+            "name": "Trà sen ướp bông",
+            "desc": "Trà Thái Nguyên ướp sen Tây Hồ",
+            "price": "45.000đ"
+          },
+          {
+            "name": "Sữa đậu nành lá dứa",
+            "desc": "Đậu nành xay mỗi sáng, thơm lá dứa",
+            "price": "25.000đ"
+          },
+          {
+            "name": "Thạch rau câu dừa",
+            "desc": "Rau câu hai lớp, nước cốt dừa",
+            "price": "29.000đ"
+          }
+        ]
       }
     ]
   },

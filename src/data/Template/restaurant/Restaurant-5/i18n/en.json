@@ -80,6 +80,54 @@
         "tag": "Vegan Option",
         "category": "",
         "spiceLevel": 0
+      },
+      {
+        "name": "Thang Long Grilled Fish",
+        "price": "$15",
+        "desc": "Turmeric-grilled catfish with dill, vermicelli and shrimp paste.",
+        "tag": "Best Seller",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Beef in Betel Leaves",
+        "price": "$13",
+        "desc": "Organic beef wrapped in betel leaves, charcoal-grilled with scallion oil.",
+        "tag": "Organic",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "Royal Field Crab Hotpot",
+        "price": "$21",
+        "desc": "Field-crab broth with beef shank, fried tofu and garden greens.",
+        "tag": "Signature",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Vegan Banana Blossom Salad",
+        "price": "$9",
+        "desc": "Banana blossom, tofu, herbs and a sweet-sour soy dressing.",
+        "tag": "Vegan Option",
+        "category": "",
+        "spiceLevel": 1
+      },
+      {
+        "name": "Royal Lotus Leaf Rice",
+        "price": "$11",
+        "desc": "Fragrant rice steamed in lotus leaf with lotus seeds and sausage.",
+        "tag": "Organic",
+        "category": "",
+        "spiceLevel": 0
+      },
+      {
+        "name": "Lotus Seed & Longan Dessert",
+        "price": "$6",
+        "desc": "Hue lotus seeds wrapped in longan with rock-sugar syrup.",
+        "tag": "Vegan Option",
+        "category": "",
+        "spiceLevel": 0
       }
     ]
   },

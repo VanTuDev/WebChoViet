@@ -84,6 +84,30 @@
         "name": "Hawthorn & ginger herbal tea",
         "desc": "Cooling yet warming for the throat in the mountain chill.",
         "price": "45.000đ"
+      },
+      {
+        "tag": "Wild bees",
+        "name": "Mountain ginger honey tea",
+        "desc": "Crushed old ginger with warming wild honey.",
+        "price": "39.000đ"
+      },
+      {
+        "tag": "Charcoal stove",
+        "name": "Charcoal-roasted honey sweet potato",
+        "desc": "Roasted over charcoal until the honey oozes.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Terrace corn",
+        "name": "Hot young corn milk",
+        "desc": "Young highland corn milled with fresh milk.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Shan Tuyet",
+        "name": "Roasted Shan Tuyet milk tea",
+        "desc": "Charcoal-roasted ancient tea with fresh milk, a deep sweet finish.",
+        "price": "49.000đ"
       }
     ]
   },

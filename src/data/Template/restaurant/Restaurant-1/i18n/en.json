@@ -17,7 +17,13 @@
       { "name": "Saigon Broken Rice", "price": "70,000₫", "desc": "Charcoal-grilled pork with steamed egg meatloaf" },
       { "name": "Fresh Spring Rolls", "price": "45,000₫", "desc": "Fresh rolls with shrimp, pork, vermicelli and herbs" },
       { "name": "Hanoi Grilled Pork Noodle", "price": "60,000₫", "desc": "Charcoal grilled pork with rice vermicelli" },
-      { "name": "Thai Seafood Hotpot", "price": "320,000₫", "desc": "Special spicy sour hotpot for 2-3 people" }
+      { "name": "Thai Seafood Hotpot", "price": "320,000₫", "desc": "Special spicy sour hotpot for 2-3 people" },
+      { "name": "Mekong Sizzling Pancake", "price": "65,000₫", "desc": "Crispy golden crepe with shrimp, pork and sprouts, wrapped in herbs" },
+      { "name": "Quang Noodles with Chicken", "price": "60,000₫", "desc": "Turmeric noodles, free-range chicken, peanuts and sesame crackers" },
+      { "name": "Caramelized Fish in Clay Pot", "price": "85,000₫", "desc": "Basa fish braised in a clay pot with coconut caramel and green pepper" },
+      { "name": "Southern Sour Fish Soup", "price": "75,000₫", "desc": "Snakehead fish with tamarind, pineapple, okra and sprouts" },
+      { "name": "Crispy Net Spring Rolls", "price": "55,000₫", "desc": "Lacy crisp rolls filled with shrimp, pork and taro" },
+      { "name": "Three-Color Dessert", "price": "30,000₫", "desc": "Red beans, mung beans, pandan jelly and coconut milk" }
     ]
   },
   "info": {

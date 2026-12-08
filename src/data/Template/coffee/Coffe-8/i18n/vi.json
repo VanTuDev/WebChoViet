@@ -52,6 +52,60 @@
         "desc": "Thơm nồng mùi bơ, xốp mềm từng lớp bánh, nướng mới mỗi ngày.",
         "price": "45.000đ",
         "category": ""
+      },
+      {
+        "name": "Bạc Xỉu",
+        "desc": "Nhiều sữa, ít cà phê, thơm béo dịu nhẹ.",
+        "price": "45.000đ",
+        "category": ""
+      },
+      {
+        "name": "Espresso Tonic",
+        "desc": "Espresso trên nền tonic và lát chanh vàng.",
+        "price": "55.000đ",
+        "category": ""
+      },
+      {
+        "name": "Trà Vải Hoa Hồng",
+        "desc": "Trà xanh, vải thiều và hương hồng dịu nhẹ.",
+        "price": "49.000đ",
+        "category": ""
+      },
+      {
+        "name": "Matcha Đá Xay",
+        "desc": "Matcha Nhật xay cùng sữa và kem tươi.",
+        "price": "59.000đ",
+        "category": ""
+      },
+      {
+        "name": "Cookie Đá Xay",
+        "desc": "Bánh quy socola xay cùng sữa và kem.",
+        "price": "59.000đ",
+        "category": ""
+      },
+      {
+        "name": "Nước Ép Dưa Hấu",
+        "desc": "Dưa hấu ép tươi, không thêm đường.",
+        "price": "39.000đ",
+        "category": ""
+      },
+      {
+        "name": "Bánh Mì Chảo",
+        "desc": "Pate, trứng ốp la, xúc xích, bánh mì giòn.",
+        "price": "55.000đ",
+        "category": ""
+      },
+      {
+        "name": "Bánh Tiramisu",
+        "desc": "Mascarpone, espresso và bột cacao.",
+        "price": "49.000đ",
+        "category": ""
+      },
+      {
+        "name": "Bông Lan Trứng Muối",
+        "desc": "Bông lan mềm, sốt bơ, trứng muối và chà bông.",
+        "price": "35.000đ",
+        "category": ""
       }
     ]
   },

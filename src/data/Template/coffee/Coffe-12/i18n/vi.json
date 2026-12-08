@@ -122,6 +122,31 @@
         "name": "Bánh chuối nướng yến mạch thuần chay",
         "desc": "Không đường tinh luyện, vị ngọt tự nhiên từ chuối mật và hạnh nhân lát",
         "price": "45.000đ"
+      },
+      {
+        "name": "Sinh tố xoài chanh dây hạt chia",
+        "desc": "Xoài cát, chanh dây và hạt chia, không đường",
+        "price": "55.000đ"
+      },
+      {
+        "name": "Kombucha gừng sả",
+        "desc": "Lên men tự nhiên 10 ngày cùng gừng và sả tươi",
+        "price": "49.000đ"
+      },
+      {
+        "name": "Latte hạt điều rang",
+        "desc": "Sữa hạt điều nhà làm cùng espresso Arabica",
+        "price": "59.000đ"
+      },
+      {
+        "name": "Bowl açaí trái cây nhiệt đới",
+        "desc": "Açaí, chuối, granola yến mạch và trái cây theo mùa",
+        "price": "85.000đ"
+      },
+      {
+        "name": "Bánh mì nguyên cám bơ & đậu hũ",
+        "desc": "Bánh mì nguyên cám, bơ nghiền và đậu hũ non áp chảo",
+        "price": "69.000đ"
       }
     ]
   },

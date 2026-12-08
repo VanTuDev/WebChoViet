@@ -56,6 +56,97 @@
         "category": "",
         "desc": "Thịt bò Wagyu A5 tái nhẹ với sốt Ponzu",
         "price": "680.000đ"
+      },
+      {
+        "name": "Salmon Sashimi",
+        "tag": "Bán chạy",
+        "category": "",
+        "desc": "Cá hồi Na Uy, 5 lát dày",
+        "price": "220.000đ"
+      },
+      {
+        "name": "Hamachi Sashimi",
+        "tag": "",
+        "category": "",
+        "desc": "Cá cam Nhật, chanh yuzu",
+        "price": "260.000đ"
+      },
+      {
+        "name": "Ebi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Tôm sú hấp, cơm giấm",
+        "price": "120.000đ"
+      },
+      {
+        "name": "Unagi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Lươn nướng sốt kabayaki",
+        "price": "160.000đ"
+      },
+      {
+        "name": "Salmon Aburi Nigiri",
+        "tag": "",
+        "category": "",
+        "desc": "Cá hồi khò lửa, sốt mayo",
+        "price": "150.000đ"
+      },
+      {
+        "name": "Rainbow Roll",
+        "tag": "Bán chạy",
+        "category": "",
+        "desc": "Cuộn cua, phủ 4 loại cá",
+        "price": "240.000đ"
+      },
+      {
+        "name": "Spicy Tuna Roll",
+        "tag": "",
+        "category": "",
+        "desc": "Cá ngừ băm, sốt cay",
+        "price": "180.000đ"
+      },
+      {
+        "name": "California Roll",
+        "tag": "",
+        "category": "",
+        "desc": "Thanh cua, bơ, trứng cá",
+        "price": "150.000đ"
+      },
+      {
+        "name": "Tempura Tôm",
+        "tag": "",
+        "category": "",
+        "desc": "Tôm chiên bột giòn, nước tentsuyu",
+        "price": "190.000đ"
+      },
+      {
+        "name": "Chawanmushi",
+        "tag": "",
+        "category": "",
+        "desc": "Trứng hấp kiểu Nhật, tôm, nấm",
+        "price": "80.000đ"
+      },
+      {
+        "name": "Súp Miso",
+        "tag": "",
+        "category": "",
+        "desc": "Súp miso, đậu hũ, rong biển",
+        "price": "50.000đ"
+      },
+      {
+        "name": "Sakura Sushi Set",
+        "tag": "Cho 2 người",
+        "category": "",
+        "desc": "12 miếng nigiri & maki cho 2 người",
+        "price": "590.000đ"
+      },
+      {
+        "name": "Matcha Mochi",
+        "tag": "",
+        "category": "",
+        "desc": "Bánh mochi nhân kem matcha",
+        "price": "70.000đ"
       }
     ],
     "viewAllBtn": "Xem Toàn Bộ Thực Đơn"

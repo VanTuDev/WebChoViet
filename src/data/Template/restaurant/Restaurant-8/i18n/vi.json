@@ -71,6 +71,40 @@
           { "name": "Rượu táo mèo ấm (bình)", "price": "110.000đ" },
           { "name": "Bia ướp lạnh / Trà atiso nóng", "price": "28.000đ" }
         ]
+      },
+      {
+        "title": "Rau Rừng & Món Xào",
+        "items": [
+          {
+            "name": "Rau rừng xào tỏi",
+            "price": "85.000đ"
+          },
+          {
+            "name": "Măng le xào thịt bò",
+            "price": "145.000đ"
+          },
+          {
+            "name": "Cà đắng xào tép",
+            "price": "95.000đ"
+          }
+        ]
+      },
+      {
+        "title": "Đặc Sản Mang Về",
+        "items": [
+          {
+            "name": "Thịt trâu gác bếp (500g)",
+            "price": "450.000đ"
+          },
+          {
+            "name": "Cơm lam ống tre (2 ống)",
+            "price": "60.000đ"
+          },
+          {
+            "name": "Cà phê hạt Cầu Đất (250g)",
+            "price": "180.000đ"
+          }
+        ]
       }
     ]
   },

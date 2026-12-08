@@ -81,6 +81,56 @@
           { "name": "Bia chai truyền thống ướp xô đá", "desc": "Larue, Huda, Tiger mát lạnh phục vụ theo két", "price": "24.000đ" },
           { "name": "Nước mơ ngâm đường phèn / Trà đá", "desc": "Giải nhiệt dịu nhẹ cho khách không uống cồn", "price": "28.000đ" }
         ]
+      },
+      {
+        "title": "Lẩu & Món nước",
+        "items": [
+          {
+            "name": "Lẩu gà lá é",
+            "desc": "Gà ta, lá é Phú Yên, măng chua",
+            "price": "320.000đ"
+          },
+          {
+            "name": "Lẩu riêu cua bắp bò",
+            "desc": "Riêu cua đồng, bắp bò, đậu rán",
+            "price": "350.000đ"
+          },
+          {
+            "name": "Canh cá chua măng",
+            "desc": "Cá lăng, măng chua, cà chua",
+            "price": "180.000đ"
+          },
+          {
+            "name": "Cháo ếch Singapore",
+            "desc": "Ếch đồng kho tộ, cháo trắng",
+            "price": "150.000đ"
+          }
+        ]
+      },
+      {
+        "title": "Món nhắm dân dã",
+        "items": [
+          {
+            "name": "Nem chua rán",
+            "desc": "Giòn ngoài, chua dịu bên trong",
+            "price": "65.000đ"
+          },
+          {
+            "name": "Lạc rang húng lìu",
+            "desc": "Đậu phộng rang, ngũ vị hương",
+            "price": "35.000đ"
+          },
+          {
+            "name": "Chân gà nướng mật ong",
+            "desc": "Nướng than, mật ong rừng",
+            "price": "85.000đ"
+          },
+          {
+            "name": "Đậu phụ mắm tôm",
+            "desc": "Đậu rán vàng, mắm tôm pha chanh",
+            "price": "55.000đ"
+          }
+        ]
       }
     ]
   },

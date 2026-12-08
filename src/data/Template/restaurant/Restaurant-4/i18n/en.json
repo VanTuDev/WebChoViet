@@ -74,6 +74,54 @@
         "desc": "Soft, fragrant sticky rice served with ripe mango and rich coconut cream.",
         "price": "55,000d",
         "category": "Tea & Desserts"
+      },
+      {
+        "name": "Shrimp Pad Thai",
+        "desc": "Tamarind stir-fried rice noodles with shrimp, peanuts and sprouts.",
+        "price": "95,000d",
+        "category": "Noodles & Stir-Fry"
+      },
+      {
+        "name": "Green Chicken Curry",
+        "desc": "Coconut green curry with chicken, Thai eggplant and basil.",
+        "price": "99,000d",
+        "category": "Noodles & Stir-Fry"
+      },
+      {
+        "name": "Pineapple Fried Rice",
+        "desc": "Fried rice with pineapple, shrimp, cashews and pork floss.",
+        "price": "89,000d",
+        "category": "Noodles & Stir-Fry"
+      },
+      {
+        "name": "Yum Woon Sen",
+        "desc": "Glass noodle salad with shrimp, squid, shallots, chili and lime.",
+        "price": "75,000d",
+        "category": "Spicy Salads"
+      },
+      {
+        "name": "Green Mango Crispy Fish Salad",
+        "desc": "Shredded green mango with crispy fish and Thai fish sauce.",
+        "price": "79,000d",
+        "category": "Spicy Salads"
+      },
+      {
+        "name": "Thai Milk Tea",
+        "desc": "Orange Thai tea with condensed milk over ice.",
+        "price": "39,000d",
+        "category": "Tea & Desserts"
+      },
+      {
+        "name": "Thai Lime Tea",
+        "desc": "Strong-brewed Thai tea with fresh lime and palm sugar.",
+        "price": "35,000d",
+        "category": "Tea & Desserts"
+      },
+      {
+        "name": "Thai Coconut Ice Cream",
+        "desc": "Coconut ice cream in the shell with peanuts and sticky rice.",
+        "price": "45,000d",
+        "category": "Tea & Desserts"
       }
     ]
   },

@@ -23,7 +23,11 @@
         { "name": "Ocean Signature Latte", "price": "55k", "desc": "Iced machine latte with a sea-salt cream topping", "badge": "HOT" },
         { "name": "Cold Brew Classic", "price": "65k", "desc": "18-hour cold brew with fruity notes", "badge": "" },
         { "name": "Espresso Doppio", "price": "40k", "desc": "Pure espresso extracted under high pressure", "badge": "" },
-        { "name": "Caramel Macchiato", "price": "65k", "desc": "Warm milk, caramel sauce and bold espresso", "badge": "" }
+        { "name": "Caramel Macchiato", "price": "65k", "desc": "Warm milk, caramel sauce and bold espresso", "badge": "" },
+        { "name": "Spanish Latte", "price": "60k", "desc": "Espresso with fresh and condensed milk, sweet and balanced", "badge": "NEW" },
+        { "name": "Coconut Cold Brew", "price": "65k", "desc": "16-hour cold brew with fresh coconut water", "badge": "" },
+        { "name": "Flat White", "price": "55k", "desc": "Rich espresso with a thin, velvety milk layer", "badge": "" },
+        { "name": "Sea Salt Mocha", "price": "65k", "desc": "Dark chocolate mocha topped with sea-salt cream", "badge": "" }
       ]
     },
     "tea": {

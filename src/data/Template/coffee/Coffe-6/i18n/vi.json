@@ -40,6 +40,36 @@
             "name": "Caramel Macchiato",
             "price": "55K",
             "desc": "Vị ngọt ngào của caramel hòa quyện cùng sữa và cà phê."
+          },
+          {
+            "name": "Flat White",
+            "price": "50K",
+            "desc": "Espresso đậm cùng lớp sữa mỏng mịn như nhung."
+          },
+          {
+            "name": "Mocha",
+            "price": "55K",
+            "desc": "Espresso, socola đen và sữa tươi đánh nóng."
+          },
+          {
+            "name": "Latte Hạt Dẻ",
+            "price": "55K",
+            "desc": "Espresso, sữa tươi và syrup hạt dẻ rang."
+          },
+          {
+            "name": "Affogato",
+            "price": "49K",
+            "desc": "Kem vani tưới một shot espresso nóng."
+          },
+          {
+            "name": "Cortado",
+            "price": "45K",
+            "desc": "Espresso và sữa nóng tỉ lệ 1:1, đậm vị."
+          },
+          {
+            "name": "Americano Cam Đá",
+            "price": "45K",
+            "desc": "Americano đá thêm lát cam vàng thơm mát."
           }
         ]
       },

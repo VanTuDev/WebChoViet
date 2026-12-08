@@ -72,6 +72,46 @@
       {
         "name": "Bánh táo nướng quế",
         "price": "45.000đ"
+      },
+      {
+        "name": "Sữa đậu nành nóng",
+        "price": "25.000đ"
+      },
+      {
+        "name": "Trà gừng mật ong",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Cà phê muối",
+        "price": "49.000đ"
+      },
+      {
+        "name": "Bạc xỉu nóng",
+        "price": "39.000đ"
+      },
+      {
+        "name": "Trà dâu tây Đà Lạt",
+        "price": "45.000đ"
+      },
+      {
+        "name": "Sữa chua dâu tằm",
+        "price": "39.000đ"
+      },
+      {
+        "name": "Vang nóng quế",
+        "price": "65.000đ"
+      },
+      {
+        "name": "Bánh mì nướng muối ớt",
+        "price": "35.000đ"
+      },
+      {
+        "name": "Bắp nướng mỡ hành",
+        "price": "25.000đ"
+      },
+      {
+        "name": "Bánh tráng nướng",
+        "price": "30.000đ"
       }
     ]
   },

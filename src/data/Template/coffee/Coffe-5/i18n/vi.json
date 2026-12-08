@@ -31,7 +31,13 @@
       { "name": "Trà Sữa Khoai Môn", "price": "42.000đ" },
       { "name": "Trà Việt Quất", "price": "36.000đ" },
       { "name": "Cà Phê Đen Đá", "price": "25.000đ" },
-      { "name": "Trà Sữa Thái Xanh", "price": "35.000đ" }
+      { "name": "Trà Sữa Thái Xanh", "price": "35.000đ" },
+      { "name": "Trà Sữa Ô Long Kem Cheese", "price": "42.000đ" },
+      { "name": "Hồng Trà Chanh Dây", "price": "32.000đ" },
+      { "name": "Trà Sữa Socola Trân Châu", "price": "39.000đ" },
+      { "name": "Sữa Chua Dâu Đá Xay", "price": "40.000đ" },
+      { "name": "Trà Xanh Nhài Kem Muối", "price": "36.000đ" },
+      { "name": "Trà Sữa Hạt Dẻ Caramel", "price": "42.000đ" }
     ]
   },
   "gallery": {

@@ -55,7 +55,13 @@
         { "name": "Coconut Coffee", "price": "55.000", "desc": "House specialty, rich coconut flavor." },
         { "name": "Tropical Tea Special", "price": "59.000", "desc": "A mix of 5 types of fresh fruit." },
         { "name": "Almond Latte", "price": "52.000", "desc": "The nutty taste of roasted almonds." },
-        { "name": "Citrus Lemongrass Cold Brew", "price": "55.000", "desc": "16-hour cold brew, refreshing." }
+        { "name": "Citrus Lemongrass Cold Brew", "price": "55.000", "desc": "16-hour cold brew, refreshing." },
+        { "name": "Sea Salt Coffee", "price": "49.000", "desc": "Strong coffee under a lightly salted sea-salt cream." },
+        { "name": "Lychee Rose Tea", "price": "52.000", "desc": "Green tea with lychee and a soft rose aroma." },
+        { "name": "Coconut Cacao Frappe", "price": "59.000", "desc": "Ben Tre cacao blended with coconut cream and ice." },
+        { "name": "Whipped Egg Coffee", "price": "55.000", "desc": "Silky whipped egg cream over phin coffee." },
+        { "name": "Tropical Mango Matcha", "price": "58.000", "desc": "Japanese matcha layered over ripe mango." },
+        { "name": "Passion Fruit Yogurt", "price": "45.000", "desc": "House-made yogurt with tangy passion fruit." }
       ],
       "coffee": [
         { "name": "Black Coffee", "price": "32.000", "desc": "Bold Robusta from Buon Ma Thuot." },

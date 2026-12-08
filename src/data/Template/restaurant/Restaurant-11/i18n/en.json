@@ -65,6 +65,46 @@
           { "name": "Passion fruit cocktail jug (1L)", "desc": "Light and refreshing", "price": "195,000" },
           { "name": "Bottled beer on ice", "desc": "Tiger, Larue, Huda", "price": "28,000" }
         ]
+      },
+      {
+        "title": "Veggie & garden greens",
+        "items": [
+          {
+            "name": "Lemongrass chili tofu",
+            "desc": "Crispy outside, soft inside",
+            "price": "65,000"
+          },
+          {
+            "name": "Garlic morning glory",
+            "desc": "Picked from the garden today",
+            "price": "55,000"
+          },
+          {
+            "name": "Green mango salad with dried fish",
+            "desc": "Sour, spicy and crunchy",
+            "price": "85,000"
+          }
+        ]
+      },
+      {
+        "title": "Mains & desserts",
+        "items": [
+          {
+            "name": "Salted fish fried rice",
+            "desc": "Shredded salted fish, scallions",
+            "price": "95,000"
+          },
+          {
+            "name": "Beef stir-fried noodles",
+            "desc": "Tender beef, crisp choy sum",
+            "price": "99,000"
+          },
+          {
+            "name": "Khuc bach sweet soup",
+            "desc": "Chilled and lightly sweet",
+            "price": "45,000"
+          }
+        ]
       }
     ]
   },

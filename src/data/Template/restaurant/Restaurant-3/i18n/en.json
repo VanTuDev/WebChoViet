@@ -40,6 +40,78 @@
         "desc": "Fresh from the ocean",
         "price": "$13.00",
         "category": ""
+      },
+      {
+        "name": "Grilled US Beef Belly",
+        "desc": "Thin-sliced, Korean BBQ sauce",
+        "price": "$9.00",
+        "category": ""
+      },
+      {
+        "name": "Salted Scallion Beef Tongue",
+        "desc": "Springy bite, scallion aroma",
+        "price": "$10.00",
+        "category": ""
+      },
+      {
+        "name": "Galbi Beef Short Ribs",
+        "desc": "Marinated 24 hours in pear and honey",
+        "price": "$13.00",
+        "category": ""
+      },
+      {
+        "name": "Australian Striploin",
+        "desc": "Seared, Himalayan pink salt",
+        "price": "$15.00",
+        "category": ""
+      },
+      {
+        "name": "Garlic Butter Tiger Prawns",
+        "desc": "Jumbo prawns, garlic butter",
+        "price": "$10.00",
+        "category": ""
+      },
+      {
+        "name": "Satay Grilled Squid",
+        "desc": "Fresh squid, mild satay chili",
+        "price": "$8.00",
+        "category": ""
+      },
+      {
+        "name": "Scallops with Scallion Oil",
+        "desc": "Japanese scallops, scallion oil, peanuts",
+        "price": "$6.00",
+        "category": ""
+      },
+      {
+        "name": "Teriyaki Salmon",
+        "desc": "Norwegian salmon, teriyaki glaze",
+        "price": "$10.00",
+        "category": ""
+      },
+      {
+        "name": "Butter King Oyster Mushrooms",
+        "desc": "Fresh mushrooms, butter, thyme",
+        "price": "$4.00",
+        "category": ""
+      },
+      {
+        "name": "House Napa Kimchi",
+        "desc": "Fermented in-house daily",
+        "price": "$2.00",
+        "category": ""
+      },
+      {
+        "name": "Hot Stone Bibimbap",
+        "desc": "Hot stone bowl, beef, egg, vegetables",
+        "price": "$5.00",
+        "category": ""
+      },
+      {
+        "name": "Green Tea Ice Cream",
+        "desc": "Uji matcha, red beans",
+        "price": "$2.00",
+        "category": ""
       }
     ],
     "viewAll": {

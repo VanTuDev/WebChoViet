@@ -127,6 +127,48 @@
         "name": "Premium matcha latte",
         "price": "52.000đ",
         "desc": "Stone-ground matcha with pasteurised Da Lat milk, gentle and naturally rich in antioxidants."
+      },
+      {
+        "cat": 1,
+        "badge": "Aluminium phin",
+        "name": "Hot phin coffee",
+        "price": "30.000đ",
+        "desc": "Slow-drip aluminium phin, bold with a light smoky aroma."
+      },
+      {
+        "cat": 1,
+        "badge": "Warming",
+        "name": "Hot bac xiu",
+        "price": "35.000đ",
+        "desc": "Light fresh milk with mellow Robusta."
+      },
+      {
+        "cat": 2,
+        "badge": "New",
+        "name": "Honey cold brew",
+        "price": "49.000đ",
+        "desc": "18-hour cold brew with coffee-blossom honey."
+      },
+      {
+        "cat": 3,
+        "badge": "Signature",
+        "name": "Highland coconut coffee",
+        "price": "49.000đ",
+        "desc": "Bold Robusta with rich coconut cream and fine ice."
+      },
+      {
+        "cat": 4,
+        "badge": "Cooling",
+        "name": "Roselle tea",
+        "price": "39.000đ",
+        "desc": "Tangy roselle flowers, rich in vitamin C."
+      },
+      {
+        "cat": 4,
+        "badge": "Fermented",
+        "name": "Dak Lak cocoa milk",
+        "price": "42.000đ",
+        "desc": "Naturally fermented cocoa with fresh milk."
       }
     ]
   },

@@ -41,6 +41,60 @@
         "desc": "Condensed milk and coffee paired with cool, chewy grass jelly.",
         "price": "55,000 VND",
         "category": ""
+      },
+      {
+        "name": "Iced Milk Coffee",
+        "desc": "Traditional phin coffee, sweet condensed milk, plenty of ice.",
+        "price": "39,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Salted Coffee",
+        "desc": "Lightly salted cream over strong coffee.",
+        "price": "45,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Egg Coffee",
+        "desc": "Silky whipped egg cream with a hint of vanilla.",
+        "price": "49,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Peach Orange Lemongrass Tea",
+        "desc": "Crunchy peaches, fresh orange and lemongrass.",
+        "price": "45,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Golden Lotus Tea",
+        "desc": "Oolong with lotus seeds and milk foam.",
+        "price": "45,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Hot Cocoa Milk",
+        "desc": "Pure cocoa with warm fresh milk.",
+        "price": "42,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Avocado Smoothie",
+        "desc": "Creamy avocado blended with condensed milk.",
+        "price": "49,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Orange Carrot Juice",
+        "desc": "Fresh-pressed orange and carrot, every day.",
+        "price": "39,000 VND",
+        "category": ""
+      },
+      {
+        "name": "Caramel Flan",
+        "desc": "Silky flan with a lightly bitter caramel.",
+        "price": "25,000 VND",
+        "category": ""
       }
     ]
   },

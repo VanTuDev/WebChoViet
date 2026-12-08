@@ -50,6 +50,36 @@
             "name": "Xiên Gà Sa Tế Satay",
             "price": "85.000đ",
             "desc": "Thịt gà ướp sốt sa tế nướng than hoa, chấm sốt đậu phộng béo ngậy."
+          },
+          {
+            "name": "Chả Giò Thái",
+            "price": "79.000đ",
+            "desc": "Chả giò rau củ chiên giòn, sốt ớt ngọt."
+          },
+          {
+            "name": "Tôm Chiên Dừa",
+            "price": "129.000đ",
+            "desc": "Tôm sú lăn dừa sấy, chiên vàng giòn."
+          },
+          {
+            "name": "Gà Satay",
+            "price": "99.000đ",
+            "desc": "Xiên gà nướng than, sốt đậu phộng."
+          },
+          {
+            "name": "Chả Cá Thái",
+            "price": "89.000đ",
+            "desc": "Chả cá chiên, đậu đũa, sốt dưa leo."
+          },
+          {
+            "name": "Gỏi Bưởi Tôm",
+            "price": "95.000đ",
+            "desc": "Bưởi da xanh, tôm, dừa nướng, sốt me."
+          },
+          {
+            "name": "Mực Chiên Muối Tiêu",
+            "price": "119.000đ",
+            "desc": "Mực tươi chiên giòn, muối tiêu chanh."
           }
         ]
       },

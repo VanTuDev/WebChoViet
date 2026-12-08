@@ -84,6 +84,30 @@
         "name": "Trà thảo mộc táo mèo ngâm gừng",
         "desc": "Thanh nhiệt giữ ấm cổ họng giữa tiết trời non cao.",
         "price": "45.000đ"
+      },
+      {
+        "tag": "Ong rừng",
+        "name": "Trà mật ong gừng núi",
+        "desc": "Gừng già giã dập, mật ong rừng ấm nồng.",
+        "price": "39.000đ"
+      },
+      {
+        "tag": "Bếp than",
+        "name": "Khoai lang mật nướng than",
+        "desc": "Khoai lang mật nướng than, chảy mật thơm lừng.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Ngô nương",
+        "name": "Sữa ngô non nóng",
+        "desc": "Ngô non nương rẫy xay cùng sữa tươi.",
+        "price": "35.000đ"
+      },
+      {
+        "tag": "Shan Tuyết",
+        "name": "Trà sữa Shan Tuyết sao than",
+        "desc": "Trà cổ thụ sao than hòa sữa tươi, hậu ngọt sâu.",
+        "price": "49.000đ"
       }
     ]
   },
