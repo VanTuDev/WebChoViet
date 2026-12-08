@@ -5,7 +5,20 @@ import { apiFetch } from './apiClient';
 export type PaidPlanId = 'pro' | 'ultra';
 /** Chỉ bán gói năm — 'monthly' chỉ còn ở subscription/đơn cũ trước khi bỏ gói tháng */
 export type BillingCycle = 'yearly' | 'monthly';
-type PaymentStatus = 'pending' | 'success' | 'failed' | 'refunded';
+export type PaymentStatus = 'pending' | 'success' | 'failed' | 'refunded';
+
+/** 1 giao dịch mua/gia hạn gói — GET /billing/me/payments (khớp Payment schema backend) */
+export interface PaymentRecord {
+  _id: string;
+  plan: PaidPlanId;
+  billingCycle: BillingCycle;
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+  orderCode: number;
+  paidAt?: string;
+  createdAt: string;
+}
 
 export interface MySubscription {
   plan: 'free' | PaidPlanId;
@@ -46,6 +59,11 @@ export function fetchPlanPrices(): Promise<Partial<Record<PaidPlanId, PlanPrice>
 
 export function fetchMySubscription(): Promise<MySubscription> {
   return apiFetch<MySubscription>('/billing/me');
+}
+
+/** Lịch sử giao dịch gói của user đang đăng nhập — mới nhất trước */
+export function fetchMyPayments(): Promise<PaymentRecord[]> {
+  return apiFetch<PaymentRecord[]>('/billing/me/payments');
 }
 
 /** Tạo đơn thanh toán 1 năm — BE tự tính giá năm đầu hay giá gia hạn */

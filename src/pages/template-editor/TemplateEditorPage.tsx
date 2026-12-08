@@ -3,7 +3,10 @@ import { createPortal } from 'react-dom';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Globe, Check, Loader2, Monitor, Smartphone, Save, AlertCircle, Languages, MapPin, Pencil, Eye, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { TemplateCustomProvider, readSiteSettings } from '../../context/TemplateCustomContext';
-import { saveSiteConfig, getSiteConfig, generateSlug, slugExists } from '../../services/siteConfigService';
+import {
+  saveSiteConfig, getSiteConfig, generateSlug, slugExists,
+  slugify, normalizeSlugInput, finalizeSlug, isValidSlug,
+} from '../../services/siteConfigService';
 import { translateCustomData } from '../../services/translateService';
 import type { AutofillResult } from '../../services/googleMapsImportService';
 import { LANGUAGES, TRANSLATABLE_LANGS, hasContent } from '../../constants/languages';
@@ -42,6 +45,15 @@ function setAtPath(obj: Record<string, unknown>, path: string[], value: unknown)
   }
   const child = (obj[head] as Record<string, unknown>) ?? {};
   return { ...obj, [head]: setAtPath(child, rest, value) };
+}
+
+/**
+ * Slug vẫn là slug TẠM tự sinh lúc tạo site (= generateSlug(tên template) → "ten-template"
+ * hoặc "ten-template-2"...) — tức người dùng chưa tự đặt slug ở header.
+ */
+function isAutoSlug(slug: string, templateId: string): boolean {
+  const base = slugify(TEMPLATE_NAME_MAP[templateId] ?? templateId);
+  return slug === base || (slug.startsWith(`${base}-`) && /^\d+$/.test(slug.slice(base.length + 1)));
 }
 
 // ── Main page ─────────────────────────────────────────────────────────────
@@ -86,7 +98,14 @@ export default function TemplateEditorPage() {
   const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Chống spam snackbar: chỉ báo lỗi autosave 1 lần cho mỗi chuỗi thất bại liên tiếp
   const autoSaveErrorNotified = useRef(false);
-  const isMounted = useRef(false);
+  // Object `site` vừa nạp (site mới / site đọc từ server) hoặc vừa nhận lại từ server sau khi lưu —
+  // autosave bỏ qua đúng object này, chỉ chạy khi người dùng THỰC SỰ sửa (setSite tạo object mới).
+  // Trước đây mở /template-editor/new là 1.5s sau đã tạo bản nháp trên server dù chưa sửa gì,
+  // ăn mất hạn mức nháp của gói (free chỉ có 2).
+  const lastSyncedSite = useRef<SiteConfig | null>(null);
+  // Kiểm tra trùng slug khi gõ: debounce + số thứ tự để bỏ kết quả trả về trễ
+  const slugCheckTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const slugCheckSeq = useRef(0);
   const pendingScrollKey = useRef<string | null>(null);
 
   // ── Mobile preview: real iframe viewport so template CSS breakpoints
@@ -132,6 +151,7 @@ export default function TemplateEditorPage() {
               };
             }
             if (!ignore) {
+              lastSyncedSite.current = existing;
               setSite(existing);
               setIsLoading(false);
             }
@@ -159,7 +179,10 @@ export default function TemplateEditorPage() {
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         };
-        if (!ignore) setSite(base);
+        if (!ignore) {
+          lastSyncedSite.current = base;
+          setSite(base);
+        }
       } catch (error) {
         if (!ignore) console.error('Failed to load site config:', error);
       } finally {
@@ -267,15 +290,27 @@ export default function TemplateEditorPage() {
     });
   }, []);
 
-  // ── Auto-save: debounce 1.5s on every site change ─────────────────────────
+  // ── Auto-save: debounce 1.5s sau mỗi lần người dùng sửa ─────────────────────
   useEffect(() => {
-    if (!isMounted.current) { isMounted.current = true; return; }
     if (!site || isLoading) return;
+    // Chưa sửa gì kể từ lúc nạp / lần lưu gần nhất → không gửi gì lên server. Hạ trạng thái
+    // "đang lưu" nếu timer cũ vừa bị huỷ do lưu tay/xuất bản (cleanup của effect này).
+    if (site === lastSyncedSite.current) {
+      setAutoSaveStatus(s => (s === 'pending' ? 'idle' : s));
+      return;
+    }
+    // Slug đang gõ dở (< 3 ký tự, trống...) → server chắc chắn từ chối; chờ sửa xong mới lưu,
+    // lỗi đã hiện ngay cạnh ô slug nên không bắn thêm snackbar "Tự động lưu thất bại".
+    const slug = finalizeSlug(site.slug);
+    if (!isValidSlug(slug)) {
+      setAutoSaveStatus('idle');
+      return;
+    }
     setAutoSaveStatus('pending');
     if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
     autoSaveTimer.current = setTimeout(async () => {
       try {
-        const toSave: SiteConfig = { ...site, updatedAt: new Date().toISOString() };
+        const toSave: SiteConfig = { ...site, slug, updatedAt: new Date().toISOString() };
         await saveSiteConfig(toSave);
         upsertSiteConfig(toSave);
         autoSaveErrorNotified.current = false;
@@ -298,9 +333,15 @@ export default function TemplateEditorPage() {
   // ── Manual save ───────────────────────────────────────────────────────────
   const handleSave = async () => {
     if (!site) return;
+    const slug = finalizeSlug(site.slug);
+    if (!isValidSlug(slug)) {
+      showSnackbar('Đường dẫn (slug) cần ít nhất 3 ký tự, chỉ gồm chữ thường không dấu, số và dấu "-".', 'error');
+      return;
+    }
     try {
-      const toSave: SiteConfig = { ...site, updatedAt: new Date().toISOString() };
+      const toSave: SiteConfig = { ...site, slug, updatedAt: new Date().toISOString() };
       const saved = await saveSiteConfig(toSave);
+      lastSyncedSite.current = saved;
       setSite(saved);
       upsertSiteConfig(saved);
       setSavedPulse(true);
@@ -315,7 +356,8 @@ export default function TemplateEditorPage() {
   const ensureSiteSaved = async (): Promise<void> => {
     if (!site) return;
     if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-    const saved = await saveSiteConfig({ ...site, updatedAt: new Date().toISOString() });
+    const slug = isValidSlug(finalizeSlug(site.slug)) ? finalizeSlug(site.slug) : await resolvePublishSlug(site.name);
+    const saved = await saveSiteConfig({ ...site, slug, updatedAt: new Date().toISOString() });
     upsertSiteConfig(saved);
   };
 
@@ -325,11 +367,34 @@ export default function TemplateEditorPage() {
     if (site) upsertSiteConfig({ ...site, verificationStatus: status });
   };
 
+  // ── Slug khi xuất bản / thanh toán ─────────────────────────────────────────
+  /**
+   * Giữ NGUYÊN slug hiện tại khi: site đã từng xuất bản (đổi slug = gãy link/QR khách đã in,
+   * kể cả khi chỉ đổi tên quán) hoặc người dùng đã tự đặt slug ở header. Chỉ sinh slug mới theo
+   * tên quán khi slug vẫn là slug tạm tự sinh từ tên template lúc tạo site.
+   * Trước đây LUÔN gọi generateSlug(name) → ghi đè slug người dùng tự sửa.
+   */
+  const keepsCurrentSlug = (s: SiteConfig): boolean => {
+    const slug = finalizeSlug(s.slug);
+    return isValidSlug(slug) && (s.status === 'published' || !isAutoSlug(slug, s.templateId));
+  };
+
+  const resolvePublishSlug = async (name: string): Promise<string> => {
+    if (!site) return '';
+    const current = finalizeSlug(site.slug);
+    if (keepsCurrentSlug(site)) return current;
+    // Tên quán không ra nổi slug hợp lệ (vd toàn chữ Hán/Hàn, hoặc quá ngắn) → giữ slug tạm của template
+    if (!isValidSlug(slugify(name))) {
+      return isValidSlug(current) ? current : generateSlug(TEMPLATE_NAME_MAP[site.templateId] ?? site.templateId, site.id);
+    }
+    return generateSlug(name, site.id);
+  };
+
   // ── Publish (called from PublishModal) ────────────────────────────────────
   const handlePublish = async (name: string): Promise<string> => {
     if (!site) return '';
     try {
-      const slug = await generateSlug(name, site.id);
+      const slug = await resolvePublishSlug(name);
       const toSave: SiteConfig = {
         ...site,
         name,
@@ -338,6 +403,7 @@ export default function TemplateEditorPage() {
         updatedAt: new Date().toISOString(),
       };
       const saved = await saveSiteConfig(toSave);
+      lastSyncedSite.current = saved;
       setSite(saved);
       upsertSiteConfig(saved);
       return slug;
@@ -364,7 +430,7 @@ export default function TemplateEditorPage() {
       throw new Error('not authenticated');
     }
     try {
-      const slug = await generateSlug(name, site.id);
+      const slug = await resolvePublishSlug(name);
       const toSave: SiteConfig = {
         ...site,
         name,
@@ -373,6 +439,7 @@ export default function TemplateEditorPage() {
         updatedAt: new Date().toISOString(),
       };
       const saved = await saveSiteConfig(toSave);
+      lastSyncedSite.current = saved;
       setSite(saved);
       upsertSiteConfig(saved);
 
@@ -554,14 +621,38 @@ export default function TemplateEditorPage() {
   }, [mobileTab]);
 
   // ── Slug validation ───────────────────────────────────────────────────────
-  const handleSlugChange = async (val: string) => {
+  // Cập nhật ô nhập NGAY rồi mới kiểm tra trùng (debounce 400ms). Trước đây chờ gọi API xong
+  // mới setSite → gõ nhanh bị mất ký tự, và cắt "-" cuối ngay khi gõ → không gõ được "pho-ha".
+  const handleSlugChange = (raw: string) => {
     if (!site) return;
-    const clean = val.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/^-+|-+$/g, '');
-    const exists = await slugExists(clean, site.id);
-    setSlugError(exists ? 'Slug này đã được dùng' : '');
+    const next = normalizeSlugInput(raw);
+    setSite(prev => (prev ? { ...prev, slug: next } : prev));
+
+    if (slugCheckTimer.current) clearTimeout(slugCheckTimer.current);
+    const seq = ++slugCheckSeq.current;
+    const candidate = finalizeSlug(next);
+    if (!isValidSlug(candidate)) {
+      setSlugError('Slug cần ít nhất 3 ký tự');
+      return;
+    }
+    setSlugError('');
+    const siteIdForCheck = site.id;
+    slugCheckTimer.current = setTimeout(async () => {
+      try {
+        const exists = await slugExists(candidate, siteIdForCheck);
+        if (seq === slugCheckSeq.current) setSlugError(exists ? 'Slug này đã được dùng' : '');
+      } catch {
+        // Lỗi mạng: bỏ qua — server vẫn chặn slug trùng khi lưu
+      }
+    }, 400);
+  };
+
+  /** Rời ô slug → bỏ "-" thừa ở cuối còn sót khi đang gõ */
+  const handleSlugBlur = () => {
     setSite(prev => {
-      if (!prev) return null;
-      return { ...prev, slug: clean };
+      if (!prev) return prev;
+      const clean = finalizeSlug(prev.slug);
+      return clean === prev.slug ? prev : { ...prev, slug: clean };
     });
   };
 
@@ -640,6 +731,10 @@ export default function TemplateEditorPage() {
               type="text"
               value={site.slug}
               onChange={e => handleSlugChange(e.target.value)}
+              onBlur={handleSlugBlur}
+              aria-label="Đường dẫn website (slug)"
+              aria-invalid={!!slugError}
+              title={slugError || undefined}
               className={`text-xs font-mono bg-transparent border-b ${slugError ? 'border-red-400 text-red-500' : 'border-transparent hover:border-gray-300 focus:border-primary'} focus:outline-none px-1 py-0.5 w-28 transition-colors`}
               placeholder="ten-trang"
             />
@@ -962,6 +1057,7 @@ export default function TemplateEditorPage() {
           templateName={TEMPLATE_NAME_MAP[templateId] ?? templateId}
           access={templateAccess}
           alreadyPublished={site.status === 'published'}
+          lockedSlug={keepsCurrentSlug(site) ? finalizeSlug(site.slug) : undefined}
           slugError={slugError}
           onPublish={handlePublish}
           onCheckout={handleCheckout}

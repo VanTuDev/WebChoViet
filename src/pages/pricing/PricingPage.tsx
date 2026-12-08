@@ -10,19 +10,20 @@ import { ROUTES } from '../../config/routes';
 import { DOMAIN, BRAND_NAME } from '../../config/contact';
 import { setPostLoginRedirect } from '../../services/authService';
 import HreflangLinks from '../../i18n/HreflangLinks';
+import { PLAN_SITE_LIMIT } from '../../constants/planLimits';
 import {
   fetchMySubscription, fetchPlanPrices, createCheckout, cancelSubscription, reactivateSubscription,
   type MySubscription, type PaidPlanId, type PlanPrice,
 } from '../../services/billingService';
 
-// Hạn mức site + màu — phần KHÔNG dịch; hạn mức khớp BE src/users/schemas/user.schema.ts
-// (PLAN_SITE_LIMIT). GIÁ gói KHÔNG nằm ở đây — lấy từ DB qua GET /billing/plans (admin chỉnh).
+// Hạn mức site + màu — phần KHÔNG dịch; hạn mức dùng chung PLAN_SITE_LIMIT (src/constants/planLimits.ts,
+// khớp BE). GIÁ gói KHÔNG nằm ở đây — lấy từ DB qua GET /billing/plans (admin chỉnh).
 // Chỉ bán theo NĂM: firstYear = lần đầu mua gói, renewal = từ năm 2 (gia hạn/mua lại).
 // Nội dung text (name/desc/features) lấy từ i18n namespace pricing.
 const PLAN_STATIC = [
-  { id: 'free',  color: '#475569', limits: { draft: 2, published: 1 },  popular: false },
-  { id: 'pro',   color: '#0a6ee6', limits: { draft: 4, published: 1 },  popular: true },
-  { id: 'ultra', color: '#6d28d9', limits: { draft: 15, published: 3 }, popular: false },
+  { id: 'free',  color: '#475569', limits: PLAN_SITE_LIMIT.free,  popular: false },
+  { id: 'pro',   color: '#0a6ee6', limits: PLAN_SITE_LIMIT.pro,   popular: true },
+  { id: 'ultra', color: '#6d28d9', limits: PLAN_SITE_LIMIT.ultra, popular: false },
 ] as const;
 
 function buildPlanDefs(

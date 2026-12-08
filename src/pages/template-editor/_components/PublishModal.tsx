@@ -34,6 +34,11 @@ interface Props {
   access: EffectiveTemplateAccess;
   /** Site đã published từ trước — nghĩa là đã qua cửa thanh toán rồi, sửa/xuất bản lại không cần trả tiền lần nữa */
   alreadyPublished: boolean;
+  /**
+   * Slug sẽ được GIỮ NGUYÊN khi xuất bản (site đã live, hoặc người dùng tự đặt slug ở header) —
+   * xem trước link theo slug này thay vì theo tên quán. undefined = slug sinh lại theo tên quán.
+   */
+  lockedSlug?: string;
   slugError: string;
   /** Publish trực tiếp — dùng khi template free hoặc đã mua rồi */
   onPublish: (name: string) => Promise<string>;
@@ -49,7 +54,7 @@ interface Props {
 }
 
 export default function PublishModal({
-  siteName, templateName, access, alreadyPublished, slugError, onPublish, onCheckout, onClose,
+  siteName, templateName, access, alreadyPublished, lockedSlug, slugError, onPublish, onCheckout, onClose,
   siteId, verificationStatus, ensureSiteSaved, onVerificationChange,
 }: Props) {
   const [step, setStep] = useState<Step>('name');
@@ -61,7 +66,7 @@ export default function PublishModal({
   // Site đã publish từ trước (đã qua cửa thanh toán) — sửa tên/nội dung rồi "xuất bản" lại
   // không cần đi qua bước thanh toán nữa, kể cả khi template vẫn đang tính phí cho user mới.
   const skipPayment = isFree || alreadyPublished;
-  const slugPreview = slugify(name || siteName);
+  const slugPreview = lockedSlug ?? slugify(name || siteName);
   const liveUrl = getPublicSiteUrl(finalSlug || slugPreview);
   // Bước xác thực chỉ hiện ở lần xuất bản đầu và khi chưa gửi hồ sơ (hoặc bị từ chối) — không làm phiền
   // khi chỉ cập nhật lại site đã live, và luôn bỏ qua được ("Bỏ qua, để sau").
@@ -154,8 +159,15 @@ export default function PublishModal({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-gray-400">URL live</span>
-                  <span className="font-mono text-primary-container truncate max-w-45">/{slugPreview}</span>
+                  <span className="font-mono text-primary-container truncate max-w-56">{liveUrl.replace(/^https?:\/\//, '')}</span>
                 </div>
+                {lockedSlug && (
+                  <p className="text-[11px] text-gray-400 leading-relaxed">
+                    {alreadyPublished
+                      ? 'Website đã xuất bản nên giữ nguyên đường dẫn để link và mã QR cũ vẫn dùng được.'
+                      : 'Giữ nguyên đường dẫn đã đặt trước đó, không đổi theo tên website.'}
+                  </p>
+                )}
                 <div className="flex items-center justify-between pt-1.5 border-t border-gray-100">
                   <span className="text-gray-500 font-medium">Chi phí</span>
                   <span className="flex items-baseline gap-1.5">

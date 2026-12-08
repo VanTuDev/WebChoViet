@@ -99,19 +99,40 @@ export async function slugExists(slug: string, excludeId?: string): Promise<bool
 
 // ── Slug helpers (pure, no I/O) ────────────────────────────────────────────────
 
+/**
+ * Tên → slug: bỏ dấu tiếng Việt, ký tự lạ thành "-", tối đa 40 ký tự.
+ * Bỏ dấu qua NFD + xoá dấu kết hợp (thay cho bảng ký tự liệt kê tay trước đây — bảng cũ sót "ằ"
+ * nên "Hằng" thành "h-ng", và không xử lý được chữ gõ dạng tổ hợp NFD từ macOS/iOS).
+ */
 export function slugify(name: string): string {
   return name
     .toLowerCase()
-    .replace(/[àáảãạăắặẳẵặâấầẩẫậ]/g, 'a')
-    .replace(/[èéẻẽẹêếềểễệ]/g, 'e')
-    .replace(/[ìíỉĩị]/g, 'i')
-    .replace(/[òóỏõọôốồổỗộơớờởỡợ]/g, 'o')
-    .replace(/[ùúủũụưứừửữự]/g, 'u')
-    .replace(/[ýỳỷỹỵ]/g, 'y')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 40);
+    .slice(0, 40)
+    .replace(/-+$/g, '');
+}
+
+/**
+ * Chuẩn hoá giá trị ô sửa slug KHI ĐANG GÕ: như slugify nhưng giữ lại 1 dấu "-" ở cuối nếu
+ * người dùng vừa gõ "-"/khoảng trắng — nếu cắt luôn thì không bao giờ gõ được "pho-ha".
+ */
+export function normalizeSlugInput(raw: string): string {
+  const slug = slugify(raw);
+  return slug && /[\s\-_]$/.test(raw) ? `${slug}-` : slug;
+}
+
+/** Bỏ "-" thừa ở cuối (còn sót khi đang gõ) trước khi gửi slug lên server */
+export function finalizeSlug(slug: string): string {
+  return slug.replace(/-+$/g, '');
+}
+
+/** Khớp đúng validate backend (CreateSiteDto.slug): 3–63 ký tự, a-z0-9 và "-", không bắt đầu/kết thúc bằng "-" */
+export function isValidSlug(slug: string): boolean {
+  return slug.length >= 3 && slug.length <= 63 && /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(slug);
 }
 
 export async function generateSlug(name: string, excludeId?: string): Promise<string> {

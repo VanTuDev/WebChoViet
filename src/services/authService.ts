@@ -11,6 +11,10 @@ export interface AuthUser {
   avatar?: string;
   plan: 'free' | 'pro' | 'ultra';
   role: 'user' | 'admin';
+  /** "Quyền AS" admin cấp — bỏ qua mọi giới hạn số site của gói */
+  hasUnlimitedAccess?: boolean;
+  /** Ngày tạo tài khoản (Mongo timestamps) */
+  createdAt?: string;
 }
 
 const POST_LOGIN_REDIRECT_KEY = 'wcv_post_login_redirect';
