@@ -87,11 +87,11 @@ export default function Villa3({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-16 py-5 w-full max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-2xl font-light text-[#56642b] tracking-tighter">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-8 text-sm">
-            <a className="font-medium text-[#56642b] border-b-2 border-[#56642b] pb-1" href="#rooms">{t.nav.linkRooms}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#amenities">{t.nav.linkAmenities}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#gallery">{t.nav.linkGallery}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#reviews">{t.nav.linkReviews}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors" href="#contact">{t.nav.linkContact}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#rooms">{t.nav.linkRooms}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#amenities">{t.nav.linkAmenities}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#gallery">{t.nav.linkGallery}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#reviews">{t.nav.linkReviews}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#contact">{t.nav.linkContact}</a>
           </div>
           <a href="#booking-request" data-track="cta_navbar" data-field="nav.cta" className="inline-block text-center bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all">
             {t.nav.cta}

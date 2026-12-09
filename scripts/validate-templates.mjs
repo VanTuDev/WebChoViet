@@ -90,6 +90,18 @@ console.log('── Kiểm tra template theo bộ quy tắc ──────�
 
 const unconverted = [];
 
+/** Mọi id="..." khai báo trong _shared (section dùng chung như #booking-request) — để không báo oan link header */
+const sharedIds = new Set();
+(function collectSharedIds(dir) {
+  for (const f of readdirSync(dir)) {
+    const full = join(dir, f);
+    if (statSync(full).isDirectory()) collectSharedIds(full);
+    else if (/\.tsx$/.test(f)) {
+      for (const m of readFileSync(full, 'utf8').matchAll(/\bid=(?:"([\w-]+)"|\{'([\w-]+)'\})/g)) sharedIds.add(m[1] ?? m[2]);
+    }
+  }
+})(join(TEMPLATE_DIR, '_shared'));
+
 for (const category of readdirSync(TEMPLATE_DIR)) {
   const catPath = join(TEMPLATE_DIR, category);
   if (!statSync(catPath).isDirectory() || category.startsWith('_')) continue;
@@ -207,6 +219,42 @@ for (const category of readdirSync(TEMPLATE_DIR)) {
     // 8. Hiệu ứng cuộn (Reveal) — mọi template phải dùng _shared/Reveal
     if (!tsx.includes('_shared/Reveal')) {
       warn(tpl, 'chưa dùng component Reveal (_shared/Reveal) để tạo hiệu ứng xuất hiện khi cuộn — xem mục 8 trong SKILL.md');
+    }
+
+    // 10. Header điều hướng #section — scrollspy tự gắn aria-current (xem mục 10 trong SKILL.md)
+    {
+      // (a) Không hardcode "active" cho 1 mục cố định: trong 1 dãy link `<a href="#id">` liền nhau,
+      //     nếu đúng 1 link mang style nhấn mạnh mà các link kia không có → đó là "active giả".
+      const items = [];
+      tsx.split(/\r?\n/).forEach((ln, i) => {
+        for (const m of ln.matchAll(/<a\b[^>]*>/g)) {
+          const href = m[0].match(/href="#([\w-]+)"/);
+          const cls = m[0].match(/className="([^"]*)"/);
+          if (href && cls && !m[0].includes('data-track')) items.push({ i, id: href[1], cls: cls[1].split(/\s+/) });
+        }
+      });
+      const groups = [];
+      let cur = [];
+      for (const it of items) {
+        if (cur.length && it.i - cur[cur.length - 1].i <= 1) cur.push(it);
+        else { if (cur.length >= 3) groups.push(cur); cur = [it]; }
+      }
+      if (cur.length >= 3) groups.push(cur);
+      const EMPH = /^(border-b(-\d)?|font-bold|font-extrabold|font-black|pb-1|pb-0\.5)$/;
+      for (const g of groups) {
+        const count = {};
+        g.forEach(it => new Set(it.cls).forEach(t => { count[t] = (count[t] || 0) + 1; }));
+        const fake = g.filter(it => it.cls.some(t => count[t] === 1 && EMPH.test(t)));
+        if (fake.length === 1) {
+          warn(tpl, `dòng ${fake[0].i + 1}: link header #${fake[0].id} hardcode style "đang active" (border-b/font-bold riêng 1 mục) — bỏ đi, hook useHeaderScrollSpy tự gắn aria-current theo section đang xem; muốn đổi màu active dùng aria-[current=location]:text-[#xxx] trên MỌI link của menu`);
+        }
+      }
+
+      // (b) Mọi link header `#id` phải có đích `id="..."` thật (hoặc nằm trong _shared) — nếu không, bấm không cuộn tới đâu
+      const ids = new Set(sharedIds);
+      for (const m of tsx.matchAll(/\bid=(?:"([\w-]+)"|\{'([\w-]+)'\})/g)) ids.add(m[1] ?? m[2]);
+      const dead = [...new Set(items.map(it => it.id))].filter(id => id !== 'top' && !ids.has(id));
+      if (dead.length) warn(tpl, `link #${dead.join(', #')} không có phần tử id tương ứng trong template — bấm sẽ không cuộn tới đâu`);
     }
   }
 }

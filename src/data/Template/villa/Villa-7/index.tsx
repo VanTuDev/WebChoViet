@@ -92,11 +92,11 @@ export default function Villa7({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-16 py-4 w-full max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-xl md:text-2xl font-semibold tracking-tight text-[#56642b]">{t.nav.brand}</span>
           <div className="hidden lg:flex items-center gap-8 text-sm">
-            <a className="font-bold text-[#56642b] border-b-2 border-[#56642b] pb-1" href="#rooms">{t.nav.linkRooms}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300" href="#amenities">{t.nav.linkAmenities}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300" href="#gallery">{t.nav.linkGallery}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300" href="#reviews">{t.nav.linkReviews}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300" href="#contact">{t.nav.linkContact}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300 aria-[current=location]:text-[#56642b]" href="#rooms">{t.nav.linkRooms}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300 aria-[current=location]:text-[#56642b]" href="#amenities">{t.nav.linkAmenities}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300 aria-[current=location]:text-[#56642b]" href="#gallery">{t.nav.linkGallery}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300 aria-[current=location]:text-[#56642b]" href="#reviews">{t.nav.linkReviews}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors duration-300 aria-[current=location]:text-[#56642b]" href="#contact">{t.nav.linkContact}</a>
           </div>
           <a
             data-track="cta_book_nav"

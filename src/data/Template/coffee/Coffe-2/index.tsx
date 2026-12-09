@@ -92,10 +92,10 @@ export default function Coffe2({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-10 py-3 max-w-[1280px] mx-auto">
           <a data-field="nav.brand" className="font-lexend text-2xl tracking-tight text-[#191c1e]" href="#hero">{t.nav.brand}</a>
           <div className="hidden md:flex gap-6">
-            <a className="text-secondary font-bold border-b-2 border-secondary text-base transition-all" href="#hero">{t.nav.home}</a>
-            <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#space">{t.nav.space}</a>
-            <a className="text-[#424752] hover:text-primary text-base transition-colors" href="#location">{t.nav.location}</a>
+            <a className="text-[#424752] hover:text-primary text-base transition-colors aria-[current=location]:text-secondary" href="#hero">{t.nav.home}</a>
+            <a className="text-[#424752] hover:text-primary text-base transition-colors aria-[current=location]:text-secondary" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#424752] hover:text-primary text-base transition-colors aria-[current=location]:text-secondary" href="#space">{t.nav.space}</a>
+            <a className="text-[#424752] hover:text-primary text-base transition-colors aria-[current=location]:text-secondary" href="#location">{t.nav.location}</a>
           </div>
           <a href="#location" data-field="nav.book" data-track="book" className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:shadow-lg active:scale-95 transition-all">{t.nav.book}</a>
         </nav>

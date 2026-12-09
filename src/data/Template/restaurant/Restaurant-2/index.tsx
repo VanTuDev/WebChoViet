@@ -107,10 +107,10 @@ export default function Restaurant2({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center px-6 py-3 max-w-7xl mx-auto">
           <span data-field="nav.brand" className="font-lexend text-2xl font-semibold text-[#003f87] tracking-tight">{t.nav.brand}</span>
           <div className="hidden md:flex gap-8 text-base">
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#about">{t.nav.about}</a>
-            <a className="text-[#006398] font-bold border-b-2 border-[#006398] pb-1" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#reviews">{t.nav.reviews}</a>
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#contact">{t.nav.contact}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#006398]" href="#about">{t.nav.about}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#006398]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#006398]" href="#reviews">{t.nav.reviews}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#006398]" href="#contact">{t.nav.contact}</a>
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher value={activeLang} onChange={setActiveLang} languages={SUPPORTED_LANGS} />

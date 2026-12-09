@@ -44,10 +44,10 @@ export default function Coffe6({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center h-20 px-6 max-w-7xl mx-auto">
           <span data-field="nav.brand" className="font-lexend text-2xl font-bold text-[#003f87]">{t.nav.brand}</span>
           <nav className="hidden md:flex gap-10 text-sm font-medium">
-            <a className="text-[#003f87] font-bold border-b-2 border-[#003f87] pb-1" href="#top">{t.nav.home}</a>
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#gallery">{t.nav.gallery}</a>
-            <a className="text-[#424752] hover:text-[#003f87] transition-colors" href="#contact">{t.nav.contact}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#top">{t.nav.home}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#gallery">{t.nav.gallery}</a>
+            <a className="text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#contact">{t.nav.contact}</a>
           </nav>
           <a href="#contact" data-track="cta" className="inline-block text-sm font-medium bg-[#003f87] text-white rounded-full px-6 py-2.5 hover:opacity-90 transition-all active:scale-95 shadow-sm">
             {t.nav.reserve}

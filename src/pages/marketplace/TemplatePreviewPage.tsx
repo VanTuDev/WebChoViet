@@ -8,6 +8,7 @@ import { COMPONENT_MAP } from '../../data/templates/registry';
 import { useTemplateAccess, formatTemplatePrice } from '../../hooks/useTemplateAccess';
 import { useTemplateStars } from '../../hooks/useTemplateStars';
 import { useAppContext } from '../../store/AppContext';
+import TemplateFrame from '../../data/Template/_shared/TemplateFrame';
 
 type Lang = 'vi' | 'en' | 'zh' | 'ko';
 
@@ -70,7 +71,7 @@ export default function TemplatePreviewPage() {
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
           </div>
         }>
-          <div className="tpl-font"><Component lang={lang} /></div>
+          <TemplateFrame><Component lang={lang} /></TemplateFrame>
         </Suspense>
       </div>
 

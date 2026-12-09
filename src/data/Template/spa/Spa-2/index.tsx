@@ -48,10 +48,10 @@ export default function Spa2({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center w-full px-5 md:px-16 py-4 max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-2xl font-semibold tracking-tight text-[#30628a]">{t.nav.brand}</span>
           <nav className="hidden md:flex items-center gap-12">
-            <a className="text-[#30628a] border-b-2 border-[#30628a] pb-1 font-bold text-sm" href="#services">{t.nav.services}</a>
-            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium" href="#team">{t.nav.about}</a>
-            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium" href="#prices">{t.nav.prices}</a>
-            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium" href="#location">{t.nav.location}</a>
+            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium aria-[current=location]:text-[#30628a]" href="#services">{t.nav.services}</a>
+            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium aria-[current=location]:text-[#30628a]" href="#team">{t.nav.about}</a>
+            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium aria-[current=location]:text-[#30628a]" href="#prices">{t.nav.prices}</a>
+            <a className="text-[#41474e] hover:text-[#30628a] transition-colors text-sm font-medium aria-[current=location]:text-[#30628a]" href="#location">{t.nav.location}</a>
           </nav>
           <div className="flex gap-3">
             <a href="#location" className="hidden sm:block px-6 py-2 rounded-full text-[#30628a] border border-[#30628a] hover:bg-[#30628a]/5 transition-all text-sm font-medium">

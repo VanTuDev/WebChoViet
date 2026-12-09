@@ -60,10 +60,10 @@ export default function Spa5({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center px-6 md:px-8 py-6 max-w-[1440px] mx-auto">
           <span data-field="nav.brand" className="text-2xl font-light text-[#56642b] tracking-tighter">{t.nav.brand}</span>
           <nav className="hidden md:flex items-center gap-12">
-            <a className="text-sm font-medium text-[#56642b] border-b-2 border-[#56642b] pb-1" href="#services">{t.nav.services}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#pricing">{t.nav.pricing}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#space">{t.nav.space}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#reviews">{t.nav.reviews}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#services">{t.nav.services}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#pricing">{t.nav.pricing}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#space">{t.nav.space}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#reviews">{t.nav.reviews}</a>
           </nav>
           <a href="#contact" data-track="cta_navbar" className="inline-block text-center bg-[#56642b] text-white px-6 py-3 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all active:scale-95">
             {t.nav.cta}

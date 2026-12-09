@@ -82,11 +82,11 @@ export default function Coffe4({ lang: propLang = 'vi' }: Props) {
             <span data-field="nav.brand" className="tracking-tight">{t.nav.brand}</span>
           </a>
           <div className="hidden md:flex gap-10">
-            <a className="text-primary font-bold border-b-2 border-primary pb-1 text-sm font-medium" href="#top">{t.nav.home}</a>
-            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#thuc-don">{t.nav.menu}</a>
-            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#khong-gian">{t.nav.space}</a>
-            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#danh-gia">{t.nav.reviews}</a>
-            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium" href="#lien-he">{t.nav.contact}</a>
+            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium aria-[current=location]:text-primary" href="#top">{t.nav.home}</a>
+            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium aria-[current=location]:text-primary" href="#thuc-don">{t.nav.menu}</a>
+            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium aria-[current=location]:text-primary" href="#khong-gian">{t.nav.space}</a>
+            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium aria-[current=location]:text-primary" href="#danh-gia">{t.nav.reviews}</a>
+            <a className="text-[#424752] hover:text-primary transition-colors duration-200 text-sm font-medium aria-[current=location]:text-primary" href="#lien-he">{t.nav.contact}</a>
           </div>
           <div className="flex items-center gap-6">
             <a href="#lien-he" data-track="contact" className="bg-primary text-white px-6 py-2 rounded-full text-sm font-medium shadow-lg hover:bg-primary-container transition-all cursor-pointer">{t.nav.contactBtn}</a>

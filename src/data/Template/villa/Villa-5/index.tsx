@@ -88,11 +88,11 @@ export default function Villa5({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-10 py-4 w-full max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-xl md:text-2xl font-light text-[#56642b] tracking-tight">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-8 text-sm">
-            <a className="font-medium text-[#56642b] border-b border-[#56642b] pb-1 uppercase tracking-wider text-xs" href="#home">{t.nav.linkHome}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs" href="#rooms">{t.nav.linkRooms}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs" href="#amenities">{t.nav.linkAmenities}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs" href="#gallery">{t.nav.linkGallery}</a>
-            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs" href="#contact">{t.nav.linkContact}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs aria-[current=location]:text-[#56642b]" href="#home">{t.nav.linkHome}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs aria-[current=location]:text-[#56642b]" href="#rooms">{t.nav.linkRooms}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs aria-[current=location]:text-[#56642b]" href="#amenities">{t.nav.linkAmenities}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs aria-[current=location]:text-[#56642b]" href="#gallery">{t.nav.linkGallery}</a>
+            <a className="text-[#46483c] hover:text-[#56642b] transition-colors uppercase tracking-wider text-xs aria-[current=location]:text-[#56642b]" href="#contact">{t.nav.linkContact}</a>
           </div>
           <a
             data-track="cta_nav_book"

@@ -66,10 +66,10 @@ export default function Spa1({ lang = 'vi' }: Props) {
             {t.nav.brand}
           </span>
           <nav className="hidden md:flex gap-8 items-center text-sm font-medium">
-            <a className="text-[#0ea5e9] font-bold border-b-2 border-[#0ea5e9] pb-1" href="#highlights">{t.nav.linkServices}</a>
-            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors" href="#gallery">{t.nav.linkAbout}</a>
-            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors" href="#prices">{t.nav.linkPrices}</a>
-            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors" href="#location">{t.nav.linkLocation}</a>
+            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors aria-[current=location]:text-[#0ea5e9]" href="#highlights">{t.nav.linkServices}</a>
+            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors aria-[current=location]:text-[#0ea5e9]" href="#gallery">{t.nav.linkAbout}</a>
+            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors aria-[current=location]:text-[#0ea5e9]" href="#prices">{t.nav.linkPrices}</a>
+            <a className="text-[#475569] hover:text-[#0ea5e9] transition-colors aria-[current=location]:text-[#0ea5e9]" href="#location">{t.nav.linkLocation}</a>
           </nav>
           <div className="flex gap-3">
             <a href="#location" data-track="consultation" className="hidden sm:inline-flex px-6 py-2.5 rounded-full border border-[#0ea5e9] text-[#0ea5e9] hover:bg-[#0ea5e9]/5 transition-all text-sm font-medium hover:scale-105 duration-300">

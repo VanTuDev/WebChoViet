@@ -41,11 +41,11 @@ export default function DentalClinic2({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-8 py-4 max-w-[1200px] mx-auto w-full">
           <span data-field="nav.brand" className="font-lexend text-xl md:text-2xl font-extrabold text-[#007BFF] tracking-tight">{t.nav.brand}</span>
           <div className="hidden lg:flex gap-8 items-center">
-            <a className="text-sm font-bold text-[#007BFF] border-b-2 border-[#007BFF] py-1" href="#hero" data-field="nav.home">{t.nav.home}</a>
-            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#technology" data-field="nav.link1">{t.nav.link1}</a>
-            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#services" data-field="nav.link2">{t.nav.link2}</a>
-            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#testimonials" data-field="nav.link3">{t.nav.link3}</a>
-            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors" href="#footer" data-field="nav.link4">{t.nav.link4}</a>
+            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors aria-[current=location]:text-[#007BFF]" href="#hero" data-field="nav.home">{t.nav.home}</a>
+            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors aria-[current=location]:text-[#007BFF]" href="#technology" data-field="nav.link1">{t.nav.link1}</a>
+            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors aria-[current=location]:text-[#007BFF]" href="#services" data-field="nav.link2">{t.nav.link2}</a>
+            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors aria-[current=location]:text-[#007BFF]" href="#testimonials" data-field="nav.link3">{t.nav.link3}</a>
+            <a className="text-sm font-semibold text-[#666666] hover:text-[#007BFF] transition-colors aria-[current=location]:text-[#007BFF]" href="#footer" data-field="nav.link4">{t.nav.link4}</a>
           </div>
           <a href="#footer" data-track="booking" data-field="nav.cta" className="inline-block text-center bg-[#007BFF] text-white font-bold text-sm px-6 py-2.5 rounded-[0.5rem] shadow-[0_4px_20px_rgba(0,123,255,0.25)] hover:bg-[#0066d6] active:scale-95 transition-all">
             {t.nav.cta}

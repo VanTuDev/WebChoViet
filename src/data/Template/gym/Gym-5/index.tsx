@@ -66,10 +66,10 @@ export default function Gym5({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center gap-4 w-full px-5 md:px-10 h-20 max-w-[1280px] mx-auto">
           <span data-field="nav.brand" className="text-xl md:text-2xl font-extrabold tracking-tighter text-[#ffb59d]">{t.nav.brand}</span>
           <ul className="hidden md:flex gap-8 items-center text-xs uppercase tracking-wider">
-            <li><a data-field="nav.link1" className="text-[#ffb59d] border-b-2 border-[#ffb59d] pb-1" href="#tech">{t.nav.link1}</a></li>
-            <li><a data-field="nav.link2" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors" href="#programs">{t.nav.link2}</a></li>
-            <li><a data-field="nav.link3" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors" href="#membership">{t.nav.link3}</a></li>
-            <li><a data-field="nav.link4" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors" href="#contact">{t.nav.link4}</a></li>
+            <li><a data-field="nav.link1" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors aria-[current=location]:text-[#ffb59d]" href="#tech">{t.nav.link1}</a></li>
+            <li><a data-field="nav.link2" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors aria-[current=location]:text-[#ffb59d]" href="#programs">{t.nav.link2}</a></li>
+            <li><a data-field="nav.link3" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors aria-[current=location]:text-[#ffb59d]" href="#membership">{t.nav.link3}</a></li>
+            <li><a data-field="nav.link4" className="text-[#dcc1b9] hover:text-[#ffb59d] transition-colors aria-[current=location]:text-[#ffb59d]" href="#contact">{t.nav.link4}</a></li>
           </ul>
           <a
             data-track="join"

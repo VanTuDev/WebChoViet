@@ -15,6 +15,7 @@ import { getPublicSiteUrl } from '../../utils/tenant';
 import { DOMAIN, CONTACT_EMAIL } from '../../config/contact';
 import FloatingContactBar from '../../components/shared/FloatingContactBar';
 import SiteTrustBadge from '../../components/shared/SiteTrustBadge';
+import TemplateFrame from '../../data/Template/_shared/TemplateFrame';
 
 import { COMPONENT_MAP, ALL_TEMPLATES } from '../../data/templates/registry';
 
@@ -200,7 +201,7 @@ function TemplateSite({ config, isTenantHost }: { config: SiteConfig; isTenantHo
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
           </div>
         }>
-          <div className="tpl-font"><Component lang={activeLang} /></div>
+          <TemplateFrame><Component lang={activeLang} /></TemplateFrame>
         </Suspense>
       </TemplateCustomProvider>
 

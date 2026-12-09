@@ -83,11 +83,11 @@ export default function Coffe8({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-16 py-4 w-full max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-2xl text-[#4e635a] font-bold tracking-tight">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-6 text-sm">
-            <a className="font-bold text-[#4e635a] border-b-2 border-[#4e635a] pb-1" href="#coffee">{t.nav.linkCoffee}</a>
-            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#menu">{t.nav.linkMenu}</a>
-            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#space">{t.nav.linkSpace}</a>
-            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#reviews">{t.nav.linkReviews}</a>
-            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300" href="#contact">{t.nav.linkContact}</a>
+            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300 aria-[current=location]:text-[#4e635a]" href="#coffee">{t.nav.linkCoffee}</a>
+            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300 aria-[current=location]:text-[#4e635a]" href="#menu">{t.nav.linkMenu}</a>
+            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300 aria-[current=location]:text-[#4e635a]" href="#space">{t.nav.linkSpace}</a>
+            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300 aria-[current=location]:text-[#4e635a]" href="#reviews">{t.nav.linkReviews}</a>
+            <a className="text-[#424845] hover:text-[#4e635a] transition-colors duration-300 aria-[current=location]:text-[#4e635a]" href="#contact">{t.nav.linkContact}</a>
           </div>
           <a href="#contact" data-track="cta_visit" data-field="nav.cta" className="inline-block bg-[#4e635a] text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:opacity-90">
             {t.nav.cta}

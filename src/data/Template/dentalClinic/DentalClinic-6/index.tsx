@@ -51,12 +51,12 @@ export default function DentalClinic6({ lang = 'vi' }: Props) {
             <span data-field="nav.brandAccent" className="text-[#C5A059] ml-1">{t.nav.brandAccent}</span>
           </div>
           <div className="hidden lg:flex items-center gap-10">
-            <a className="text-[#002b5c] font-bold text-sm tracking-widest uppercase border-b border-[#002b5c] pb-1" href="#hero" data-field="nav.home">{t.nav.home}</a>
-            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold" href="#technology" data-field="nav.link2">{t.nav.link2}</a>
-            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold" href="#services" data-field="nav.link2">{t.nav.link2}</a>
-            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold" href="#pricing" data-field="nav.link3">{t.nav.link3}</a>
-            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold" href="#testimonials" data-field="nav.link5">{t.nav.link5}</a>
-            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold" href="#footer" data-field="nav.link6">{t.nav.link6}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#hero" data-field="nav.home">{t.nav.home}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#technology" data-field="nav.link4">{t.nav.link4}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#services" data-field="nav.link2">{t.nav.link2}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#pricing" data-field="nav.link3">{t.nav.link3}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#testimonials" data-field="nav.link5">{t.nav.link5}</a>
+            <a className="text-[#002b5c]/60 hover:text-[#002b5c] transition-colors text-sm tracking-widest uppercase font-semibold aria-[current=location]:text-[#002b5c]" href="#footer" data-field="nav.link6">{t.nav.link6}</a>
           </div>
           <a href="#footer" data-track="booking" data-field="nav.cta" className="inline-block border border-[#002b5c] px-8 py-3 text-[#002b5c] font-bold text-sm tracking-widest uppercase hover:bg-[#002b5c] hover:text-white transition-all">
             {t.nav.cta}

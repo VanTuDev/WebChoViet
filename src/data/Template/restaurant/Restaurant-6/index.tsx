@@ -56,10 +56,10 @@ export default function Restaurant6({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center px-6 py-3 max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-2xl font-bold text-[#154212]">{t.nav.brand}</span>
           <nav className="hidden md:flex gap-8 text-sm">
-            <a className="text-[#446900] font-bold border-b-2 border-[#446900] pb-1" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300" href="#space">{t.nav.space}</a>
-            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300" href="#reviews">{t.nav.reviews}</a>
-            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300" href="#contact">{t.nav.contact}</a>
+            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300 aria-[current=location]:text-[#446900]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300 aria-[current=location]:text-[#446900]" href="#space">{t.nav.space}</a>
+            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300 aria-[current=location]:text-[#446900]" href="#reviews">{t.nav.reviews}</a>
+            <a className="text-[#42493e] hover:text-[#154212] transition-colors duration-300 aria-[current=location]:text-[#446900]" href="#contact">{t.nav.contact}</a>
           </nav>
           <a href="#contact" data-track="reserve" className="inline-block text-center bg-[#2d5a27] text-[#9dd090] px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-[#154212] hover:text-white transition-all">
             {t.nav.cta}

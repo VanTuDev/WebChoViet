@@ -47,10 +47,10 @@ export default function Spa4({ lang = 'vi' }: Props) {
         <div className="flex justify-between items-center h-20 px-6 max-w-7xl mx-auto">
           <span data-field="nav.brand" className="font-lexend text-xl font-bold text-[#003f87]">{t.nav.brand}</span>
           <nav className="hidden md:flex items-center gap-8">
-            <a className="text-sm font-medium text-[#003f87] border-b-2 border-[#003f87] pb-1" href="#trust">{t.nav.links[0]}</a>
-            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors" href="#journey">{t.nav.links[1]}</a>
-            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors" href="#services">{t.nav.links[2]}</a>
-            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors" href="#contact">{t.nav.links[3]}</a>
+            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#trust">{t.nav.links[0]}</a>
+            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#journey">{t.nav.links[1]}</a>
+            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#services">{t.nav.links[2]}</a>
+            <a className="text-sm font-medium text-[#424752] hover:text-[#003f87] transition-colors aria-[current=location]:text-[#003f87]" href="#contact">{t.nav.links[3]}</a>
           </nav>
           <a href="#contact" data-track="cta-book" className="inline-block text-center bg-[#0056b3] text-white px-8 py-3 rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all">
             {t.nav.cta}

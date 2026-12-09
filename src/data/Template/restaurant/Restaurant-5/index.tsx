@@ -92,10 +92,10 @@ export default function Restaurant5({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-16 py-3 max-w-screen-2xl mx-auto">
           <span data-field="nav.brand" className="font-lexend text-2xl font-bold text-[#8a5100]">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a className="text-[#a63b00] font-bold border-b-2 border-[#a63b00] pb-1" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300" href="#space">{t.nav.space}</a>
-            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300" href="#reviews">{t.nav.reviews}</a>
-            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300" href="#contact">{t.nav.contact}</a>
+            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300 aria-[current=location]:text-[#a63b00]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300 aria-[current=location]:text-[#a63b00]" href="#space">{t.nav.space}</a>
+            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300 aria-[current=location]:text-[#a63b00]" href="#reviews">{t.nav.reviews}</a>
+            <a className="text-[#554434] hover:text-[#8a5100] transition-colors duration-300 aria-[current=location]:text-[#a63b00]" href="#contact">{t.nav.contact}</a>
           </div>
           <div className="flex items-center gap-3">
             <a data-track="reserve" data-field="nav.bookTable" href="#reservations"

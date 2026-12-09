@@ -51,11 +51,11 @@ export default function DentalClinic4({ lang = 'vi' }: Props) {
             <span data-field="nav.brandSub" className="text-[10px] font-bold text-[#717786] tracking-[0.3em] uppercase mt-1">{t.nav.brandSub}</span>
           </div>
           <nav className="hidden md:flex gap-8 items-center">
-            <a className="text-sm font-bold text-[#0059bb] border-b-2 border-[#0059bb] pb-1" href="#hero" data-field="nav.home">{t.nav.home}</a>
-            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#services" data-field="nav.link1">{t.nav.link1}</a>
-            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#pricing" data-field="nav.link2">{t.nav.link2}</a>
-            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#reviews" data-field="nav.link3">{t.nav.link3}</a>
-            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200" href="#contact" data-field="nav.link4">{t.nav.link4}</a>
+            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200 aria-[current=location]:text-[#0059bb]" href="#hero" data-field="nav.home">{t.nav.home}</a>
+            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200 aria-[current=location]:text-[#0059bb]" href="#services" data-field="nav.link1">{t.nav.link1}</a>
+            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200 aria-[current=location]:text-[#0059bb]" href="#pricing" data-field="nav.link2">{t.nav.link2}</a>
+            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200 aria-[current=location]:text-[#0059bb]" href="#reviews" data-field="nav.link3">{t.nav.link3}</a>
+            <a className="text-sm font-semibold text-[#414754] hover:text-[#0059bb] transition-colors duration-200 aria-[current=location]:text-[#0059bb]" href="#contact" data-field="nav.link4">{t.nav.link4}</a>
           </nav>
           <a href="#contact" data-track="booking" data-field="nav.cta" className="inline-block bg-[#0059bb] hover:bg-[#0070ea] text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md">
             {t.nav.cta}

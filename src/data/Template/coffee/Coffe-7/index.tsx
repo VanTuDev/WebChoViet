@@ -88,10 +88,10 @@ export default function Coffe7({ lang = 'vi' }: Props) {
         <div className="max-w-[1280px] mx-auto px-6 py-3 flex justify-between items-center">
           <span data-field="nav.brand" className="font-lexend text-xl md:text-2xl font-bold text-[#79542e]">{t.nav.brand}</span>
           <nav className="hidden md:flex gap-8 items-center text-sm">
-            <a className="text-[#79542e] font-bold border-b-2 border-[#79542e] pb-1" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200" href="#gallery">{t.nav.ourStory}</a>
-            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200" href="#contact">{t.nav.reservations}</a>
-            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200" href="#contact">{t.nav.locations}</a>
+            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200 aria-[current=location]:text-[#79542e]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200 aria-[current=location]:text-[#79542e]" href="#gallery">{t.nav.ourStory}</a>
+            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200 aria-[current=location]:text-[#79542e]" href="#contact">{t.nav.reservations}</a>
+            <a className="text-[#50453b] hover:text-[#79542e] transition-colors duration-200 aria-[current=location]:text-[#79542e]" href="#contact">{t.nav.locations}</a>
           </nav>
           <a href="#contact" data-track="cta" data-field="nav.orderOnline" className="inline-block bg-[#79542e] text-white px-6 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-all active:scale-95">
             {t.nav.orderOnline}

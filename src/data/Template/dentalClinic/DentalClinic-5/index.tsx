@@ -49,11 +49,11 @@ export default function DentalClinic5({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center max-w-[1200px] mx-auto px-6 py-4">
           <span data-field="nav.brand" className="font-extrabold text-2xl tracking-tight" style={{ color: PRIMARY }}>{t.nav.brand}</span>
           <div className="hidden md:flex gap-8 text-sm font-semibold">
-            <a href="#hero" className="border-b-2 pb-0.5 transition-colors" style={{ color: PRIMARY, borderColor: PRIMARY }} data-field="nav.home">{t.nav.home}</a>
-            <a href="#services" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link1">{t.nav.link1}</a>
-            <a href="#pricing" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link2">{t.nav.link2}</a>
-            <a href="#testimonials" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link3">{t.nav.link3}</a>
-            <a href="#footer" className="text-[#414754] hover:opacity-70 transition-colors" data-field="nav.link4">{t.nav.link4}</a>
+            <a href="#hero" className="text-[#414754] hover:opacity-70 transition-colors aria-[current=location]:text-[#05664F]" data-field="nav.home">{t.nav.home}</a>
+            <a href="#services" className="text-[#414754] hover:opacity-70 transition-colors aria-[current=location]:text-[#05664F]" data-field="nav.link1">{t.nav.link1}</a>
+            <a href="#pricing" className="text-[#414754] hover:opacity-70 transition-colors aria-[current=location]:text-[#05664F]" data-field="nav.link2">{t.nav.link2}</a>
+            <a href="#testimonials" className="text-[#414754] hover:opacity-70 transition-colors aria-[current=location]:text-[#05664F]" data-field="nav.link3">{t.nav.link3}</a>
+            <a href="#footer" className="text-[#414754] hover:opacity-70 transition-colors aria-[current=location]:text-[#05664F]" data-field="nav.link4">{t.nav.link4}</a>
           </div>
           <a href="#dat-lich"
             data-track="booking"

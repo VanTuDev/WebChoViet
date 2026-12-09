@@ -177,9 +177,44 @@ font MỌI template là Be Vietnam Pro.
 - Tạo tương phản tiêu đề bằng độ đậm (`font-semibold`/`font-bold`/`font-extrabold`) và cỡ chữ.
 - Được phép nạp Noto Sans KR/SC làm fallback chữ Hàn/Trung (chỉ tải khi trang có ký tự đó).
 
+## 10. Header điều hướng `#section` — mục active PHẢI khớp section đang xem
+
+Nguồn gốc: session 2026-12-09, user phát hiện ở Coffe-7: đang xem nội dung "Câu chuyện" nhưng header vẫn
+tô đậm "Menu" — vì mục đầu tiên của header bị **hardcode style active** (`font-bold border-b-2 ...`), không
+liên quan vị trí cuộn. Lỗi này có ở ~26/58 template (hầu hết hardcode mục đầu, các template còn lại thì
+không có trạng thái active nào).
+
+**Cơ chế đã có sẵn — template KHÔNG phải tự viết scrollspy.** Hook `useHeaderScrollSpy`
+(`src/data/Template/_shared/useHeaderScrollSpy.ts`) được gắn 1 lần trong `<TemplateFrame>`
+(`_shared/TemplateFrame.tsx`) — lớp bọc mà các trang host (PublicSitePage, TemplatePreviewPage,
+TemplateEditorPage) dùng thay cho `<div className="tpl-font">`. Hook tự:
+- nhận mục menu = `<a href="#id">` trong `<header>`/`<nav>` (không phải footer), có `#id` tồn tại trong template
+  (riêng `#top` = đầu trang), **không có `data-track`** (nút CTA), không phải logo/tên quán (link về đầu
+  trang có chữ to hơn hẳn các mục khác, hoặc `data-field` chứa `brand`/`logo`);
+- gắn `aria-current="location"` lên mục của section đang ở vùng đọc khi cuộn tay; bấm mục (hoặc nút CTA
+  trong trang trỏ `#id`) → mục đó sáng NGAY, không nhấp nháy qua các section ở giữa;
+- đặt `scroll-margin-top` = chiều cao header cố định/dính cho section đích chưa có `scroll-mt-*`, để tiêu đề
+  section không bị header che sau khi bấm;
+- chạy đúng cả trong khung cuộn riêng (editor desktop) và iframe điện thoại (editor mobile).
+Kiểu mặc định của mục active (gạch chân theo màu chữ) nằm ở `.tpl-font a[aria-current="location"]` trong `index.css`.
+
+**Việc template phải làm (và không được làm):**
+- ❌ KHÔNG hardcode "active" cho 1 mục cố định (`font-bold`/`border-b-2`/màu nổi chỉ trên link đầu). Mọi link của
+  menu dùng CHUNG 1 bộ class "không active".
+- ✅ Muốn mục active đổi màu theo bảng màu template: thêm `aria-[current=location]:text-[#màu]` vào class của
+  MỌI link menu (cùng 1 chuỗi). Đừng thêm `font-bold`/đổi `padding` khi active — làm các mục khác nhảy chỗ.
+- ✅ Mỗi mục menu trỏ tới **1 section riêng** có `id` thật. Không để 2 mục menu cùng trỏ 1 `#id` nếu tránh
+  được (nhãn "Địa điểm" mà cuộn tới "Đặt bàn" là sai nhãn); nếu bắt buộc, hook chỉ tô mục vừa bấm/mục đầu.
+  Nhãn mục phải đúng nội dung section đích (đã gặp: DentalClinic-6 gắn nhãn "Dịch vụ" cho `#technology`).
+- ✅ Nút CTA trên header (Đặt bàn/Đặt phòng/Tư vấn…) gắn `data-track` — hook dựa vào đó để KHÔNG tô nó như mục menu.
+  Link không muốn tính (mục con của dropdown...): `data-nav-spy="off"`; ép tính 1 link: `data-nav-spy="on"`.
+- ✅ Thứ tự mục menu = thứ tự section trên trang.
+- Đừng tự viết `<div className="tpl-font">` ở host mới — dùng `<TemplateFrame>`; nếu không, template mất cả font lẫn scrollspy.
+- `validate-templates.mjs` WARN khi: (a) có "active giả" hardcode trong dãy link `#id`; (b) link `#id` không có phần tử `id` đích.
+
 ## Quy trình review nhanh 1 template
 
 1. Đọc `i18n/vi.json` — có `mapUrl` chưa, có section bắt buộc của category chưa.
-2. Đọc `index.tsx` — có `<iframe>` dùng `toGoogleMapsEmbedUrl` chưa, `lang` có lấy đúng từ prop không (không còn `initialLang`/`useState<Lang>(initialLang)`), có bọc `Reveal` cho toàn bộ section chưa (mục 8), `id` trong registry có viết thường không (mục 7).
+2. Đọc `index.tsx` — có `<iframe>` dùng `toGoogleMapsEmbedUrl` chưa, `lang` có lấy đúng từ prop không (không còn `initialLang`/`useState<Lang>(initialLang)`), có bọc `Reveal` cho toàn bộ section chưa (mục 8), `id` trong registry có viết thường không (mục 7), header có hardcode "active" cho 1 mục không / mỗi mục menu trỏ 1 section riêng có `id` thật (mục 10).
 3. Chạy `node scripts/validate-templates.mjs` — sửa tới khi 0 ERROR (WARN có thể chấp nhận nếu có lý do, nhưng nên sửa nếu rẻ).
 4. `pnpm run lint` (tsc --noEmit) + `pnpm run build` để chắc chắn không vỡ build.

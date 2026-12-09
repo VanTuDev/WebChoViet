@@ -31,6 +31,7 @@ import {
   TEMPLATE_IMAGE_KEYS,
 } from '../../data/templates/registry';
 import { getTemplateSchema } from '../../data/templates/schemas';
+import TemplateFrame from '../../data/Template/_shared/TemplateFrame';
 
 /** Trạng thái thu gọn panel "Tùy chỉnh nội dung" — nhớ qua localStorage giống Sidebar */
 const EDITOR_PANEL_COLLAPSE_KEY = 'wcv-editor-panel-collapsed';
@@ -994,7 +995,7 @@ export default function TemplateEditorPage() {
                             </div>
                           }
                         >
-                          <div className="tpl-font"><TemplateComponent lang={site.lang} /></div>
+                          <TemplateFrame><TemplateComponent lang={site.lang} /></TemplateFrame>
                         </Suspense>
                       </div>
                     </TemplateCustomProvider>
@@ -1018,7 +1019,7 @@ export default function TemplateEditorPage() {
                       </div>
                     }
                   >
-                    <div className="tpl-font"><TemplateComponent lang={site.lang} /></div>
+                    <TemplateFrame><TemplateComponent lang={site.lang} /></TemplateFrame>
                   </Suspense>
                 </TemplateCustomProvider>
               </PreviewErrorBoundary>

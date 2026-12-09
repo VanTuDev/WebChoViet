@@ -137,6 +137,16 @@
   html:has(.tpl-font) { scroll-behavior: smooth; }
 }
 
+/* Mục header đang ở đúng section → hook `useHeaderScrollSpy` (data/Template/_shared) gắn
+   aria-current="location". Kiểu mặc định = gạch chân theo màu chữ hiện tại (currentColor) nên
+   hợp mọi bảng màu, không dịch chuyển bố cục. Template muốn đổi màu mục active thì thêm
+   `aria-[current=location]:text-[#xxx]` ở link — KHÔNG hardcode "active" cho 1 mục cố định. */
+.tpl-font a[aria-current="location"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+
 /* Class giữ lại cho tương thích — bảng màu FnB giờ là mặc định ở @theme */
 .fnb-theme {}
 

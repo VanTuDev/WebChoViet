@@ -93,10 +93,10 @@ export default function Restaurant3({ lang = 'vi' }: Props) {
             <span data-field="nav.brand" className="text-xl font-bold text-[#8f000d]">{t.nav.brand}</span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-base">
-            <a className="text-[#8f000d] font-bold border-b-2 border-[#8f000d] pb-1" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#space">{t.nav.privateDining}</a>
-            <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#contact">{t.nav.locations}</a>
-            <a className="text-[#5a403e] hover:text-[#795900] transition-colors" href="#contact">{t.nav.reservations}</a>
+            <a className="text-[#5a403e] hover:text-[#795900] transition-colors aria-[current=location]:text-[#8f000d]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#5a403e] hover:text-[#795900] transition-colors aria-[current=location]:text-[#8f000d]" href="#space">{t.nav.privateDining}</a>
+            <a className="text-[#5a403e] hover:text-[#795900] transition-colors aria-[current=location]:text-[#8f000d]" href="#contact">{t.nav.locations}</a>
+            <a className="text-[#5a403e] hover:text-[#795900] transition-colors aria-[current=location]:text-[#8f000d]" href="#contact">{t.nav.reservations}</a>
           </div>
           <div className="flex items-center gap-4">
             <a href="#reviews" data-field="nav.reviews" className="hidden sm:block text-sm font-semibold text-[#795900] hover:underline">{t.nav.reviews}</a>

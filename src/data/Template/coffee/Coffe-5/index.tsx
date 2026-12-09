@@ -131,10 +131,10 @@ export default function Coffe5({ lang: propLang = 'vi' }: Props) {
             </div>
           </div>
           <div className="hidden md:flex gap-8">
-            <a className="text-[#92400e] font-bold border-b-2 border-[#92400e] pb-1 text-sm" href="#top">{t.nav.home}</a>
-            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm" href="#menu">{t.nav.menu}</a>
-            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm" href="#gallery">{t.nav.space}</a>
-            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm" href="#contact">{t.nav.contact}</a>
+            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm aria-[current=location]:text-[#92400e]" href="#top">{t.nav.home}</a>
+            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm aria-[current=location]:text-[#92400e]" href="#menu">{t.nav.menu}</a>
+            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm aria-[current=location]:text-[#92400e]" href="#gallery">{t.nav.space}</a>
+            <a className="text-[#57534e] hover:text-[#92400e] transition-colors text-sm aria-[current=location]:text-[#92400e]" href="#contact">{t.nav.contact}</a>
           </div>
         </nav>
       </header>

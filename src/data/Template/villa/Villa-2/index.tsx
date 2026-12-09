@@ -98,11 +98,11 @@ export default function Villa2({ lang = 'vi' }: Props) {
         <nav className="flex justify-between items-center px-6 md:px-16 py-4 w-full max-w-7xl mx-auto">
           <span data-field="nav.brand" className="text-2xl tracking-tight text-[#56642b] font-semibold">{t.nav.brand}</span>
           <div className="hidden md:flex items-center gap-8">
-            <a className="text-sm font-medium text-[#56642b] border-b-2 border-[#56642b] pb-1" href="#hero">{t.nav.linkExperience}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#rooms">{t.nav.linkRooms}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#amenities">{t.nav.linkAmenities}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#reviews">{t.nav.linkReviews}</a>
-            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors" href="#contact">{t.nav.linkContact}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#hero">{t.nav.linkExperience}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#rooms">{t.nav.linkRooms}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#amenities">{t.nav.linkAmenities}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#reviews">{t.nav.linkReviews}</a>
+            <a className="text-sm font-medium text-[#46483c] hover:text-[#56642b] transition-colors aria-[current=location]:text-[#56642b]" href="#contact">{t.nav.linkContact}</a>
           </div>
           <a
             data-track="cta_book"

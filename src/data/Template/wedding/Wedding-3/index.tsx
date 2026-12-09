@@ -45,10 +45,10 @@ export default function Wedding3({ lang = 'vi' }: Props) {
       <nav data-section="nav" className="hidden md:flex justify-between items-center px-6 h-20 z-50 bg-[#FCF9F2]/95 backdrop-blur-xl fixed top-0 w-full shadow-sm border-b border-[#D4AF37]/30">
         <span data-field="nav.brand" className="font-bold text-2xl text-[#86041d]">{t.nav.brand}</span>
         <ul className="flex gap-8 text-sm font-sans">
-          <li><a href="#top" className="text-[#B8860B] font-semibold border-b-2 border-[#B8860B] pb-1 transition-colors">{t.nav.home}</a></li>
-          <li><a href="#gallery" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.gallery}</a></li>
-          <li><a href="#timeline" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.timeline}</a></li>
-          <li><a href="#rsvp" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors">{t.nav.rsvp}</a></li>
+          <li><a href="#top" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors aria-[current=location]:text-[#B8860B]">{t.nav.home}</a></li>
+          <li><a href="#gallery" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors aria-[current=location]:text-[#B8860B]">{t.nav.gallery}</a></li>
+          <li><a href="#timeline" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors aria-[current=location]:text-[#B8860B]">{t.nav.timeline}</a></li>
+          <li><a href="#rsvp" className="text-[#594140] font-medium hover:text-[#B8860B] transition-colors aria-[current=location]:text-[#B8860B]">{t.nav.rsvp}</a></li>
         </ul>
         <div className="flex items-center gap-3">
           <LanguageSwitcher value={activeLang} onChange={setActiveLang} languages={SUPPORTED_LANGS} />
