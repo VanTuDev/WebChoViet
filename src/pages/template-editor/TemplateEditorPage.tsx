@@ -20,6 +20,8 @@ import AiAssistantWidget from './_components/AiAssistantWidget';
 import PreviewErrorBoundary from '../../components/error/PreviewErrorBoundary';
 import { generateUUID } from '../../utils/uuid';
 import { deepMerge } from '../../utils/deepMerge';
+import { applyAssistantUpdate } from '../../utils/aiMenuImport';
+import type { AiApplyOptions } from '../../utils/aiMenuImport';
 import { useAppContext } from '../../store/AppContext';
 import { ROUTES } from '../../config/routes';
 import { TEMPLATES, ALL_TEMPLATES } from '../../data';
@@ -545,11 +547,15 @@ export default function TemplateEditorPage() {
   }, [site, showConfirm, applyAutofillResult]);
 
   // ── Trợ lý AI (chat): áp dụng updates đã được người dùng xác nhận vào tab ngôn ngữ đang sửa ──
-  const handleAiAssistantApply = useCallback((updates: Record<string, unknown>) => {
+  const handleAiAssistantApply = useCallback((updates: Record<string, unknown>, options?: AiApplyOptions) => {
     setSite(prev => {
       if (!prev) return null;
-      const merged = deepMerge((prev.customData[prev.lang] as Record<string, unknown>) ?? {}, updates);
-      return { ...prev, customData: { ...prev.customData, [prev.lang]: merged } };
+      const next = applyAssistantUpdate(
+        { customData: (prev.customData[prev.lang] as Record<string, unknown>) ?? {}, images: prev.images ?? {} },
+        updates,
+        options,
+      );
+      return { ...prev, images: next.images, customData: { ...prev.customData, [prev.lang]: next.customData } };
     });
     showSnackbar('Đã áp dụng thay đổi từ trợ lý AI.', 'success');
   }, [showSnackbar]);
@@ -1073,6 +1079,7 @@ export default function TemplateEditorPage() {
       {/* ── Trợ lý AI (chat nổi, kéo được) ───────────────────────────────── */}
       <AiAssistantWidget
         shopName={site.name}
+        lang={site.lang}
         schema={schema}
         currentData={(site.customData[site.lang] as Record<string, unknown>) ?? {}}
         onApply={handleAiAssistantApply}
