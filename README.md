@@ -69,6 +69,12 @@ Xem `CLAUDE.md` (rule đầy đủ): 100% Semantic HTML5, không lạm dụng `<
 
 Khi thêm/sửa template trong `src/data/Template/`: dùng skill `template-rules` (`.claude/skills/template-rules/SKILL.md`).
 
-## Deploy
+## CI/CD & Deploy
 
-Deploy trên **Cloudflare Pages** (SPA rewrite trong `public/_redirects`; 2 route sitemap động rewrite sang backend Render). Hướng dẫn đầy đủ deploy + domain + Google Search Console: `../DEPLOY_SETUP.md`.
+Deploy trên **Cloudflare Pages** (project `webchoviet`, nối thẳng với GitHub): **mỗi lần push `main` Cloudflare tự build (`pnpm build` → `dist`) và phát hành lên `vngoweb.com`** trong khoảng 1–3 phút; nhánh khác thành bản preview. SPA rewrite nằm trong `public/_redirects`; 2 route sitemap động chạy qua Pages Functions (`functions/`) và proxy sang backend VPS `api.vngoweb.com`. Hướng dẫn domain + Google Search Console: `../DEPLOY_SETUP.md` (các phần nhắc tới Render trong đó đã cũ).
+
+Thêm lưới an toàn trên GitHub: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy ở mỗi push/pull request vào `main` — `pnpm install --frozen-lockfile` → `tsc --noEmit` → `pnpm validate:templates` → `pnpm build`. Code hỏng báo đỏ ngay trên GitHub (và chặn được pull request) thay vì chỉ lộ ra ở build Cloudflare. Workflow này không deploy — việc phát hành do Cloudflare đảm nhiệm.
+
+Tính năng cần cả backend lẫn frontend: **push backend trước**, chờ job `deploy` của repo backend xanh rồi mới push frontend (frontend mới gọi route chưa có sẽ lỗi 404).
+
+Gỡ lỗi nhanh bản vừa lên: tải bundle `https://vngoweb.com/assets/index-*.js` và tìm một chuỗi chỉ có ở bản mới. Rollback: Cloudflare Pages → Deployments → chọn bản cũ → *Rollback to this deployment*.

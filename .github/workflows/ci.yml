@@ -1,0 +1,54 @@
+name: CI — Frontend
+
+# Mỗi lần push lên `main` (và mỗi pull request) chạy đủ bộ kiểm tra: type-check, kiểm tra template,
+# build production. Phần DEPLOY không nằm ở đây: Cloudflare Pages (project "webchoviet") đã nối
+# trực tiếp với GitHub và TỰ build + phát hành mỗi khi `main` có commit mới (nhánh khác = bản preview).
+# Workflow này chỉ là lưới an toàn — code hỏng báo đỏ ngay trên GitHub thay vì lặng lẽ hỏng build ở Cloudflare.
+#
+# Lưu ý với tính năng cần cả backend lẫn frontend: push BACKEND trước, chờ job "Deploy lên VPS"
+# xanh rồi mới push frontend (frontend mới gọi route chưa có sẽ lỗi 404).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Có commit mới hơn trên cùng nhánh thì huỷ lần chạy cũ (chỉ là kiểm tra, huỷ không sao)
+  group: fe-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Type-check + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Phiên bản pnpm lấy từ "packageManager" trong package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Cài dependencies (đúng theo pnpm-lock.yaml)
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check (tsc)
+        run: pnpm exec tsc --noEmit
+
+      - name: Kiểm tra quy tắc template
+        run: pnpm validate:templates
+
+      - name: Build production
+        run: pnpm build
