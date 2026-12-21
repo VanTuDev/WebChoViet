@@ -86,6 +86,11 @@ export function toggleSuspendUser(userId: string): Promise<{ id: string; isSuspe
   return apiFetch(`/admin/users/${userId}/toggle-suspend`, { method: 'PATCH' });
 }
 
+/** Đổi vai trò user ⇄ admin (không áp dụng cho chính mình — backend từ chối). */
+export function setUserRole(userId: string, role: 'user' | 'admin'): Promise<{ id: string; role: 'user' | 'admin' }> {
+  return apiFetch(`/admin/users/${userId}/role`, { method: 'PATCH', data: { role } });
+}
+
 /** Cấp/thu hồi "quyền AS" — bỏ giới hạn draft/published/thanh toán template, không đổi gói thật. */
 export function toggleUnlimitedAccessUser(userId: string): Promise<{ id: string; hasUnlimitedAccess: boolean }> {
   return apiFetch(`/admin/users/${userId}/toggle-unlimited-access`, { method: 'PATCH' });

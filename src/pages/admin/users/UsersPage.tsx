@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  Search, Ban, CheckCircle2, Users, ChevronDown, Loader2, ShieldCheck, Sparkles,
+  Search, Ban, CheckCircle2, Users, ChevronDown, Loader2, ShieldCheck, ShieldOff, ShieldPlus, Sparkles,
 } from 'lucide-react';
 import {
-  fetchAdminUsers, toggleSuspendUser, toggleUnlimitedAccessUser,
+  fetchAdminUsers, toggleSuspendUser, toggleUnlimitedAccessUser, setUserRole,
   AdminUserListItem,
 } from '../../../services/adminService';
 import { useAppContext } from '../../../store/AppContext';
@@ -22,7 +22,7 @@ const PAGE_SIZE = 20;
 const SEARCH_DEBOUNCE_MS = 400;
 
 export default function UsersPage() {
-  const { showSnackbar, showConfirm } = useAppContext();
+  const { showSnackbar, showConfirm, user: me } = useAppContext();
 
   const [page, setPage] = useState(1);
   const [q, setQ] = useState('');
@@ -76,6 +76,38 @@ export default function UsersPage() {
       confirmLabel: 'Khóa tài khoản',
       variant: 'danger',
       onConfirm: () => doToggleSuspend(u),
+    });
+  };
+
+  const doSetRole = async (u: AdminUserListItem, role: 'user' | 'admin') => {
+    setTogglingId(u.id);
+    try {
+      await setUserRole(u.id, role);
+      setData(prev => prev && {
+        ...prev,
+        items: prev.items.map(item => (item.id === u.id ? { ...item, role } : item)),
+      });
+      showSnackbar(
+        role === 'admin' ? `Đã cấp quyền admin cho ${u.email}.` : `Đã thu hồi quyền admin của ${u.email}.`,
+        'success',
+      );
+    } catch (err) {
+      showSnackbar(err instanceof Error ? err.message : 'Thao tác thất bại.', 'error');
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
+  const handleSetRole = (u: AdminUserListItem) => {
+    const next = u.role === 'admin' ? 'user' : 'admin';
+    showConfirm({
+      title: next === 'admin' ? 'Cấp quyền admin?' : 'Thu hồi quyền admin?',
+      message: next === 'admin'
+        ? `${u.email} sẽ truy cập được toàn bộ trang quản trị: người dùng, website, doanh thu, giá gói. Chỉ cấp cho người bạn tin tưởng.`
+        : `${u.email} sẽ trở lại là thành viên thường và không vào được trang quản trị nữa.`,
+      confirmLabel: next === 'admin' ? 'Cấp quyền admin' : 'Thu hồi quyền',
+      variant: next === 'admin' ? 'default' : 'danger',
+      onConfirm: () => doSetRole(u, next),
     });
   };
 
@@ -208,6 +240,21 @@ export default function UsersPage() {
                         {togglingId === u.id
                           ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           : u.isSuspended ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Ban className="h-3.5 w-3.5" />}
+                      </button>
+                    )}
+                    {/* Đổi role user ⇄ admin — không hiện ở dòng của chính mình (backend cũng chặn) */}
+                    {u.id !== me?._id && (
+                      <button
+                        onClick={() => handleSetRole(u)}
+                        disabled={togglingId === u.id}
+                        title={u.role === 'admin' ? 'Thu hồi quyền admin' : 'Cấp quyền admin'}
+                        className={`p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 ${
+                          u.role === 'admin'
+                            ? 'text-rose-400 hover:bg-rose-500/10'
+                            : 'text-sky-400 hover:bg-sky-500/10'
+                        }`}
+                      >
+                        {u.role === 'admin' ? <ShieldOff className="h-3.5 w-3.5" /> : <ShieldPlus className="h-3.5 w-3.5" />}
                       </button>
                     )}
                     <button
