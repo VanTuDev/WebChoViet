@@ -62,27 +62,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // trong localStorage — RequireAuth coi như chưa đăng nhập, văng về Landing
   // Page kèm nút "Đăng nhập" dù phiên thực ra vẫn hợp lệ. Vì vậy: hễ token vẫn
   // còn sau khi fetchMe() thất bại (nghĩa là KHÔNG phải 401 — 401 đã tự xoá
-  // token) thì thử lại vài lần trước khi kết luận là chưa đăng nhập.
+  // token) thì thử lại vài lần trước khi kết luận là chưa đăng nhập. Sau đó vẫn
+  // thử tiếp ở nền (server đang khởi động lại, máy vừa mở chưa có mạng...) để
+  // phiên tự khôi phục, không bắt user đăng nhập lại khi token vẫn còn hạn.
   useEffect(() => {
     if (!getToken()) { setAuthLoading(false); return; }
 
     let cancelled = false;
     const RETRY_DELAYS_MS = [800, 2000];
+    const BACKGROUND_RETRY_MS = 10_000;
 
-    const attempt = async (retriesLeft: number) => {
-      const me = await fetchMe();
-      if (cancelled) return;
-      if (me) { setUser(me); setAuthLoading(false); return; }
-      if (getToken() && retriesLeft > 0) {
-        const delay = RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - retriesLeft] ?? 2000;
+    const restoreSession = async () => {
+      for (let tries = 0; !cancelled; tries++) {
+        const me = await fetchMe();
+        if (cancelled) return;
+        if (me) {
+          setUser(me);
+          setAuthLoading(false);
+          // RequireAuth có thể đã mở modal đăng nhập trong lúc mất kết nối
+          if (tries > RETRY_DELAYS_MS.length) setLoginModalOpen(false);
+          return;
+        }
+        if (!getToken()) { setAuthLoading(false); return; }
+        if (tries >= RETRY_DELAYS_MS.length) setAuthLoading(false);
+        const delay = RETRY_DELAYS_MS[tries] ?? BACKGROUND_RETRY_MS;
         await new Promise(resolve => setTimeout(resolve, delay));
-        if (!cancelled) await attempt(retriesLeft - 1);
-        return;
       }
-      setAuthLoading(false);
     };
 
-    attempt(RETRY_DELAYS_MS.length);
+    void restoreSession();
     return () => { cancelled = true; };
   }, []);
 
@@ -96,7 +104,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   /** Gọi lại /auth/me — dùng sau khi gói thay đổi (vd vừa thanh toán xong) để cập nhật user.plan ngay. */
   const refreshUser = async () => {
-    setUser(await fetchMe());
+    const me = await fetchMe();
+    // null mà token vẫn còn = lỗi mạng thoáng qua, không phải hết phiên → giữ user hiện tại
+    if (me || !getToken()) setUser(me);
   };
 
   const logout = async () => {

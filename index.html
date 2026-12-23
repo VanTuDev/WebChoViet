@@ -2,6 +2,13 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
+    <!-- www và apex là 2 origin khác nhau: phiên đăng nhập (localStorage) lưu ở vngoweb.com
+         không đọc được từ www → luôn đưa về apex. -->
+    <script>
+      if (location.hostname === 'www.vngoweb.com') {
+        location.replace('https://vngoweb.com' + location.pathname + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vngoweb — Tạo website chuyên nghiệp cho doanh nghiệp nhỏ</title>
     <meta name="description" content="vngoweb giúp doanh nghiệp nhỏ (cafe, nhà hàng, spa, gym...) tạo website chuyên nghiệp trong vài phút — chọn mẫu, tuỳ chỉnh, xuất bản ngay, không cần biết code." />

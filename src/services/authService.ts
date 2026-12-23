@@ -2,7 +2,7 @@
 // Base URL cấu hình qua VITE_API_URL — trỏ tới localhost:3001/api/v1 khi dev local,
 // hoặc URL ngrok public khi backend được tunnel (xem BackEnd-WebChoViet/.env.example).
 import { ApiError, apiFetch } from './apiClient';
-import { getApiBaseUrl, getToken, clearToken } from './authToken';
+import { getApiBaseUrl, getToken, setToken, clearToken } from './authToken';
 
 export interface AuthUser {
   _id: string;
@@ -50,7 +50,9 @@ export async function fetchMe(): Promise<AuthUser | null> {
   if (!getToken()) return null;
 
   try {
-    return await apiFetch<AuthUser>('/auth/me');
+    const me = await apiFetch<AuthUser>('/auth/me');
+    void renewTokenIfOld(); // chạy nền, không bắt màn hình chờ
+    return me;
   } catch (err) {
     // ApiError giữ status HTTP — chỉ 401 (token hết hạn/không hợp lệ) mới xoá token,
     // lỗi mạng/5xx thì giữ nguyên token, có thể vẫn còn hợp lệ khi mạng ổn lại.
@@ -60,6 +62,35 @@ export async function fetchMe(): Promise<AuthUser | null> {
       console.error('fetchMe() thất bại:', err);
     }
     return null;
+  }
+}
+
+const RENEW_AFTER_MS = 24 * 60 * 60 * 1000;
+
+/** Thời điểm cấp token (ms), đọc từ claim `iat` của JWT. */
+function getTokenIssuedAt(token: string): number {
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return (JSON.parse(atob(payload)).iat ?? 0) * 1000;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Gia hạn phiên: token cấp quá 1 ngày thì đổi token mới, để user chỉ phải đăng nhập
+ * 1 lần cho tới khi tự đăng xuất. Thất bại thì bỏ qua — token cũ vẫn dùng được,
+ * lần mở app sau thử lại.
+ */
+async function renewTokenIfOld(): Promise<void> {
+  const current = getToken();
+  if (!current || Date.now() - getTokenIssuedAt(current) < RENEW_AFTER_MS) return;
+  try {
+    const { token } = await apiFetch<{ token: string }>('/auth/refresh', { method: 'POST' });
+    // User có thể đã đăng xuất/đổi tài khoản trong lúc chờ — không được ghi đè phiên đó
+    if (token && getToken() === current) setToken(token);
+  } catch (err) {
+    console.error('Gia hạn phiên thất bại:', err);
   }
 }
 
